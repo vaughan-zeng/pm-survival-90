@@ -32,9 +32,10 @@ html,body{min-height:100%;margin:0}body{background:radial-gradient(circle,#527de
 @media(min-width:540px){.sheet{min-height:min(800px,94vh);border:4px solid var(--ink);box-shadow:8px 9px 0 #06143c;border-radius:21px;margin:20px auto}}
 @media(min-width:900px){body{padding:28px}.sheet{display:grid;grid-template-columns:51% 49%;max-width:1080px;width:100%;min-height:660px;margin:12px auto}.home{grid-template-rows:auto 1fr auto;grid-template-columns:54% 46%}.home>.top{grid-column:1/-1;padding:18px 30px 0}.home footer{grid-column:1/-1;padding:19px 10px;font-size:13px}.home .hub{padding:15px 10% 0 5%}.home .art{transform:rotate(-1deg) scale(1.045);left:-2%;border-right:5px solid var(--ink)}.hero-title{font-size:clamp(58px,5.5vw,68px);margin-top:10px}.home .posterzone{align-self:center}.home .hero-call{font-size:23px;right:8%}.home .smallline{font-size:20px;margin-bottom:30px}.home .nums{margin-bottom:36px}.left{display:flex;flex-direction:column;border-bottom:0;border-right:3px solid var(--ink);padding:20px 0 30px;justify-content:space-between}.deskpic{display:block;margin:18px auto;width:100%}.left .top{padding:3px 27px 0}.left .progress{margin:12px 27px}.stat strong{font-size:30px}.left .under{font-size:14px}.stat label{font-size:15px}.body{padding:30px 28px}.menu{margin-top:24px}.option{padding:14px}.effect,.lesson{font-size:17px}.home .brand{font-size:17px}.result .body{justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-.menu{gap:clamp(8px,3.3vw,19px)}.menu .mini{flex-shrink:0;white-space:nowrap}.option{text-wrap:pretty}.vs{text-wrap:balance}.left .under{white-space:nowrap}
+.menu{gap:clamp(8px,3.3vw,19px);flex-wrap:wrap}.menu .mini{flex-shrink:0;white-space:nowrap}.option{text-wrap:pretty}.vs{text-wrap:balance}.left .under{white-space:nowrap}
 .histbtn{width:100%;margin-top:11px;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);font-weight:900;font-size:17px;min-height:48px;display:flex;gap:8px;justify-content:center;align-items:center;padding:8px 12px}
 .histbtn:active{box-shadow:0 1px var(--ink);transform:translateY(2px)}
+.boardbtn{background:#eef5ff}
 .home-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}.home-pair .histbtn{margin-top:0;font-size:15.5px;padding:8px 6px;gap:5px;white-space:nowrap}
 .vs-sub{margin-top:6px}.vslink{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:#1a3d9c;border:1.5px solid #9dc3ff;color:#fff;font-size:13px;font-weight:750;min-height:30px}
 .reviewbtn{background:#fff;color:var(--ink);margin-bottom:10px;font-size:19px}
@@ -60,6 +61,13 @@ html,body{min-height:100%;margin:0}body{background:radial-gradient(circle,#527de
 .hist-note{font-size:13.5px;color:#445a78;margin:6px 0 10px}.hist-list{display:grid;gap:10px;margin:10px 0}.hist-item{border:2px solid var(--ink);border-radius:11px;padding:10px 11px;background:#f9fbff;box-shadow:0 2px 0 var(--ink)}.hist-top{display:flex;align-items:center;gap:9px}.hist-tier{display:inline-grid;place-content:center;width:36px;height:36px;border:2px solid var(--ink);background:var(--yellow);border-radius:8px;font:1000 italic 21px/1 Arial;flex-shrink:0}.hist-meta{flex:1;min-width:0}.hist-meta strong{display:block;font-size:15px;color:#0d2c72}.hist-meta small{margin:2px 0 0;font-size:12.5px;color:#526682}.hist-open{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--yellow);font-size:13.5px;font-weight:850;min-height:34px;flex-shrink:0}.hist-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px;padding-top:7px;border-top:1px dashed #c5d4eb;font-size:12.5px;font-weight:750;color:#274066;text-align:center}
 .emptybox{background:#f4f8ff;border:1.5px dashed #9cb5de;border-radius:10px;padding:14px 12px;text-align:center;color:#425b7d;font-size:14.5px;margin:10px 0}.clue-entry{margin-top:10px}
 .cc-form{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}.cc-form label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;font-weight:800;color:#17366d}.cc-form input[type=number]{width:100%;padding:8px 9px;border:2px solid #2b4570;border-radius:8px;font-size:15px;font-weight:700;color:var(--ink);background:#fff}.cc-wide{grid-column:1/-1}.cc-chk{flex-direction:row!important;align-items:center;gap:7px!important;font-weight:700!important}
+.lb-bar{display:flex;align-items:center;gap:8px;margin:0 0 9px;background:#eef5ff;border:2px solid #1e4fb8;border-radius:11px;padding:6px 8px}.lb-bar input{flex:1;min-width:0;border:1.5px solid #86a7de;border-radius:8px;padding:7px 9px;font-size:14px;font-weight:700;color:var(--ink);background:#fff}.lb-sub{display:inline-flex;align-items:center;gap:4px;padding:7px 11px;border-radius:8px;background:var(--yellow);border:2px solid var(--ink);box-shadow:0 2px 0 var(--ink);font-size:13.5px;font-weight:900;white-space:nowrap;flex-shrink:0}.lb-done{justify-content:space-between;background:#fff8d6;border-color:var(--ink);padding:8px 10px;font-size:14px;font-weight:750;color:#102956}.lb-done b{color:#c42e16}
+.lb-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 10px}.lb-tab{padding:8px 6px;border:2px solid var(--ink);border-radius:10px;background:#f2f6ff;color:var(--ink);font-size:14px;font-weight:850;min-height:40px}.lb-tab.on{background:var(--yellow);box-shadow:0 2px 0 var(--ink)}
+.lb-wkbox{background:#eaf2ff;border:2px solid #1b4fc2;border-radius:11px;padding:10px 11px;margin:0 0 10px}.lb-wkbox p{margin:0 0 6px;font-size:13.5px;font-weight:750;color:#11337a}.lb-wkbox .mainbtn{margin:4px 0 0;min-height:42px;font-size:16px}
+.lb-me{background:#fff8d6;border:2px solid var(--ink);border-radius:10px;padding:8px 10px;margin:0 0 10px;font-size:13.5px;line-height:1.45}.lb-me b{display:block;color:#0e338a;font-size:14.5px}.lb-me-empty{background:#f4f8ff;border-color:#b4cae8;color:#3d5575}
+.lb-list{display:grid;gap:7px;margin:8px 0 12px}.lb-row{display:flex;align-items:center;gap:9px;border:1.5px solid #c3d4ee;border-radius:10px;padding:8px 9px;background:#fff}.lb-row.lb-mine{background:#fffbe6;border:2px solid var(--ink)}.lb-rk{display:inline-grid;place-content:center;width:28px;height:28px;border-radius:8px;background:#e8f0fe;color:#123c9c;font:900 14px/1 Arial;flex-shrink:0;border:1.5px solid #b8cceb}.lb-rk.rk1{background:#ffd700;color:var(--ink);border-color:var(--ink)}.lb-rk.rk2{background:#e2e8f0;color:var(--ink);border-color:var(--ink)}.lb-rk.rk3{background:#f6b26b;color:var(--ink);border-color:var(--ink)}
+.lb-mid{flex:1;min-width:0}.lb-mid strong{display:block;font-size:14.5px;color:#0d2c72;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lb-mid em{font-style:normal;margin-left:5px;padding:1px 5px;border-radius:6px;background:#1445d1;color:#fff;font-size:11px;font-weight:800}.lb-mid small{margin:2px 0 0;font-size:11.5px;color:#526682;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lb-sc{text-align:right;flex-shrink:0;display:flex;align-items:center;gap:5px}.lb-tier{display:inline-grid;place-content:center;width:24px;height:24px;border:1.5px solid var(--ink);background:var(--yellow);border-radius:6px;font:900 italic 13px/1 Arial}.lb-sc b{font-size:15px;color:#0e338a}
 .result .body{padding-bottom:10px}.result .scorehead{margin:4px 0 8px}.result .effect.analysis{padding:11px 12px;margin:8px 0 11px}.result .an-lead{margin:0 0 6px;font-size:14.5px}.result .an-card{padding:8px 10px;margin-top:6px}.result .an-card p{margin:4px 0;font-size:13.5px;line-height:1.48}.result .an-why{padding:6px 8px}.result .mainbtn{min-height:50px;font-size:18px;padding:8px 10px}.result .reviewbtn{margin-bottom:8px;font-size:17.5px}.result .pair{margin:9px 0 4px}
 .mem-slot{padding:2px 17px calc(16px + env(safe-area-inset-bottom,0px));background:radial-gradient(#cfdef2 1px,transparent 1px) 0 0/9px 9px,var(--ice)}
 .mem-card{border:2.5px solid var(--ink);border-radius:12px;background:#fff;box-shadow:0 3px 0 var(--ink);padding:0;margin:0;overflow:hidden;color:var(--ink)}
@@ -1888,7 +1896,30 @@ if(ticket)challenger=ticket.r;
 const zone=params.has('test')?'test':params.get('qa')==='1'?'qa':'live';
 const histKey=zone==='live'?'history':'history.'+zone;
 const clueKey=zone==='live'?'drawclue':'drawclue.'+zone;
+const lbApi='https://tgsjevtmwlfulrwhesdu.supabase.co/functions/v1/leaderboard';
+const lbZone=zone==='qa'?'qa':'live';
+const lbSubmitted={};
 let currentDeck=classic,activeScenes=selectScenes(classic),duel=false,drawCache=null;
+function beijingWeekKey(nowMs=Date.now()){
+ const d=new Date(nowMs+8*3600*1000);
+ const day=d.getUTCDay()||7;
+ d.setUTCDate(d.getUTCDate()+4-day);
+ const yearStart=new Date(Date.UTC(d.getUTCFullYear(),0,1));
+ const weekNo=Math.ceil((((d.getTime()-yearStart.getTime())/86400000)+1)/7);
+ return d.getUTCFullYear()+'-W'+String(weekNo).padStart(2,'0')
+}
+function weeklyDeck(weekKey){
+ let h=2166136261;
+ for(let i=0;i<weekKey.length;i++){h^=weekKey.charCodeAt(i);h=Math.imul(h,16777619)}
+ const rng=()=>{h=(h+0x6D2B79F5)|0;let t=Math.imul(h^(h>>>15),1|h);t=(t+Math.imul(t^(t>>>7),61|t))^t;return((t^(t>>>14))>>>0)/4294967296};
+ return block('',rng)[0]
+}
+function escHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function getLbPid(){
+ let v=get('lb.pid');
+ if(typeof v!=='string'||!/^[0-9a-f]{16,32}$/.test(v)){v=makeId();put('lb.pid',v)}
+ return v
+}
 function storageOk(){try{const k='pm90._probe';localStorage.setItem(k,'1');const ok=localStorage.getItem(k)==='1';localStorage.removeItem(k);return ok}catch{return false}}
 let canStore=storageOk();
 function makeId(){try{if(typeof crypto!=='undefined'&&crypto.getRandomValues)return Array.from(crypto.getRandomValues(new Uint8Array(8)),i=>i.toString(16).padStart(2,'0')).join('')}catch{}return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
@@ -2072,14 +2103,19 @@ function home(){
  const crack='<svg class="spark XYZ" viewBox="0 0 60 75" fill="currentColor" stroke="#091a37" stroke-width="3"><path d="M4 0L50 24 27 27 58 51 8 32 24 24Z"/><path d="M0 53L38 55 8 68Z"/></svg>';
  const vsBox=challenger?'<div class="vs"><div>好友「'+challenger.title+'」 <b>'+challenger.score+' 分</b>，同题比一局？</div><div class="vs-sub">'+btn('viewVs','查看这局复盘（含答案）','vslink','rule')+'</div></div>':'';
  const histBtn=btn('history','历史战绩'+(histCount?'（'+histCount+'局）':''),'histbtn','rule');
- const subRow=challenger&&!ongoing?'<div class="home-pair">'+btn('random','随机新开一局','histbtn','retry')+histBtn+'</div>':histBtn;
+ const subRow=challenger&&!ongoing
+  ? '<div class="home-pair">'+btn('random','随机新开一局','histbtn','retry')+histBtn+'</div>'
+  : !ongoing
+   ? '<div class="home-pair">'+btn('board','排行榜 · 擂台','histbtn boardbtn','star')+histBtn+'</div>'
+   : histBtn;
+ const showMenuBoard=challenger||ongoing;
  show(`<section class="sheet home"><div class="top"><div class="brand">${icon('hat',25)}厦大 MEM · 职场挑战</div>${btn('rule','玩法','mini','rule')}</div>
  <div class="posterzone"><h1 class="hero-title" aria-label="项目经理生存挑战">${crack.replace('XYZ','')}${crack.replace('XYZ','r')}<span data-t="项目经理">项目经理</span><em data-t="生存挑战">生存挑战</em></h1>${art}<div class="hero-call">这个项目，你能撑到第几天？</div></div>
  <div class="hub">${vsBox}<p class="smallline">1分钟 · 8道职场拍板题，接手一条饮料新产线！</p>
  <div class="nums"><div><b>1000<i>万</i></b><span>项目预算</span></div><div><b>90<i>天</i></b><span>交付期限</span></div><div><b>8<i>关</i></b><span>32题随机抽</span></div></div>
  ${btn(ongoing?'resume':'start',ongoing?'继续上次挑战':challenger?'接受同题挑战':'开始挑战','mainbtn','bolt')}
  ${subRow}
- <div class="menu">${ongoing?btn('restart',challenger?'接好友挑战':'重新开局','mini','retry'):saved?btn('resume','上局战报','mini','flag'):btn('invite','邀请好友','mini','share')}<span>·</span>${btn('stats','我的战况','mini','chart')}${ongoing||saved?'<span>·</span>'+btn('invite','邀请好友','mini','share'):''}</div></div>
+ <div class="menu">${ongoing?btn('restart',challenger?'接好友挑战':'重新开局','mini','retry'):saved?btn('resume','上局战报','mini','flag'):btn('invite','邀请好友','mini','share')}<span>·</span>${showMenuBoard?btn('board','排行榜','mini','star')+'<span>·</span>':''}${btn('stats','我的战况','mini','chart')}${ongoing||saved?'<span>·</span>'+btn('invite','邀请好友','mini','share'):''}</div></div>
  <footer>厦大 MEM 学生课程作品 · 虚构情境 · 非官方测评<br><span style="display:inline-block;margin-top:5px">匿名统计参与和邀请回流，详见玩法</span></footer></section>`)
 }
 function frame(r,html,delta=false,over=false,extra=''){
@@ -2204,8 +2240,16 @@ function result(){
  const versus=duel&&challenger?'<div class="vs">好友 '+challenger.score+' 分 · <b>'+(r.score===challenger.score?'平分，再战一局？':r.score>challenger.score?'你领先 '+(r.score-challenger.score)+' 分':'还差 '+(challenger.score-r.score)+' 分追平')+'</b></div>':'';
  const storeWarn=!canStore?'<div class="warnbox">当前浏览器未开启本地存储或处于无痕模式，本局战绩无法保存到历史记录，刷新后可能丢失。</div>':'';
  const qr=memQrSrc();
+ const wk=beijingWeekKey(),isWk=currentDeck===weeklyDeck(wk);
+ const rid=activeRoundId(),sub=lbSubmitted[rid];
+ const savedNick=typeof get('lb.nick')==='string'?get('lb.nick'):'';
+ const lbBar=sub
+  ? `<div class="lb-bar lb-done"><span>🏆 ${sub.syncedWeekly?'本周擂台':'全网总榜'}第 <b>${sub.bestRank}</b> 名 / 共 ${sub.total} 人${!sub.improved&&sub.thisRank!==sub.bestRank?'（本局等效第'+sub.thisRank+'名）':''}</span>${btn(sub.syncedWeekly?'boardWeekly':'board','看榜单','jump-inline','star')}</div>`
+  : `<div class="lb-bar"><input type="text" id="lb-nick" maxlength="12" placeholder="填昵称上${isWk?'本周擂台':''}榜看第几名" value="${escHtml(savedNick)}">${btn('submitRank','上榜看排名','lb-sub','star')}</div>`;
  const memSlot=`<div class="mem-slot"><div class="mem mem-card"><div class="mem-banner">你想做得更好吗？你想有更高的提升吗？你想掌握更深刻的项目管理知识吗？<strong>那就来读吧！</strong></div><div class="mem-body"><div class="mem-grid"><div class="mem-info"><span class="mem-school">厦门大学管理学院</span><strong>工程管理硕士（MEM）</strong><span class="mem-code">非全日制 · 专业代码 125601</span><a class="mem-btn" href="${memUrl}" target="_blank" rel="noopener" id="mem">点击查看项目介绍</a></div>${qr?'<div class="mem-qrwrap"><img class="mem-qr" alt="扫码查看厦门大学MEM项目介绍" src="'+qr+'"><span>扫码看专业介绍</span></div>':''}</div><small>招生信息以厦门大学当年招生简章为准 · 《互联网与新媒体营销》第4组课程作品 · 虚构情境 · 评分仅供娱乐 · © 每个孩子都是奇迹</small></div></div></div>`;
- show(frame(r,`<div class="kicker"><span>${r.win?'挑战成功':r.done?'未达交付目标':'第 '+r.day+' 天出局'} · ${r.score} 分</span><span>本机最佳 ${best} 分</span></div><div class="scorehead"><div><h2>${r.title}</h2><p class="remark">${r.desc}</p></div><div class="rank">${r.tier}<small>评级</small></div></div>${versus}${storeWarn}<div class="effect analysis"><b>本局复盘</b>${analysisOf(r,activeScenes,currentDeck,path)}</div>${btn('review','回看我的'+r.logs.length+'次决策','mainbtn reviewbtn','rule')}${btn('poster','晒战绩，挑战好友','mainbtn','share')}<div class="pair">${btn('random','换题再战','alt','retry')}${btn('history','历史战绩','alt','chart')}</div>`,false,true,memSlot));
+ show(frame(r,`<div class="kicker"><span>${r.win?'挑战成功':r.done?'未达交付目标':'第 '+r.day+' 天出局'} · ${r.score} 分${isWk?' · 本周擂台':''}</span><span>本机最佳 ${best} 分</span></div><div class="scorehead"><div><h2>${r.title}</h2><p class="remark">${r.desc}</p></div><div class="rank">${r.tier}<small>评级</small></div></div>${versus}${storeWarn}<div class="effect analysis"><b>本局复盘</b>${analysisOf(r,activeScenes,currentDeck,path)}</div>${lbBar}${btn('review','回看我的'+r.logs.length+'次决策','mainbtn reviewbtn','rule')}${btn('poster','晒战绩，挑战好友','mainbtn','share')}<div class="pair">${btn('random','换题再战','alt','retry')}${btn('history','历史战绩','alt','chart')}</div>`,false,true,memSlot));
+ const nickEl=document.getElementById('lb-nick');
+ if(nickEl)nickEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitRank()}});
  document.getElementById('mem').onclick=()=>track('mem')
 }
 function close(){modal.hidden=true;modal.innerHTML='';document.body.style.overflow='';app.removeAttribute('inert');if(prevFocus?.isConnected)prevFocus.focus({preventScroll:true})}
@@ -2401,6 +2445,64 @@ function openClueCandidate(idx){
   backLabel:'返回核对页'
  })
 }
+function renderBoardRows(data,tab){
+ const meBox=data.me
+  ? `<div class="lb-me"><b>你的${tab==='weekly'?'本周':'总榜'}最佳：第 ${data.me.rank} 名</b><span>共 ${data.total} 人上榜 · ${data.me.score} 分（${data.me.tier} · ${escHtml(data.me.title)}）</span></div>`
+  : `<div class="lb-me lb-me-empty"><span>当前共 ${data.total} 人上榜，打完任意一局即可填昵称上榜看排名。</span></div>`;
+ const list=data.top&&data.top.length
+  ? '<div class="lb-list">'+data.top.map(r=>`<div class="lb-row${r.isMe?' lb-mine':''}"><span class="lb-rk rk${r.rank<=3?r.rank:''}">${r.rank}</span><div class="lb-mid"><strong>${escHtml(r.nickname)}${r.isMe?'<em>我</em>':''}</strong><small>${escHtml(r.title)} · ${r.cost}万 / ${r.due}天 / 质${r.quality} / 士${r.mood}</small></div><div class="lb-sc"><span class="lb-tier">${r.tier}</span><b>${r.score}分</b></div></div>`).join('')+'</div>'
+  : '<div class="emptybox">榜单虚位以待，打完一局填个昵称抢占第 1 名！</div>';
+ return meBox+list
+}
+async function openBoard(tab='all'){
+ const wk=beijingWeekKey(),wkNum=wk.split('-W')[1]||wk;
+ const tabs=`<div class="lb-tabs"><button type="button" class="lb-tab${tab==='all'?' on':''}" data-a="boardAll">全网总榜</button><button type="button" class="lb-tab${tab==='weekly'?' on':''}" data-a="boardWeekly">本周擂台（第${wkNum}周）</button></div>`;
+ const weeklyBanner=tab==='weekly'
+  ? `<div class="lb-wkbox"><p>本周（${wk}）全网固定同一套 8 关题，同题冲榜更公平。</p>${btn('startWeekly','挑战本周擂台题','mainbtn','bolt')}</div>`
+  : '';
+ popup('玩家排行榜',`${tabs}${weeklyBanner}<div id="lb-slot"><p class="hist-note">正在读取实时榜单…</p></div><small>榜单经服务端按答题序列实时验分，每人每榜保留最佳成绩，防刷分占榜。</small>${btn('close','返回','alt')}`);
+ const slot=document.getElementById('lb-slot');
+ if(zone==='test'){if(slot)slot.innerHTML='<div class="emptybox">本地测试模式（test=1）不连接云端榜单。</div>';return}
+ try{
+  const ac=typeof AbortController!=='undefined'?new AbortController():null;
+  const tm=ac?setTimeout(()=>ac.abort(),8000):0;
+  const res=await fetch(lbApi+'?board='+tab+'&zone='+lbZone+'&player='+encodeURIComponent(getLbPid()),{cache:'no-store',signal:ac?.signal});
+  clearTimeout(tm);
+  if(!res.ok)throw Error();
+  const data=await res.json();
+  if(!data.ok)throw Error();
+  if(slot&&slot.isConnected)slot.innerHTML=renderBoardRows(data,tab)
+ }catch{
+  if(slot&&slot.isConnected)slot.innerHTML='<div class="warnbox">暂时连不上云端榜单（可能受当前网络影响），不影响正常挑战与复盘，请稍后再试。</div>'
+ }
+}
+async function submitRank(){
+ const input=document.getElementById('lb-nick');
+ const nick=(input?input.value:'').replace(/[\u0000-\u001F\u007F<>`"'\\]/g,'').replace(/\s+/g,' ').trim().slice(0,12);
+ if(!nick)return msg('请先输入一个昵称（最多12字）');
+ put('lb.nick',nick);
+ if(zone==='test')return msg('测试模式不提交云端榜单');
+ if(location.protocol==='file:'&&lbZone==='live')return msg('单机离线版不支持提交线上榜单，请用在线网址体验');
+ const r=play();if(!r.stop)return;
+ const wk=beijingWeekKey(),isWk=currentDeck===weeklyDeck(wk);
+ const board=isWk?'weekly':'all';
+ const bEl=document.querySelector('[data-a=submitRank]');
+ if(bEl){bEl.disabled=true;bEl.textContent='提交中…'}
+ try{
+  const ac=typeof AbortController!=='undefined'?new AbortController():null;
+  const tm=ac?setTimeout(()=>ac.abort(),9000):0;
+  const res=await fetch(lbApi,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({zone:lbZone,board,player:getLbPid(),nickname:nick,choice:packRun(currentDeck,path)}),signal:ac?.signal});
+  clearTimeout(tm);
+  const data=await res.json();
+  if(!res.ok||!data.ok)throw Error(data.error||'fail');
+  lbSubmitted[activeRoundId()]=data;
+  msg('已上榜！当前第 '+data.bestRank+' 名 / 共 '+data.total+' 人');
+  result()
+ }catch{
+  if(bEl){bEl.disabled=false;bEl.textContent='上榜看排名'}
+  msg('榜单提交失败，请检查网络后重试')
+ }
+}
 
 function stats(){
  let d=get('totals')||{};d.end=(+d.win||0)+(+d.lose||0);
@@ -2454,15 +2556,15 @@ async function card(sc){
  }catch(e){slot.innerHTML='<p>海报暂时没画好，你可以先复制挑战链接。</p>'+btn(sc?'copyScore':'copyInvite','复制邀请','alt')}
 }
 let locked=false;
-function start(useInvite=true){migrateSessionIfDone();runId=makeId();duel=!!(ticket&&useInvite);applyDeck(duel?ticket.deck:draw());path='';track('start');if(duel)track('duel');question()}
-const actions={home,rule:rules,start,random:()=>start(false),review:()=>review(),stats,history:openHistory,viewVs:openVsReview,clueCheck:openClueCheck,runClue:runClueCheck,invite:()=>card(false),poster:()=>card(true),copyInvite:()=>copyText(false),copyScore:()=>copyText(true),close,
+function start(useInvite=true,forcedDeck=''){migrateSessionIfDone();runId=makeId();duel=!!(!forcedDeck&&ticket&&useInvite);applyDeck(forcedDeck||(duel?ticket.deck:draw()));path='';track('start');if(duel)track('duel');question()}
+const actions={home,rule:rules,start,random:()=>start(false),startWeekly:()=>{close();start(false,weeklyDeck(beijingWeekKey()))},board:()=>openBoard('all'),boardAll:()=>openBoard('all'),boardWeekly:()=>openBoard('weekly'),submitRank,review:()=>review(),stats,history:openHistory,viewVs:openVsReview,clueCheck:openClueCheck,runClue:runClueCheck,invite:()=>card(false),poster:()=>card(true),copyInvite:()=>copyText(false),copyScore:()=>copyText(true),close,
  resume:()=>{applyDeck(saved.deck);duel=!!(ticket&&saved.deck===ticket.deck&&saved.duel!==false);runId=saved.rid||saved.r||makeId();path=saved.path;meter.resume(saved);({feedback,question,result})[saved.mode]()},
  restart:()=>popup('重新开始？','<p>这会替换本机未完成的挑战，最高分和历史战绩保留。</p>'+btn('reset',challenger?'接受同题挑战':'重新开局','mainbtn')+(challenger?btn('resetRandom','随机新开一局','alt','retry'):'')+btn('close','保留进度','alt')),
  reset:()=>{close();start()},resetRandom:()=>{close();start(false)},next:()=>play().stop?result():question()};
 document.addEventListener('click',e=>{
  if(e.target===modal){close();return}let b=e.target.closest('[data-a]');if(!b)return;let a=b.dataset.a;
- if(locked&&/^(pick.|next|start|random|resume|reset|resetRandom)$/.test(a))return;
- if(/^(pick.|next|start|random|resume|reset|resetRandom)$/.test(a)){locked=true;setTimeout(()=>locked=false,320)}
+ if(locked&&/^(pick.|next|start|random|startWeekly|resume|reset|resetRandom)$/.test(a))return;
+ if(/^(pick.|next|start|random|startWeekly|resume|reset|resetRandom)$/.test(a)){locked=true;setTimeout(()=>locked=false,320)}
  if(/^pick[0-3]$/.test(a)&&mode==='question'){path+=a[4];let r=play();if(r.stop){track(r.win?'win':'lose');recordCurrentRun()}feedback()}
  else if(a==='reviewAt')review(Number(b.dataset.step));
  else if(a==='scrollStep')scrollToStep(Number(b.dataset.step));
