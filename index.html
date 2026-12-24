@@ -35,6 +35,7 @@ html,body{min-height:100%;margin:0}body{background:radial-gradient(circle,#527de
 .menu{gap:clamp(8px,3.3vw,19px)}.menu .mini{flex-shrink:0;white-space:nowrap}.option{text-wrap:pretty}.vs{text-wrap:balance}.left .under{white-space:nowrap}
 .histbtn{width:100%;margin-top:11px;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);font-weight:900;font-size:17px;min-height:48px;display:flex;gap:8px;justify-content:center;align-items:center;padding:8px 12px}
 .histbtn:active{box-shadow:0 1px var(--ink);transform:translateY(2px)}
+.home-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:11px}.home-pair .histbtn{margin-top:0;font-size:15.5px;padding:8px 6px;gap:5px;white-space:nowrap}
 .vs-sub{margin-top:6px}.vslink{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:#1a3d9c;border:1.5px solid #9dc3ff;color:#fff;font-size:13px;font-weight:750;min-height:30px}
 .reviewbtn{background:#fff;color:var(--ink);margin-bottom:10px;font-size:19px}
 .warnbox{background:#fff3e0;border:2px solid #c45100;color:#7a2e00;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5;margin:10px 0}
@@ -71,7 +72,7 @@ html,body{min-height:100%;margin:0}body{background:radial-gradient(circle,#527de
 .mem-card small{color:#536680;font-size:11px;line-height:1.45;border-top:1px dashed #d3e0f2;padding-top:7px}
 @media(min-width:900px){.sheet.result{grid-template-columns:50% 50%;grid-template-rows:auto 1fr;min-height:0}.result .left{grid-column:1;grid-row:1;justify-content:flex-start;gap:10px;padding:16px 0 12px}.result .left .progress{margin:6px 27px 4px}.result .deskpic{margin:4px auto}.result .deskpic .art{aspect-ratio:1.95}.result .deskpic .art img{object-position:50% 24%}.result .mem-slot{grid-column:1;grid-row:2;background:radial-gradient(circle,#719dff55 1px,transparent 1.3px) 0 0/6px 6px,#174ace;border-right:3px solid var(--ink);padding:8px 22px 20px;display:flex;flex-direction:column;justify-content:flex-end}.result .body{grid-column:2;grid-row:1/-1;justify-content:flex-start;padding:20px 24px 18px}.result .effect.analysis{font-size:14.5px}.result .pair{margin-top:10px;margin-bottom:0}}
 @media(max-width:388px){.menu{gap:10px}.menu .mini{font-size:14px}.vs{font-size:14px}.option{font-size:16px;padding-left:9px;padding-right:9px;gap:8px}.left .under{font-size:11.5px}.body{padding-left:14px;padding-right:14px}.mem-slot{padding-left:14px;padding-right:14px}.strip{font-size:13px}.strip button{font-size:13px}.stat strong{font-size:22px}.hist-nums,.ro-nums{font-size:11.5px}.histbtn{font-size:16px;min-height:44px}.reviewbtn{font-size:17px}.mem-qr{width:84px;height:84px}.mem-info strong{font-size:15px}}
-@media(max-width:345px){.menu{gap:7px}.menu .mini svg{display:none}.left .under{font-size:10px}.smallline{font-size:14px}.vs{font-size:13px}.stat label{font-size:12px}.top .brand{font-size:13px}.strip{font-size:12px}.pair .alt{font-size:14px}.hist-nums,.ro-nums{grid-template-columns:repeat(2,1fr)}.mem-qr{width:76px;height:76px}.mem-grid{gap:8px}}
+@media(max-width:345px){.menu{gap:7px}.menu .mini svg{display:none}.left .under{font-size:10px}.smallline{font-size:14px}.vs{font-size:13px}.stat label{font-size:12px}.top .brand{font-size:13px}.strip{font-size:12px}.pair .alt{font-size:14px}.hist-nums,.ro-nums{grid-template-columns:repeat(2,1fr)}.mem-qr{width:76px;height:76px}.mem-grid{gap:8px}.home-pair{gap:7px}.home-pair .histbtn{font-size:13.5px;padding:7px 4px}}
 </style></head>
 <body><main id="app" tabindex="-1"></main><div id="modal" hidden></div><div id="toast" role="status"></div>
 <noscript>请开启 JavaScript 后体验。</noscript>
@@ -2070,12 +2071,14 @@ function home(){
  const histCount=readHistory().length;
  const crack='<svg class="spark XYZ" viewBox="0 0 60 75" fill="currentColor" stroke="#091a37" stroke-width="3"><path d="M4 0L50 24 27 27 58 51 8 32 24 24Z"/><path d="M0 53L38 55 8 68Z"/></svg>';
  const vsBox=challenger?'<div class="vs"><div>好友「'+challenger.title+'」 <b>'+challenger.score+' 分</b>，同题比一局？</div><div class="vs-sub">'+btn('viewVs','查看这局复盘（含答案）','vslink','rule')+'</div></div>':'';
+ const histBtn=btn('history','历史战绩'+(histCount?'（'+histCount+'局）':''),'histbtn','rule');
+ const subRow=challenger&&!ongoing?'<div class="home-pair">'+btn('random','随机新开一局','histbtn','retry')+histBtn+'</div>':histBtn;
  show(`<section class="sheet home"><div class="top"><div class="brand">${icon('hat',25)}厦大 MEM · 职场挑战</div>${btn('rule','玩法','mini','rule')}</div>
  <div class="posterzone"><h1 class="hero-title" aria-label="项目经理生存挑战">${crack.replace('XYZ','')}${crack.replace('XYZ','r')}<span data-t="项目经理">项目经理</span><em data-t="生存挑战">生存挑战</em></h1>${art}<div class="hero-call">这个项目，你能撑到第几天？</div></div>
  <div class="hub">${vsBox}<p class="smallline">1分钟 · 8道职场拍板题，接手一条饮料新产线！</p>
  <div class="nums"><div><b>1000<i>万</i></b><span>项目预算</span></div><div><b>90<i>天</i></b><span>交付期限</span></div><div><b>8<i>关</i></b><span>32题随机抽</span></div></div>
  ${btn(ongoing?'resume':'start',ongoing?'继续上次挑战':challenger?'接受同题挑战':'开始挑战','mainbtn','bolt')}
- ${btn('history','历史战绩'+(histCount?'（'+histCount+'局）':''),'histbtn','rule')}
+ ${subRow}
  <div class="menu">${ongoing?btn('restart',challenger?'接好友挑战':'重新开局','mini','retry'):saved?btn('resume','上局战报','mini','flag'):btn('invite','邀请好友','mini','share')}<span>·</span>${btn('stats','我的战况','mini','chart')}${ongoing||saved?'<span>·</span>'+btn('invite','邀请好友','mini','share'):''}</div></div>
  <footer>厦大 MEM 学生课程作品 · 虚构情境 · 非官方测评<br><span style="display:inline-block;margin-top:5px">匿名统计参与和邀请回流，详见玩法</span></footer></section>`)
 }
@@ -2454,12 +2457,12 @@ let locked=false;
 function start(useInvite=true){migrateSessionIfDone();runId=makeId();duel=!!(ticket&&useInvite);applyDeck(duel?ticket.deck:draw());path='';track('start');if(duel)track('duel');question()}
 const actions={home,rule:rules,start,random:()=>start(false),review:()=>review(),stats,history:openHistory,viewVs:openVsReview,clueCheck:openClueCheck,runClue:runClueCheck,invite:()=>card(false),poster:()=>card(true),copyInvite:()=>copyText(false),copyScore:()=>copyText(true),close,
  resume:()=>{applyDeck(saved.deck);duel=!!(ticket&&saved.deck===ticket.deck&&saved.duel!==false);runId=saved.rid||saved.r||makeId();path=saved.path;meter.resume(saved);({feedback,question,result})[saved.mode]()},
- restart:()=>popup('重新开始？','<p>这会替换本机未完成的挑战，最高分和历史战绩保留。</p>'+btn('reset',challenger?'接受同题挑战':'重新开局','mainbtn')+btn('close','保留进度','alt')),
- reset:()=>{close();start()},next:()=>play().stop?result():question()};
+ restart:()=>popup('重新开始？','<p>这会替换本机未完成的挑战，最高分和历史战绩保留。</p>'+btn('reset',challenger?'接受同题挑战':'重新开局','mainbtn')+(challenger?btn('resetRandom','随机新开一局','alt','retry'):'')+btn('close','保留进度','alt')),
+ reset:()=>{close();start()},resetRandom:()=>{close();start(false)},next:()=>play().stop?result():question()};
 document.addEventListener('click',e=>{
  if(e.target===modal){close();return}let b=e.target.closest('[data-a]');if(!b)return;let a=b.dataset.a;
- if(locked&&/^(pick.|next|start|random|resume|reset)$/.test(a))return;
- if(/^(pick.|next|start|random|resume|reset)$/.test(a)){locked=true;setTimeout(()=>locked=false,320)}
+ if(locked&&/^(pick.|next|start|random|resume|reset|resetRandom)$/.test(a))return;
+ if(/^(pick.|next|start|random|resume|reset|resetRandom)$/.test(a)){locked=true;setTimeout(()=>locked=false,320)}
  if(/^pick[0-3]$/.test(a)&&mode==='question'){path+=a[4];let r=play();if(r.stop){track(r.win?'win':'lose');recordCurrentRun()}feedback()}
  else if(a==='reviewAt')review(Number(b.dataset.step));
  else if(a==='scrollStep')scrollToStep(Number(b.dataset.step));
