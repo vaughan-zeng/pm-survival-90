@@ -2072,7 +2072,7 @@ function home(){
  const vsBox=challenger?'<div class="vs"><div>好友「'+challenger.title+'」 <b>'+challenger.score+' 分</b>，同题比一局？</div><div class="vs-sub">'+btn('viewVs','查看这局复盘（含答案）','vslink','rule')+'</div></div>':'';
  show(`<section class="sheet home"><div class="top"><div class="brand">${icon('hat',25)}厦大 MEM · 职场挑战</div>${btn('rule','玩法','mini','rule')}</div>
  <div class="posterzone"><h1 class="hero-title" aria-label="项目经理生存挑战">${crack.replace('XYZ','')}${crack.replace('XYZ','r')}<span data-t="项目经理">项目经理</span><em data-t="生存挑战">生存挑战</em></h1>${art}<div class="hero-call">这个项目，你能撑到第几天？</div></div>
- <div class="hub">${vsBox}<p class="smallline">接手一条饮料新产线，轮到你拍板了！</p>
+ <div class="hub">${vsBox}<p class="smallline">1分钟 · 8道职场拍板题，接手一条饮料新产线！</p>
  <div class="nums"><div><b>1000<i>万</i></b><span>项目预算</span></div><div><b>90<i>天</i></b><span>交付期限</span></div><div><b>8<i>关</i></b><span>32题随机抽</span></div></div>
  ${btn(ongoing?'resume':'start',ongoing?'继续上次挑战':challenger?'接受同题挑战':'开始挑战','mainbtn','bolt')}
  ${btn('history','历史战绩'+(histCount?'（'+histCount+'局）':''),'histbtn','rule')}
