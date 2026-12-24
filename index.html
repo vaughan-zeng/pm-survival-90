@@ -1915,14 +1915,17 @@ function weeklyDeck(weekKey){
  return block('',rng)[0]
 }
 function escHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let lbPidMem='';
 function getLbPid(){
+ if(lbPidMem)return lbPidMem;
  let v=get('lb.pid');
  if(typeof v!=='string'||!/^[0-9a-f]{16,32}$/.test(v)){v=makeId();put('lb.pid',v)}
+ lbPidMem=v;
  return v
 }
 function storageOk(){try{const k='pm90._probe';localStorage.setItem(k,'1');const ok=localStorage.getItem(k)==='1';localStorage.removeItem(k);return ok}catch{return false}}
 let canStore=storageOk();
-function makeId(){try{if(typeof crypto!=='undefined'&&crypto.getRandomValues)return Array.from(crypto.getRandomValues(new Uint8Array(8)),i=>i.toString(16).padStart(2,'0')).join('')}catch{}return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
+function makeId(){try{if(typeof crypto!=='undefined'&&crypto.getRandomValues)return Array.from(crypto.getRandomValues(new Uint8Array(8)),i=>i.toString(16).padStart(2,'0')).join('')}catch{}let s='';for(let i=0;i<16;i++)s+=Math.floor(Math.random()*16).toString(16);return s}
 function activeRoundId(){return (typeof meter!=='undefined'&&meter.round)?meter.round:(runId||(runId=makeId()))}
 function applyDeck(d){currentDeck=d;activeScenes=selectScenes(d)}
 function play(){return run(path,currentDeck)}
@@ -2499,7 +2502,7 @@ async function submitRank(){
   msg('已上榜！当前第 '+data.bestRank+' 名 / 共 '+data.total+' 人');
   result()
  }catch{
-  if(bEl){bEl.disabled=false;bEl.textContent='上榜看排名'}
+  if(bEl){bEl.disabled=false;bEl.innerHTML=icon('star',17)+'上榜看排名'}
   msg('榜单提交失败，请检查网络后重试')
  }
 }
