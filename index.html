@@ -1523,7 +1523,7 @@ module.exports = QRCode;
 ;
 // 数组依次为预计总投入、预计交付日、质量把握、团队士气。每轮在作出决定后结算联动。
 const initial=[896,86,68,78];
-const scenes=[
+const original=[
 [1,'周五 17:59','老板','刚准备打卡，老板发来语音','客户想提前20天拿到货，钱一分不加。今晚得回他，咱能接吗？','交付边界',[
 ['答应70天交货，连夜排抢工计划','客户已经把第70天写进会议纪要。两班倒，先挤出6天。',[24,-6,-4,-12]],
 ['谈分批交付，70天交样、90天量产','问清了，客户只缺展会样品。你约定单独试制，量产节点不动。',[18,0,1,4]],
@@ -1573,28 +1573,241 @@ const scenes=[
 ['请厂家驻场陪产，边带教边办交接','夜班也有人带，客户拉着你的团队拍了第一张合影。',[22,-1,7,12]]
 ],'把交付标准写进清单。硬性条件不能让步，非关键尾项要有责任人、期限和验证方式。']
 ];
+// 每组第一题保留原版 ID；其余选项可带延迟结算 [目标关卡下标, 说明, 四项变化]。
+const stages=['立项定标','采购选型','范围变更','排程协调','出厂验收','现场联调','试产验证','移交收尾'];
+const difficulty=['入门','进阶','高阶'];
+const levels=[1,1,0,0,1,1,0,0].map(x=>[x,1-x,1,2]);
+const bank=[
+[original[0],
+[1,'启动会','项目助理','群里12个“收到”，谁签字？','老板说“都听你的”。可生产要速度，质量要稳定，交付那天到底谁拍板？','验收责任',[
+['建个投票，少数服从多数','开会省了，投票却打成平局。还有人问能不能弃权。',[0,-1,-5,-3],[7,'当初没定签字权，客户又召集了一轮评审。',[8,4,-4,-6]]],
+['请发起人明确验收人、标准和升级路径','生产负责跑线，质量核对记录，客户代表签收。群名终于不用再改。',[2,1,6,5],[7,'第1天定好的授权表帮你少跑一轮会签。',[0,-1,0,2]]],
+['指定项目组里最懂设备的工程师签收','技术判断很快，客户却说他只有见证权。',[0,0,-3,-5],[4,'补请客户见证，厂家专门又开了一天机。',[9,2,1,0]]],
+['请三方各派一人，提前做一次模拟验收','三方把争议写进清单，连谁替缺席的人签字也定了。',[12,0,8,3]]
+],'签字权来自授权。开工前明确谁执行、谁确认、意见不一时谁裁决。'],
+[1,'预算评审','财务经理','这104万，还没花就有主了','预计总投入896万，余下104万。运营想拿60万建参观走廊，设备部说备用款还没留。','风险储备',[
+['批下走廊，反正还剩44万','效果图一小时出了三版。设备经理只问，紧急运费从哪儿出？',[60,0,0,5]],
+['先留104万，所有新增需求都等交付后再议','现金守住了。运营不肯配合拍摄，你要重新协调现场时段。',[0,2,1,-6]],
+['算风险敞口，获批后先做可拆展示区','备件和汇率风险先留足，缩小展示区后，运营也签了字。',[16,0,3,4],[4,'展示区可拆，发运通道不必再改。',[0,-1,0,0]]],
+['先做走廊基础，后面申请追加预算','基础开工了。财务把“追加预算”四个字圈了三遍。',[22,-1,-3,-1],[3,'追加未批，预埋基础挡住了运输路线。',[13,3,0,-5]]]
+],'预算上限减当前预测不等于可自由花掉的钱。先量化风险，再报批新增范围。'],
+[1,'指标谈判','客户厂长','同一条线，两个“每小时”','客户要每班8小时交付8万瓶合格品，其中换型占1小时，良率按98%估算。销售写了每小时1万瓶。','产能口径',[
+['按1万瓶签，换型单独记','有效生产只剩7小时。按约定良率，整班预计只能交6.86万瓶。',[0,-2,-8,0],[6,'产能缺口拖到试产才补，增加临时工装和验证。',[30,5,-6,-8]]],
+['按每小时1.15万瓶配置，先不留余量','理论上能交7.889万瓶。厂长指着空托盘说，还差1110瓶。',[8,0,-3,-2],[5,'补足节拍差，连续两班重新调机。',[11,2,0,-5]]],
+['按1.2万瓶配置，合同写清整班合格产出','7小时可产8.232万瓶合格品。两边约好实测换型时长。',[19,0,7,3]],
+['验证快换工装，换型压到半小时再按1.1万瓶签','验证通过，预计交8.085万瓶。时间余量紧，工装另备一套。',[8,2,4,0],[6,'快换动作已排练，换型时少停了一轮。',[0,-1,2,1]]]
+],'不计其他停机时，最低运行速度为80000÷7÷98%，向上取整为11662瓶/小时。改变换型时间也能改变需求。']
+],
+[original[1],
+[9,'比价会','采购专员','“包安装”三个字值多少钱？','甲报86万，卸货、安装、调试全包。乙报74万，预算按甲编制。乙的报价最后一行小字写着“设备送到厂门口”。','同口径比价',[
+['选乙，省下12万做奖金','仓库打来电话，十吨设备到了，谁负责搬进来？',[-12,-1,-3,0],[5,'乙方报价没包的三项服务合计补了19万。',[19,3,-2,-5]]],
+['让乙补齐边界后按同一清单比价','乙补项后报82万。你把厂门到车间的距离写进了合同。',[-4,1,4,2]],
+['选甲，把交接点和达标责任一起写清','设备进场有人盯，班长第一次没在群里追问“谁管”。',[0,0,5,3]],
+['让厂内班组承接乙的安装，另购调试服务','内部有档期，算上人工和服务后净省5万，班长要求错峰进场。',[-5,2,2,-2]]
+],'先把供货、搬运、安装、调试和验收边界对齐，再比较总价。'],
+[9,'谈付款','设备厂家','老板，打个九五折？','一台200万的定制机，厂家说预付90%就便宜10万。新厂刚搬家，交货还有两个月。','付款与履约风险',[
+['拿折扣，付清九成，派人每周催单','催单群很热闹，你能扣住的尾款却只剩一成。',[-10,-1,-3,-2],[4,'进度款已大半付清，协调整改多花了三天。',[8,3,-4,-5]]],
+['分里程碑付款，保留现场验收款','每笔钱都对应可检查的成果。双方终于不用按聊天记录对账。',[0,1,7,4]],
+['要预付款保函，核验有效期再付','担保有费用，折扣还剩一部分。你把延期时的展期也谈好了。',[-5,2,4,0]],
+['要求零预付，全部验收后结算','厂家把资金成本计回报价，给你留了一个稍晚的排期。',[12,3,3,-3]]
+],'把付款节点绑到可验证的产出。预付折扣要一起评估资金占用、履约保障和尾款约束。'],
+[9,'全期报价','财务经理','便宜的机器，电费贵了','甲80万，每年维护和用电18万。乙99万，每年11万。预计用4年，忽略折现和残值。报价基准是甲。','全寿命成本',[
+['选乙，验证能耗承诺并保留追偿条款','四年143万，比甲少9万。项目当期却得多付19万。',[19,0,6,1]],
+['选甲，腾出项目现金，登记运营成本差额','四年152万。财务接受当前预算优先，但请你解释多出的9万。',[0,0,1,-2]],
+['选乙，把四年节省的9万直接冲抵采购款','运营节省不能当场付给供应商，采购申请被退回。',[19,3,-3,-5]],
+['谈分期，乙首付只多8万，余款另付14万','含融资成本的总采购价102万。财务要求全额计入项目，现金压力稍缓。',[22,1,4,0]]
+],'四年总成本甲152万、乙143万。静态差额回收期约2.71年。项目投入和运营节约应分开核算。']
+],
+[original[2],
+[18,'接口冻结','信息主管','“顺便接一下系统呗”','仓库要自动回传产量，信息部说“就是多一列”。旧系统却把箱当单位，新线按瓶计数。','接口与数据口径',[
+['先按一箱24瓶写死，月底再对账','首批数据完美，直到销售带来了12瓶的小箱。',[3,-1,-6,-1],[5,'两种箱规混用，历史报表得重算。',[12,3,-3,-4]]],
+['明确箱规、零头和补传规则，再联测','工程师用半箱和重复扫码试了一遍，抓到一笔重复入库。',[11,1,8,4]],
+['先交核对表，签字确认自动接口分期做','本期守住边界，仓管每天多了一次人工核对。',[1,0,2,-4]],
+['采购通用网关，把接口和异常告警一起交','接口调通很快，采购经理提醒你，授权是按产线收费的。',[24,-2,6,0]]
+],'接口协议要写清单位、主数据、重复上报和异常处理。信息打通不等于数字能对上。'],
+[18,'图纸会签','厂房主管','门能进车，进不了设备','图纸写门高3.2米，现场量完只剩2.95米，包装机高3.05米。厂家今天要冻结结构。','现场条件核验',[
+['按旧图出厂，到了再找人协调','纸上有15厘米余量，现场少了10厘米。卷尺没同意签字。',[0,-1,-6,-4],[4,'进场路线返工，重新安排拆装及运输。',[23,4,-3,-5]]],
+['厂家拆分模块，重新确认运输及复装精度','两段设备能通过，复装后还要安排精度复验。',[12,1,6,1]],
+['核实另一条路线，审批通过后改走侧门','复核净高、转弯和承载条件后侧门可用，物流重新排班。',[5,2,4,3]],
+['改成低机架，走正式变更和重新验证','设备能整体进场，厂家多做了一轮结构校核。',[23,2,7,0]]
+],'图纸是起点。冻结设计前核实整条进场路径，变更还要覆盖复装和验收责任。'],
+[18,'变更报价','商务经理','“只加8万”还是“只晚两天”？','客户要新增打码。甲方案加8万、调试多4天，可用浮时1天。乙加14万、关键路径多2天。每晚1天另付4万驻场费。','工期与增量成本',[
+['选甲，按增加3天排程并计驻场费','浮时吸收1天，合计多花20万。方案便宜，工期多占一天。',[20,3,5,0]],
+['选乙，审批22万换回一天','14万改造加8万驻场。比甲多付2万，保住一天余量。',[22,2,5,1]],
+['只批甲的8万，调试全部算作浮时','现场负责人把网络计划发来，四天工作只有一天能吸收。',[8,0,-4,-3],[5,'漏报的三天驻场费连同工期偏差一起入账。',[12,3,-2,-4]]],
+['客户同意分期，先做接口预留并签补充协议','暂不承诺本期打码，预留件占去5万，二期还得重新进场。',[5,1,1,-3]]
+],'先扣除可用浮时，再算间接成本。甲多20万、晚3天，乙多22万、晚2天。要看当前更缺钱还是时间。']
+],
+[original[3],
+[31,'周计划','施工经理','两张进度表，一支安装队','两组输送机支架都排在周一安装，甲需2天且无浮时，乙需3天有2天浮时。日历上是并行，现场却只有一支合格队伍。','资源平衡',[
+['保留两张并行表，现场每天协调','队长被拉进两个早会。两边都等对方让路，关键作业晚开两天。',[2,2,-3,-7]],
+['先装卡住后续工序的支架，再转场','关键设备先就位，另一组用掉了两天浮时。',[0,0,4,2]],
+['从合格名录增派一队，安排统一交接','两处同时开工，协调成本上来了。',[18,-2,4,1]],
+['把可预装的组件交厂家提前完成','主队只做现场连接，车间多腾出了一块装配区。',[10,-1,3,3]]
+],'先看资源是否可同时投入，再看哪个作业有浮时。两条甘特图横线不会变出第二支队伍。'],
+[31,'到货协调','物流主管','货到了，厂房还没交钥匙','配套设备比计划早到5天，地坪还在养护，仓库只剩一个库位。厂家今晚要发第二车。','到货与现场准备',[
+['两车都发，先订临时中转仓','按期提货，新增二次搬运和仓租。财务发来一个问号。',[17,0,2,-2]],
+['按安装次序分批发，签保管和保险责任','第一车放进库位，第二车留厂待命，现场有空位再发。',[6,0,5,4]],
+['两车都暂存厂家，等厂房全交付再叫车','省了中转，错过了原车队档期。',[3,3,3,0]],
+['仅口头请厂家看着办，周一再确认','周一对方说“我以为你那边收货”。两车都上路了。',[0,-1,-5,-5],[5,'临时转仓缺交接记录，重新清点和补件。',[16,3,-2,-4]]]
+],'到货要与安装顺序和接货条件配套。明确暂存期间保管、保险和二次搬运的责任。'],
+[31,'抢工测算','计划工程师','老板要两天，哪条路能挤？','甲、乙两条并行路径分别剩12天和11天，完工取较晚者。甲每压1天花4万，乙每压1天花3万，各最多压2天。','双关键路径',[
+['只压甲2天，花8万','甲变10天，乙仍11天。老板要两天，你只买到了一天。',[8,-1,0,-3]],
+['两条各压1天，花7万','甲11天、乙10天，整体还是11天。',[7,-1,0,-2]],
+['甲压2天、乙压1天，花11万','两条路径都剩10天。正好买到两天，没有多花一笔。',[11,-2,1,0]],
+['两条都压2天，花14万','甲10天、乙9天。多花3万给乙留了浮时，总工期仍是10天。',[14,-2,1,-2]]
+],'完工看最长路径。压缩甲以后，乙也会成为约束。花11万是题设下提前两天的最低直接成本。']
+],
+[original[4],
+[46,'出厂见证','设备工程师','厂家说，视频里都跑过了','包装机准备发货。视频里箱子码得整整齐齐，镜头一转，铭牌却是隔壁那台。','实物与证据',[
+['同型号就行，等现场再验本机','视频确实流畅。现场拆箱才发现，你的机器少了一个选配模块。',[0,-1,-7,-4],[5,'选配件跨省补发，整线联调让出三个班次。',[18,3,-4,-6]]],
+['视频连线核对序列号，按清单见证试机','镜头对准铭牌、工装和实测读数，双方当场确认记录。',[4,1,7,2]],
+['委托当地第三方按合同工况见证','当天拿到带设备编号的报告，尾款才有了放行依据。',[13,0,8,3]],
+['安排自家验收组出差，重新跑完整流程','核验完机器，班长还带回一张换型诀窍清单。',[8,3,10,4]]
+],'型号相同不代表配置相同。见证记录要能追溯到本机、工况、时间和结果。'],
+[46,'试料争议','工艺工程师','“长得一样”就能替考？','量产用轻量瓶，厂家只备了厚壁样瓶。空瓶输送最怕倒瓶。专车明天发，等真正的样瓶要两天。','代表性工况',[
+['用厚瓶跑满两小时，暂按全部通过发货','两小时零倒瓶。轻量瓶第一次上机，大家才发现它特别爱躺。',[0,-1,-8,-2],[5,'导向件需重新调整，现场追加一轮验证。',[18,4,-4,-5]]],
+['急送真瓶，先把独立工位验完','并行完成其他项目，真瓶到场专测易倒瓶的区段。',[9,1,8,2]],
+['列出未验项，签现场补测责任并留款','机器赶上车了，现场要多排一次带料测试。',[4,2,4,-2]],
+['等齐全部包材，再按最不利工况整线复验','多等两个工作日，发现一处高速转弯积瓶。',[5,3,12,2]]
+],'测试材料要覆盖真实运行风险。无法验证的部分应保留为未关闭项，明确补测条件。'],
+[46,'性能见证','质量主管','平均99%，为什么还不签？','合同要求三档速度各自合格率不低于98%。每档测1000瓶，分别有998、995、977瓶合格。还有两小时见证时间。','分档验收',[
+['合计2970瓶合格，按99%放行','客户指了指合同里的“各自”二字。高速档还差3瓶。',[0,-1,-9,-3],[5,'高速档缺正式整改记录，客户代表要求到场重验。',[13,4,-3,-5]]],
+['调好高速档，按合同复测该档并保留原记录','厂家定位到高速抖动，按约定重测1000瓶，合格986瓶。',[7,1,10,2]],
+['高速档再测100瓶，凑满合格数就发','就算新增100瓶全合格，1077除以1100仍低于98%。',[2,1,-6,-5],[5,'补测方案被退回，重新约定见证窗口。',[7,3,-4,-2]]],
+['排查共因，整改后重跑三档测试','多花了一个班次，也确认了调整没有影响其他两档。',[12,2,13,1]]
+],'门槛按档设定就要逐档核对。高速档只有97.7%，汇总99%不能抵消单项不合格。']
+],
+[original[5],
+[58,'现场联调','自动化主管','一只纸箱，两次入库','扫码枪断线重连，屏幕显示两箱，可传送带上只有一箱。仓管问我另一箱是不是隐身了。','重复报文处理',[
+['每班结束人工冲销多出的数量','月底库存看起来对了。仓管拿着修正表问，能不能再招一个我？',[1,0,-5,-9],[7,'交接前逐笔补核异常记录，又加两个班。',[6,2,-4,-4]]],
+['用唯一箱码去重，模拟断线和补传','同一箱重发五次，账上还是一箱。组长松了一口气。',[9,1,9,4]],
+['把间隔小于5秒的扫码全部忽略','一快起来，两箱真货也被当成了重复。',[2,-1,-7,-3],[6,'试产盘点少了整排货，回滚过滤规则。',[10,3,-4,-4]]],
+['先隔离异常队列，厂家并行修复和复测','正常箱照常入库，异常记录有专人逐条关闭。',[21,-2,6,6]]
+],'要识别同一笔业务，不能只看间隔。用唯一标识核对重发、漏发和乱序后的账实一致性。'],
+[58,'跨厂联调','集成经理','两家厂家都发了满分截图','灌装机说“我没停”，包装机说“我没堵”。两台日志差了7分钟，没人说得清谁先发了等待信号。','故障定位',[
+['统一时间基准，抓同一箱的进出信号','两张日志终于能叠在一起。等待信号比报警早了三秒。',[6,1,8,8]],
+['按合同分别罚两家，催他们当天出结论','两家都换来了商务经理。现场一下多了四个开会的人。',[1,-1,-6,-15],[6,'原因没有定位，同一故障在试产又出现。',[13,4,-5,-4]]],
+['先加缓冲段，给信号排查争取时间','产出暂时恢复，团队同时保留了事件追踪。',[24,-2,3,2]],
+['组织联合复现，逐段隔离再回放','双方在同一次停机记录上签字，当晚关掉了两个互相甩锅的群。',[11,2,11,11]]
+],'先统一时钟和对象标识，再重建因果顺序。相关的两个报警未必互为原因。'],
+[58,'产能爬坡','运营经理','最快的设备，还要再提速？','小瓶切换到大瓶，串联三段每分钟稳定跑200、160、180瓶。大瓶目标175瓶，暂不计损耗。厂商同时递来四份改造单。','系统瓶颈',[
+['首段提到240，花8万','第一段喜提纪录，第二段前的空位却越来越少。整线仍是160。',[8,-1,-4,-5],[6,'为兑现175瓶目标，临时返场处理第二段。',[20,4,-2,-4]]],
+['第二段提到178，花12万','整线达到178，离目标有3瓶余量。下一步盯住末段。',[12,1,7,3]],
+['末段提到220，花9万','末段等料更久了。主管说，空转不能算产量。',[9,0,-3,-4],[6,'第二段仍卡在160，只好再排改造窗口。',[17,3,-3,-3]]],
+['第二段提到200，花24万','整线达到180，瓶颈转移到末段。多花12万只多出2瓶。',[24,1,9,1]]
+],'串联稳态产出受最低能力限制。达标方案中，第二段从160升到178最省钱。超过180后要重新找瓶颈。']
+],
+[original[6],
+[69,'试产日报','生产经理','日报里消失的47分钟','试产总表少了47分钟。班长说“都是小停机，单次没到5分钟就没填”。客户下午来要记录。','损失分类',[
+['保留原表，按事件日志补录并分类','原来小停机集中在换卷后。一次复盘找回了47分钟的去向。',[5,1,9,5]],
+['统一填成换班，日报今天就能发','报表平了，换班组长却带着考勤表来敲门。',[0,-1,-10,-8],[7,'交接时记录矛盾，客户要求重建试产台账。',[10,4,-6,-5]]],
+['先发带缺口说明的日报，下一班自动采集复核','客户同意次日补齐，夜班有人盯采集器。',[11,0,7,-2]],
+['请双方全程见证，重新跑一班','新记录完整，客户也拿到了前一班缺口的说明。',[16,2,12,3]]
+],'设定最小记录粒度时也要保留总量核对。高频小停机可能比一次大停机损失更大。'],
+[69,'试产验收','客户代表','试产的样品，全是白班的','白班熟练工跑得漂亮，今晚换新班组，还要做一次换型。销售说客户只想看最好的一面。','可重复性',[
+['安排熟练工全程代班，按最佳结果上报','演示很顺。客户问夜班自己能不能跑，会议室突然很安静。',[4,-1,-8,-8],[7,'夜班独立操作没有验证，交接前被要求补考。',[10,3,-4,-3]]],
+['安排新班独立换型，师傅旁站记录偏差','发现工单漏了一个复核项。夜班把修改后的工单贴在了机旁。',[7,2,11,8]],
+['双班交叉验证，把换型录像和记录一起移交','多派一组见证人员，当天拿到两个班次的完整证据。',[20,0,10,5]],
+['这次做展示，和客户书面约定次日补验','保住展示窗口，也给接班人留了一次练习。',[4,1,5,1],[7,'履行补验约定，双方一起签了夜班记录。',[3,1,3,2]]]
+],'把不同班次、典型换型和正常操作人员放进验证计划。示范成功不代表班班能复制。'],
+[69,'数据评审','客户质控','两个班的平均数打架了','合同只看全天总良率，门槛98%。白班9000瓶合格率99%，夜班1000瓶合格率93%。两位经理算出了两个答案。','加权良率',[
+['取两班平均96%，停线全面整改','大班和小班被当成一样重。全天实际合格9840瓶，整线停早了。',[13,3,1,-6]],
+['按98.4%提交，两班差异另立纠正单','客户认同总量达标。夜班把那70瓶不合格品的原因单独追了下去。',[6,1,10,5]],
+['只报白班99%，夜班作为学习期剔除','客户拿着全天总量问，少的1000瓶去哪儿了？',[0,-1,-10,-8],[7,'交接前重做整班核对，质量组追回原始记录。',[12,4,-6,-4]]],
+['按全天数报验，另请第三方当班核查夜班','总量按98.4%报出，第三方同步跟踪夜班波动。',[16,0,9,2]]
+],'全天合格率是（8910＋930）÷10000＝98.4%。按产量加权，达标也要追踪夜班的异常波动。']
+],
+[original[7],
+[80,'移交收尾','维修班长','交接箱里，只有一把钥匙','设备运转正常，维修班收到三份不同版本的图纸。厂家催签字，说有事直接找老李。老李明天调走。','竣工资料',[
+['收下老李的手机号，先签资料齐套','电话打通了，老李说那张图还在上一台电脑里。补交被打回。',[12,5,-9,-6]],
+['对照实物核定竣工图，归档版本并安排交底','班长随机抽了一处改动，徒弟在最新版图上找到了。',[5,2,9,6]],
+['让厂家和维修班并行逐项核图，签版本清单','两组人对着同一份改动记录完成验收，晚上终于能关群。',[16,0,7,4]],
+['保留必要尾款，先完成关键图纸核查及授权移交','非关键资料写明补交日期，维修班接下了受控版本。',[7,1,5,2]]
+],'竣工资料要反映实际状态。版本、变更记录、保管位置和接收人比一句“随时找我”更可靠。'],
+[80,'质保谈判','运营总监','这台机器，刚接手就“老了”','配套设备约定发货起保12个月，至今已过2个月。厂家说延保要收费。正式交接前还有一次谈判。','质保边界',[
+['接受剩余10个月，明确响应时间并备关键件','少两个月保障，但备件和响应责任都落实了。',[6,0,3,1]],
+['谈验收起保，约定最晚起算日及延期责任','厂家同意调整。双方把业主原因拖延的处理办法也写了进去。',[8,1,7,4]],
+['接受销售口头承诺“到时算我的”','销售热情地拍胸脯，售后却只认合同，双方重新走了一遍流程。',[3,4,-6,-5]],
+['买延保并附带两次预防维护和现场培训','花费更高，运行团队得到额外支持，交接当天完成。',[19,0,8,9]]
+],'查清起保触发点、最晚日期、响应和除外责任，再比较延保与自行承担风险的成本。'],
+[80,'尾款审核','财务经理','财务问：这40万，全付吗？','公用工程合同总额200万，已付160万，验收后累计付到95%，其余为质保金。今天验收通过，无其他扣款。','累计支付',[
+['再付40万，合同总额正好结清','质保金也跟着出去了。追回误付又跑了一周，协调另有成本。',[5,7,-7,-5]],
+['核对付款台账，再付30万，保留10万质保金','累计190万。财务和供应商在同一张对账单上签了字。',[0,1,6,4]],
+['本次付38万，按剩余40万的95%算','合同算的是累计比例。多付8万的申请被财务退回。',[2,3,-4,-4]],
+['同步复核验收和付款资料，当日付30万并登记质保期','加派一人平行复核，保留10万质保金，付款节点当天办结。',[3,0,5,1]]
+],'本次应付＝200×95%－160＝30万。付款属于原合同预算，游戏费用只增加额外协调成本。']
+]
+];
+const classic='00000000';
+const validDeck=d=>typeof d==='string'&&/^[0-3]{8}$/.test(d);
+function selectScenes(d){return bank.map((pool,i)=>pool[Number(d[i])])}
+function packRun(d,p){return d===classic?p:d+'.'+p}
+function unpackRun(token){
+ if(typeof token!=='string')return null;
+ const m=/^(?:([0-3]{8})\.)?([0-3]{1,8})$/.exec(token);
+ if(!m)return null;
+ const deck=m[1]||classic,path=m[2],r=run(path,deck);
+ return r.stop&&r.i===path.length?{deck,path,r}:null
+}
+function shuffle(arr,random=Math.random){
+ for(let i=arr.length-1;i>0;i--){const k=Math.floor(random()*(i+1));[arr[i],arr[k]]=[arr[k],arr[i]]}
+ return arr
+}
+// Each stage draws without replacement. Four rounds form a shuffled block.
+// Permuting the stages within each difficulty preserves all possible balanced draws.
+function block(previous='',random=Math.random){
+
+ for(let attempt=0;attempt<150;attempt++){
+   const rows=[[],[],[],[]];
+   const idx=shuffle([0,1,2,3,4,5,6,7],random);
+   for(let half=0;half<2;half++){
+     const columns=shuffle([0,1,2,3],random),shift=shuffle([0,1,2,3],random);
+     for(let s=0;s<4;s++){
+       const i=idx[half*4+s], mids=shuffle([0,1,2,3].filter(k=>levels[i][k]===1),random);
+       const picks=[levels[i].indexOf(0),...mids,3];
+       for(let r=0;r<4;r++)rows[r][i]=picks[columns[(s+shift[r])%4]];
+     }
+   }
+   const group=rows.map(a=>a.join(''));
+   if(!validDeck(previous)||group[0].split('').every((x,i)=>previous[i]!==x))return group;
+
+ }
+ // Rotate all four difficulty slots together in the unlikely event of repeated collisions.
+ const slots=levels.map(a=>[a.indexOf(0),a.indexOf(1),a.lastIndexOf(1),3]);
+ const mid=shuffle([0,1,2,3,4,5,6,7].filter(i=>levels[i][+previous[i]]===1),random);
+ const first=slots.map((a,i)=>mid.includes(i)?(mid.indexOf(i)<2?1:2):a.indexOf(+previous[i]));
+ return [1,2,3,0].map(k=>slots.map((a,i)=>a[(first[i]+k)%4]).join(''))
+}
+const scenes=original;
+
 const tags=['预计花费','预计交付','质量把握','团队士气'];
 const units=['万','天','分','分'];
 const clip=(v,min=0,max=100)=>Math.max(min,Math.min(max,v));
-function run(path=''){
+function run(path='',deck=classic){
+ const scenes=selectScenes(deck);
  let v=initial.slice(),logs=[],stop='',i=0;
  for(const c of path){
   if(stop||i>=8||!/[0-3]/.test(c))break;
   const q=scenes[i],option=q[6][Number(c)],before=v.slice(),cause=[];
   const add=(msg,d)=>{if(msg)cause.push([msg,d]);v=v.map((x,j)=>x+d[j])};
   add('',option[2]);
-  if(i===3&&path[0]==='0')add('第1天答应了70天，赶工补贴现在来报销了。',[25,-2,-2,-9]);
-  if(i===4&&path[2]==='0')add('第18天漏改了贴标机，方瓶卡住了。补做改造。',[22,3,-4,-5]);
-  if(i===4&&path[2]==='3')add('通用夹具派上用场，换型测试提前完成。',[0,-2,2,0]);
-  if(i===5&&path[1]==='2')add('低价设备的接口对不上，差旅和改造费由你承担。',[42,6,-6,-10]);
-  if(i===5&&path[1]==='3')add('分包边界没对齐，两家都说“我这边是好的”。',[11,2,-2,-4]);
-  if(i===5&&path[1]==='0')add('第9天留的接口验证记录帮你省了两天排查。',[0,-2,1,0]);
-  if(i===5&&path[4]==='1')add('厂里没测出的卡瓶，到了现场得等配件。',[24,4,-3,-6]);
-  if(i===6&&path[0]==='1')add('展会样品由试制组交付，客户发来现场照片。',[0,0,0,5]);
-  if(i===6&&path[0]==='0')add('承诺的提前量产无法兑现，客户启动索赔。',[28,2,0,-15]);
-  if(i===6&&path[5]==='2')add('连续抢工漏填参数，换班时又花两天排查。',[7,2,-4,-9]);
-  if(i===7&&path[6]==='2')add('客户对照完整记录要求重测，交付会变成了复盘会。',[18,5,-7,-8]);
-  if(i===7&&path[6]==='1')add('上次只是演示，今天补做约定的连续运行测试。',[4,1,4,0]);
+  for(let prev=0;prev<i;prev++){
+   const link=scenes[prev][6][+path[prev]][3];
+   if(link&&link[0]===i)add(link[1],link[2]);
+  }
+  if(i===3&&deck[0]==='0'&&path[0]==='0')add('第1天答应了70天，赶工补贴现在来报销了。',[25,-2,-2,-9]);
+  if(i===4&&deck[2]==='0'&&path[2]==='0')add('第18天漏改了贴标机，方瓶卡住了。补做改造。',[22,3,-4,-5]);
+  if(i===4&&deck[2]==='0'&&path[2]==='3')add('通用夹具派上用场，换型测试提前完成。',[0,-2,2,0]);
+  if(i===5&&deck[1]==='0'&&path[1]==='2')add('低价设备的接口对不上，差旅和改造费由你承担。',[42,6,-6,-10]);
+  if(i===5&&deck[1]==='0'&&path[1]==='3')add('分包边界没对齐，两家都说“我这边是好的”。',[11,2,-2,-4]);
+  if(i===5&&deck[1]==='0'&&path[1]==='0')add('第9天留的接口验证记录帮你省了两天排查。',[0,-2,1,0]);
+  if(i===5&&deck[4]==='0'&&path[4]==='1')add('厂里没测出的卡瓶，到了现场得等配件。',[24,4,-3,-6]);
+  if(i===6&&deck[0]==='0'&&path[0]==='1')add('展会样品由试制组交付，客户发来现场照片。',[0,0,0,5]);
+  if(i===6&&deck[0]==='0'&&path[0]==='0')add('承诺的提前量产无法兑现，客户启动索赔。',[28,2,0,-15]);
+  if(i===6&&deck[5]==='0'&&path[5]==='2')add('连续抢工漏填参数，换班时又花两天排查。',[7,2,-4,-9]);
+  if(i===7&&deck[6]==='0'&&path[6]==='2')add('客户对照完整记录要求重测，交付会变成了复盘会。',[18,5,-7,-8]);
+  if(i===7&&deck[6]==='0'&&path[6]==='1')add('上次只是演示，今天补做约定的连续运行测试。',[4,1,4,0]);
   v[1]=Math.max(81,v[1]);v[2]=clip(v[2]);v[3]=clip(v[3]);
   logs.push({i,c:+c,before,after:v.slice(),delta:v.map((n,j)=>n-before[j]),cause});i++;
   if(v[3]<=20)stop='team';else if(v[0]>1050)stop='cost';else if(v[2]<40)stop='quality';else if(i===8)stop='finish';
@@ -1621,7 +1834,7 @@ function run(path=''){
  const score=Math.round(win?clip(base,75,100):done?clip(base-13,38,74):clip(i*4+base*.08,1,37));
  return {v,logs,stop,day,win,done,score,title,desc,tier,i};
 }
-if(typeof module!=='undefined'&&module.exports)module.exports={run,scenes};
+if(typeof module!=='undefined'&&module.exports)module.exports={run,scenes,bank,levels,block,packRun,unpackRun,selectScenes};
 
 ;
 const app=document.getElementById('app'),modal=document.getElementById('modal');
@@ -1632,7 +1845,28 @@ const art='<div class="art"><img alt="饮料生产线旁，项目经理正拿着
 let path='',mode='home',best=null,saved=null,prevFocus,delayed,challenger=null;
 const pic=new Image();pic.src='hero.jpg';
 const params=new URLSearchParams(location.search), vs=params.get('vs');
-if(vs&&/^[0-3]{5,8}$/.test(vs)){const r=run(vs);if(r.stop&&r.i===vs.length)challenger=r}
+const ticket=unpackRun(vs);
+if(ticket)challenger=ticket.r;
+let currentDeck=classic,activeScenes=selectScenes(classic),duel=false,drawCache=null;
+function applyDeck(d){currentDeck=d;activeScenes=selectScenes(d)}
+function play(){return run(path,currentDeck)}
+function draw(){
+ const data=get('draw32')||drawCache||{};
+ const queue=Array.isArray(data.queue)&&data.queue.length>0&&data.queue.length<=3&&data.queue.every(validDeck)?data.queue:block(data.last);
+ const last=queue.shift();
+ drawCache={queue,last};
+ put('draw32',drawCache);
+ return last
+}
+function readSession(){
+ const s=get('session');
+ if(!s||typeof s.path!=='string'||!/^[0-3]{0,8}$/.test(s.path)||!['question','feedback','result'].includes(s.mode))return null;
+ if(s.deck===undefined)s.deck=classic;
+ if(!validDeck(s.deck))return null;
+ const r=run(s.path,s.deck);
+ if(r.i!==s.path.length||s.mode==='question'&&r.stop||s.mode==='result'&&!r.stop||s.mode==='feedback'&&!s.path)return null;
+ return s
+}
 function get(key){try{return JSON.parse(localStorage.getItem('pm90.'+key))}catch{return null}}
 function put(key,val){try{localStorage.setItem('pm90.'+key,JSON.stringify(val))}catch{}}
 
@@ -1689,45 +1923,46 @@ const meter=(()=>{
  function visit(){if(!active||viewed||document.hidden)return;viewed=true;emit('view')}
  document.addEventListener('visibilitychange',()=>{if(document.hidden)flush(true);else{visit();flush()}});
  window.addEventListener('pagehide',()=>flush(true));window.addEventListener('online',()=>flush());
- return {code,qa,visit,begin(){r=id();emit('start')},resume(s){r=good(s.r)&&s.qa===qa?s.r:'';if(!r&&s.mode!=='result'&&!run(s.path).stop){r=id();emit('start')}},emit,get round(){return r}}
+ return {code,qa,visit,begin(){r=id();emit('start')},resume(s){r=good(s.r)&&s.qa===qa?s.r:'';if(!r&&s.mode!=='result'&&!run(s.path,s.deck||classic).stop){r=id();emit('start')}},emit,get round(){return r}}
 })();
 
 function track(event){
  if(params.has('test'))return;
  if(event==='start')meter.begin();
- if(event==='win'||event==='lose')meter.emit('end',path);
+ if(event==='win'||event==='lose')meter.emit('end',packRun(currentDeck,path));
  if(['mem','poster','copy','invite','download'].includes(event))meter.emit(event);
 let counters=get('totals')||{};counters[event]=(+counters[event]||0)+1;put('totals',counters)}
 function msg(t){let box=document.getElementById('toast');box.textContent=t;clearTimeout(delayed);delayed=setTimeout(()=>box.textContent='',2100)}
 function show(content){app.innerHTML=content;window.scrollTo(0,0);app.focus({preventScroll:true})}
-function save(){put('session',{path,mode,r:meter.round,qa:meter.qa})}
+function save(){put('session',{path,mode,deck:currentDeck,duel,r:meter.round,qa:meter.qa})}
 function home(){
- mode='home';saved=get('session');if(!saved||!/^[0-3]{0,8}$/.test(saved.path)||!['question','feedback','result'].includes(saved.mode)||saved.mode==='feedback'&&!saved.path||saved.mode==='question'&&run(saved.path).stop||saved.mode==='result'&&!run(saved.path).stop)saved=null;
+ mode='home';saved=readSession();
  const ongoing=saved&&saved.mode!=='result';const crack='<svg class="spark XYZ" viewBox="0 0 60 75" fill="currentColor" stroke="#091a37" stroke-width="3"><path d="M4 0L50 24 27 27 58 51 8 32 24 24Z"/><path d="M0 53L38 55 8 68Z"/></svg>';
  show(`<section class="sheet home"><div class="top"><div class="brand">${icon('hat',25)}厦大 MEM · 职场挑战</div>${btn('rule','玩法','mini','rule')}</div>
  <div class="posterzone"><h1 class="hero-title" aria-label="项目经理生存挑战">${crack.replace('XYZ','')}${crack.replace('XYZ','r')}<span data-t="项目经理">项目经理</span><em data-t="生存挑战">生存挑战</em></h1>${art}<div class="hero-call">这个项目，你能撑到第几天？</div></div>
- <div class="hub">${challenger?'<div class="vs">好友「'+challenger.title+'」 <b>'+challenger.score+' 分</b>，敢接吗？</div>':''}<p class="smallline">接手一条饮料新产线，轮到你拍板了！</p>
- <div class="nums"><div><b>1000<i>万</i></b><span>项目预算</span></div><div><b>90<i>天</i></b><span>交付期限</span></div><div><b>8<i>关</i></b><span>现场决策</span></div></div>
- ${btn(ongoing?'resume':'start',ongoing?'继续上次挑战':challenger?'接受挑战':'开始挑战','mainbtn','bolt')}
- <div class="menu">${ongoing?btn('restart','重新开局','mini','retry'):saved?btn('resume','上局战报','mini','flag'):btn('invite','邀请好友','mini','share')}<span>·</span>${btn('stats','我的战况','mini','chart')}${ongoing||saved?'<span>·</span>'+btn('invite','邀请好友','mini','share'):''}</div></div>
+ <div class="hub">${challenger?'<div class="vs">好友「'+challenger.title+'」 <b>'+challenger.score+' 分</b>，同题比一局？</div>':''}<p class="smallline">接手一条饮料新产线，轮到你拍板了！</p>
+ <div class="nums"><div><b>1000<i>万</i></b><span>项目预算</span></div><div><b>90<i>天</i></b><span>交付期限</span></div><div><b>8<i>关</i></b><span>32题随机抽</span></div></div>
+ ${btn(ongoing?'resume':'start',ongoing?'继续上次挑战':challenger?'接受同题挑战':'开始挑战','mainbtn','bolt')}
+ <div class="menu">${ongoing?btn('restart',challenger?'接好友挑战':'重新开局','mini','retry'):saved?btn('resume','上局战报','mini','flag'):btn('invite','邀请好友','mini','share')}<span>·</span>${btn('stats','我的战况','mini','chart')}${ongoing||saved?'<span>·</span>'+btn('invite','邀请好友','mini','share'):''}</div></div>
  <footer>厦大 MEM 学生课程作品 · 虚构情境 · 非官方测评<br><span style="display:inline-block;margin-top:5px">匿名统计参与和邀请回流，详见玩法</span></footer></section>`)
 }
 function frame(r,html,delta=false,over=false){
  const red=[r.v[0]>1000,r.v[1]>90,r.v[2]<75,r.v[3]<45];
- const day=over?r.day:scenes[delta?r.i-1:r.i][0];
+ const day=over?r.day:activeScenes[delta?r.i-1:r.i][0];
  const ds=delta?r.logs[r.i-1].delta:null,step=Math.min(8,over||delta?r.i:r.i+1);
- return `<section class="sheet ${over?'result':''}"><div class="left"><div class="top"><div class="day">${icon(over?'flag':'hat',27)}第 <strong>${day}</strong> 天</div>${btn('home','回首页','mini','home')}</div><div class="progress" aria-label="第${step}关">${Array.from({length:8},(_,j)=>'<i class="'+(j<step-1?'past':j===step-1?'on':'')+'"></i>').join('')}</div><div class="deskpic">${art}</div><div><div class="stats">${r.v.map((v,j)=>`<div class="stat ${red[j]?'bad':''}"><label>${over&&r.done?['总花费','结项日','质量把握','团队士气'][j]:tags[j]}</label><strong>${v}</strong><small>${units[j]}</small>${ds?'<span class="change '+((j<2?1:-1)*ds[j]>0?'worse':'')+'">'+(ds[j]>0?'+':'')+(ds[j]||'—')+'</span>':''}</div>`).join('')}</div><p class="under">目标　≤ 1000万　 /　 ≤ 90天　 /　 质量 ≥ 75　 /　 士气 ≥ 45</p></div></div><div class="body">${html}</div></section>`
+ return `<section class="sheet ${over?'result':''}"><div class="left"><div class="top"><div class="day">${icon(over?'flag':'hat',27)}第 <strong>${day}</strong> 天</div>${btn('home','回首页','mini','home')}</div><div class="progress" aria-label="第${step}关">${Array.from({length:8},(_,j)=>'<i class="'+(j<step-1?'past':j===step-1?'on':'')+'"></i>').join('')}</div><div class="deskpic">${art}</div><div><div class="stats">${r.v.map((v,j)=>`<div class="stat ${red[j]?'bad':''}"><label>${over&&r.done?['总花费','结项日','质量把握','团队士气'][j]:tags[j]}</label><strong>${v}</strong><small>${units[j]}</small>${ds?'<span class="change '+((j<2?1:-1)*ds[j]>0?'worse':'')+'">'+(ds[j]>0?'+':'')+(ds[j]||'—')+'</span>':''}</div>`).join('')}</div><p class="under">目标 ≤ 1000万  /  ≤ 90天  /  质量 ≥ 75  /  士气 ≥ 45</p></div></div><div class="body">${html}</div></section>`
 }
 function question(){
- const r=run(path);if(r.stop)return result();mode='question';save();
- const q=scenes[r.i];let order=[0,1,2,3];for(let i=3;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
- const intro=[null,null,null,null,path[2]==='0'?'方瓶变更还没做联动验证。':path[2]==='3'?'新买的通用夹具也在车上。':'',path[1]==='2'?'低价设备已到场。':'',path[0]==='0'?'明天就是你承诺的量产日。':path[0]==='1'?'展会样品已备好。':'',path[6]==='2'?'客户还没拿到完整记录。':''][r.i]||'';
- show(frame(r,`<div class="kicker"><span>第 ${r.i+1} / 8 关　${q[1]}</span>${btn('rule','规则','mini','rule')}</div><h2>${q[3]}</h2><div class="bubble"><div class="who">${icon('msg')}${q[2]}<span>新线项目群</span></div>${intro}${q[4]}</div><div class="options">${order.map((i,j)=>btn('pick'+i,'<span class="letter">'+'ABCD'[j]+'</span>'+q[6][i][0],'option')).join('')}</div><div class="strip"><span>决定可能影响后续关卡</span>${r.i?btn('review','查看记录','mini','rule'):''}</div>`))
+ const r=play();if(r.stop)return result();mode='question';save();
+ const q=activeScenes[r.i];let order=[0,1,2,3];for(let i=3;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+ const prior=i=>currentDeck[i]==='0'?path[i]:'';
+ const intro=[null,null,null,null,prior(2)==='0'?'方瓶变更还没做联动验证。':prior(2)==='3'?'新买的通用夹具也在车上。':'',prior(1)==='2'?'低价设备已到场。':'',prior(0)==='0'?'明天就是你承诺的量产日。':prior(0)==='1'?'展会样品已备好。':'',prior(6)==='2'?'客户还没拿到完整记录。':''][r.i]||'';
+ show(frame(r,`<div class="kicker"><span>第 ${r.i+1} / 8 关 · ${stages[r.i]} · ${difficulty[levels[r.i][+currentDeck[r.i]]]}</span>${btn('rule','规则','mini','rule')}</div><h2>${q[3]}</h2><div class="bubble"><div class="who">${icon('msg')}${q[2]}<span>${q[1]}</span></div>${intro}${q[4]}</div><div class="options">${order.map((i,j)=>btn('pick'+i,'<span class="letter">'+'ABCD'[j]+'</span>'+q[6][i][0],'option')).join('')}</div><div class="strip"><span>决定可能影响后续关卡</span>${r.i?btn('review','查看记录','mini','rule'):''}</div>`))
 }
 function deltaText(d){return d.map((n,j)=>n?['费用','工期','质量','士气'][j]+(n>0?'+':'')+n+units[j]:'').filter(Boolean).join(' · ')}
 function feedback(){
- mode='feedback';save();const r=run(path),l=r.logs[r.i-1],q=scenes[l.i],o=q[6][l.c];
- show(frame(r,`<div class="kicker"><span>第 ${r.i} / 8 关　决策回执</span>${btn('review','查看记录','mini','rule')}</div><h2>${r.stop&&r.stop!=='finish'?'项目紧急叫停！':l.cause.length?'之前的决定，今天有了回响':'现场传来新消息'}</h2><div class="pick">你选了「${o[0]}」</div><div class="effect"><p>${o[1]}</p>${l.cause.map(([t,d])=>'<p><b>连锁反应 · '+deltaText(d)+'</b>'+t+'</p>').join('')}</div><div class="lesson"><strong>${q[5]}</strong>${q[7]}</div><div class="push">${btn('next',r.stop?'揭晓我的结局':'进入第 '+(r.i+1)+' 关','mainbtn',r.stop?'flag':'bolt')}</div>`,true))
+ mode='feedback';save();const r=play(),l=r.logs[r.i-1],q=activeScenes[l.i],o=q[6][l.c];
+ show(frame(r,`<div class="kicker"><span>第 ${r.i} / 8 关 决策回执</span>${btn('review','查看记录','mini','rule')}</div><h2>${r.stop&&r.stop!=='finish'?'项目紧急叫停！':l.cause.length?'之前的决定，今天有了回响':'现场传来新消息'}</h2><div class="pick">你选了「${o[0]}」</div><div class="effect"><p>${o[1]}</p>${l.cause.map(([t,d])=>'<p><b>连锁反应 · '+deltaText(d)+'</b>'+t+'</p>').join('')}</div><div class="lesson"><strong>${q[5]}</strong>${q[7]}</div><div class="push">${btn('next',r.stop?'揭晓我的结局':'进入第 '+(r.i+1)+' 关','mainbtn',r.stop?'flag':'bolt')}</div>`,true))
 }
 function analysisOf(r){
  let [c,d,q,m]=r.v;const issues=[];
@@ -1735,12 +1970,12 @@ function analysisOf(r){
  if(!issues.length)return '预算结余'+(1000-c)+'万，'+(d===90?'准时交付':'提前'+(90-d)+'天交付')+'。最值得保留的选择是第'+(r.logs.reduce((a,b)=>a.delta[2]+a.delta[3]>b.delta[2]+b.delta[3]?a:b).i+1)+'关的做法。';
  const j={team:3,cost:0,quality:2}[r.stop]??(q<75?2:c>1000?0:d>90?1:3);
  const worst=r.logs.reduce((a,b)=>(a.delta[j]-b.delta[j])*(j<2?1:-1)>0?a:b);
- return issues.join('，')+'。建议先复盘第'+(worst.i+1)+'关「'+scenes[worst.i][5]+'」，这一关'+deltaText(worst.delta.map((n,i)=>i===j?n:0))+'。'
+ return issues.join('，')+'。建议先复盘第'+(worst.i+1)+'关「'+activeScenes[worst.i][5]+'」，这一关'+deltaText(worst.delta.map((n,i)=>i===j?n:0))+'。'
 }
 function result(){
- const r=run(path);mode='result';save();const b=+get('best')||0;best=Math.max(b,r.score);put('best',best);
- const versus=challenger?'<div class="vs">好友 '+challenger.score+' 分　·　<b>'+(r.score===challenger.score?'平分，再战一局？':r.score>challenger.score?'你领先 '+(r.score-challenger.score)+' 分':'还差 '+(challenger.score-r.score)+' 分追平')+'</b></div>':'';
- show(frame(r,`<div class="kicker"><span>${r.win?'挑战成功':r.done?'未达交付目标':'第 '+r.day+' 天出局'} · ${r.score} 分</span><span>本机最佳 ${best} 分</span></div><div class="scorehead"><div><h2>${r.title}</h2><p class="remark">${r.desc}</p></div><div class="rank">${r.tier}<small>评级</small></div></div>${versus}<div class="effect"><b>本局复盘</b>${analysisOf(r)}</div>${btn('poster','晒战绩，挑战好友','mainbtn','share')}<div class="pair">${btn('review','逐关复盘','alt','rule')}${btn('start','再战一局','alt','retry')}</div><div class="mem">如果把这条产线带进课堂，你会先改哪一步？<br><a href="https://sm.xmu.edu.cn/jxxm/MEM/xmjianjie.htm" target="_blank" rel="noopener" id="mem">了解厦门大学工程管理硕士（MEM）</a><small>学生课程作品 · 虚构情境 · 评分仅供娱乐</small></div>`,false,true));
+ const r=play();mode='result';save();const b=+get('best')||0;best=Math.max(b,r.score);put('best',best);
+ const versus=duel&&challenger?'<div class="vs">好友 '+challenger.score+' 分 · <b>'+(r.score===challenger.score?'平分，再战一局？':r.score>challenger.score?'你领先 '+(r.score-challenger.score)+' 分':'还差 '+(challenger.score-r.score)+' 分追平')+'</b></div>':'';
+ show(frame(r,`<div class="kicker"><span>${r.win?'挑战成功':r.done?'未达交付目标':'第 '+r.day+' 天出局'} · ${r.score} 分</span><span>本机最佳 ${best} 分</span></div><div class="scorehead"><div><h2>${r.title}</h2><p class="remark">${r.desc}</p></div><div class="rank">${r.tier}<small>评级</small></div></div>${versus}<div class="effect"><b>本局复盘</b>${analysisOf(r)}</div>${btn('poster','晒战绩，挑战好友','mainbtn','share')}<div class="pair">${btn('review','逐关复盘','alt','rule')}${btn('random','换题再战','alt','retry')}</div><div class="mem">如果把这条产线带进课堂，你会先改哪一步？<br><a href="https://sm.xmu.edu.cn/jxxm/MEM/xmjianjie.htm" target="_blank" rel="noopener" id="mem">了解厦门大学工程管理硕士（MEM）</a><small>学生课程作品 · 虚构情境 · 评分仅供娱乐</small></div>`,false,true));
  document.getElementById('mem').onclick=()=>track('mem')
 }
 function close(){modal.hidden=true;modal.innerHTML='';document.body.style.overflow='';app.removeAttribute('inert');if(prevFocus?.isConnected)prevFocus.focus({preventScroll:true})}
@@ -1748,11 +1983,11 @@ function popup(title,html){
  if(modal.hidden)prevFocus=document.activeElement;modal.innerHTML='<section class="dialog" role="dialog" aria-modal="true" aria-label="'+title+'"><div class="dlgtitle"><h2>'+title+'</h2><button type="button" class="close" data-a="close" aria-label="关闭">×</button></div>'+html+'</section>';modal.hidden=false;document.body.style.overflow='hidden';app.setAttribute('inert','');modal.querySelector('.close').focus({preventScroll:true});
 }
 function rules(){
- popup('接手前，先看项目书',`<p>你负责一条饮料新产线。批准预算 <b>1000万</b>，合同交付期限 <b>90天</b>。目前预计花费896万、第86天交付，剩下的是余量。</p><h3>怎样才算赢？</h3><p>做完8次决策，在预算和期限内交付，质量把握至少75分，团队士气至少45分。四项缺一不可。</p><h3>什么时候会被叫停？</h3><p>花费超过1050万、质量低于40分或士气降到20分及以下，任一触发立即出局。黄色数字提示当前未达标，仍有机会挽救。</p><h3>别只盯着这一关</h3><p>早期选择会影响后续成本和工期。费用和交付日越低越好，质量和士气越高越好。先看是否达标，再综合四项评分。</p><small>本作情境、分数及阈值均为游戏设定，非实际工程规范。进度仅保存在本机。课程汇报按浏览器随机编号统计访问、参与、结局、邀请回流和项目介绍点击。结局按选择序列核验，不记录姓名、微信号或手机号。战绩码包含本局选择，供好友对比。</small>${btn('close','明白了','mainbtn')}`)
+ popup('接手前，先看项目书',`<p>你负责一条饮料新产线。批准预算 <b>1000万</b>，合同交付期限 <b>90天</b>。目前预计花费896万、第86天交付，剩下的是余量。</p><h3>每局怎么抽题？</h3><p>立项到移交共8个阶段，每阶段4抽1。每局2道入门、4道进阶、2道高阶。普通开局每4局一轮，同轮题目不重复。续玩沿用原题，扫战绩码和好友比同一套题。</p><h3>怎样才算赢？</h3><p>做完8次决策，在预算和期限内交付，质量把握至少75分，团队士气至少45分。四项缺一不可。</p><h3>什么时候会被叫停？</h3><p>花费超过1050万、质量低于40分或士气降到20分及以下，任一触发立即出局。黄色数字提示当前未达标，仍有机会挽救。</p><h3>别只盯着这一关</h3><p>早期选择会影响后续成本和工期。费用和交付日越低越好，质量和士气越高越好。先看是否达标，再综合四项评分。</p><small>本作情境、分数及阈值均为游戏设定，非实际工程规范。进度仅保存在本机。课程汇报按浏览器随机编号统计访问、参与、结局、邀请回流和项目介绍点击。结局按选择序列核验，不记录姓名、微信号或手机号。战绩码包含本局题号和选择，供好友对比。</small>${btn('close','明白了','mainbtn')}`)
 }
 function review(){
- const r=run(path);popup('我的决策记录',r.logs.map(l=>{
- const q=scenes[l.i];return '<div class="log"><h3><span class="goldtag">第'+q[0]+'天</span>'+q[5]+'</h3><b>'+q[6][l.c][0]+'</b><p>'+q[6][l.c][1]+'</p>'+l.cause.map(([t])=>'<p>连锁反应　'+t+'</p>').join('')+'<em>本关合计　'+deltaText(l.delta)+'</em><small>'+q[7]+'</small></div>'
+ const r=play();popup('我的决策记录',r.logs.map(l=>{
+ const q=activeScenes[l.i];return '<div class="log"><h3><span class="goldtag">第'+q[0]+'天</span>'+q[5]+' · '+difficulty[levels[l.i][+currentDeck[l.i]]]+'</h3><p>'+q[3]+'</p><b>'+q[6][l.c][0]+'</b><p>'+q[6][l.c][1]+'</p>'+l.cause.map(([t])=>'<p>连锁反应 '+t+'</p>').join('')+'<em>本关合计 '+deltaText(l.delta)+'</em><small>'+q[7]+'</small></div>'
  }).join('')+btn('close','返回','alt'))
 }
 
@@ -1761,10 +1996,10 @@ function stats(){
  popup('我的战况','<h3>本机累计 · 个人战绩</h3>'+[['开局',d.start],['打出结局',d.end],['达标交付',d.win],['通关率',d.end?(100*(+d.win||0)/d.end).toFixed(1)+'%':'暂无'],['战绩海报生成',d.poster],['接受好友挑战',d.duel],['最高分',get('best')]].map(a=>'<p style="display:flex;justify-content:space-between">'+a[0]+'<b>'+(Number.parseFloat(a[1])>=0||a[1]==='暂无'?String(a[1]).replace(/[^0-9.%暂无]/g,''):'0')+'</b></p>').join('')+'<small>按本机当前浏览器保存的记录统计，含重玩。通关率按已打出结局的局数计算，清除网页数据会重置记录。</small>'+btn('close','知道了','alt'))
 }
 function link(withScore,copy=false){
- const url=new URL(location.protocol==='file:'?'https://vaughan-zeng.github.io/pm-survival-90/':location.href);url.search=withScore?'?vs='+path:'?from=card';if(copy&&!withScore)url.searchParams.set('from','link');url.searchParams.set('r',meter.code);if(meter.qa)url.searchParams.set('qa','1');url.hash='';return url.href
+ const url=new URL(location.protocol==='file:'?'https://vaughan-zeng.github.io/pm-survival-90/':location.href);url.search=withScore?'?vs='+packRun(currentDeck,path):'?from=card';if(copy&&!withScore)url.searchParams.set('from','link');url.searchParams.set('r',meter.code);if(meter.qa)url.searchParams.set('qa','1');url.hash='';return url.href
 }
 function words(score){
- const r=run(path);
+ const r=play();
  return (score?'我在《项目经理生存挑战》'+(r.win?'第'+r.day+'天交付':r.done?'没能达标':'撑到了第'+r.day+'天')+'，拿到「'+r.title+'」'+r.score+'分。换你来，能赢我吗？':'1000万，90天，8次拍板。这个项目交给你，能撑到第几天？')+'\n'+link(score,true)
 }
 async function copyText(sc){
@@ -1778,7 +2013,7 @@ function drawQR(ctx,t,x,y,size){
  ctx.fillStyle='#fff';ctx.fillRect(x,y,size,size);ctx.fillStyle='#081732';for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(qr.isDark(j,i))ctx.fillRect(x+o+i*s,y+o+j*s,s,s)
 }
 async function card(sc){
- const r=run(path);popup(sc?'我的挑战战报':'邀请好友挑战','<div id="card"><p>正在绘制海报…</p></div>');const slot=document.getElementById('card');
+ const r=play();popup(sc?'我的挑战战报':'邀请好友挑战','<div id="card"><p>正在绘制海报…</p></div>');const slot=document.getElementById('card');
  try{
  const c=document.createElement('canvas');c.width=900;c.height=1320;let g=c.getContext('2d');
  function box(x,y,w,h,col){g.fillStyle=col;g.fillRect(x,y,w,h)}
@@ -1798,7 +2033,7 @@ async function card(sc){
  box(66,855,762,3,'#ced9ef');r.v.forEach((v,j)=>{txt(v+units[j],161+191*j,931,46,ink,175);txt((r.done?['总花费','结项日','质量把握','团队士气']:tags)[j],161+191*j,983,30,'#47597a')})
  }else{
  txt('1000 万预算，90 天交付',450,743,58,ink,764);txt('这个项目，你能撑到第几天？',450,835,54,'#1648ce',774);
- box(66,874,762,3,'#ced9ef');txt('8 次现场决策   /   11 种结局',450,958,42,ink)
+ box(66,874,762,3,'#ced9ef');txt('32 题随机抽 8 道   /   11 种结局',450,958,42,ink)
  }
  txt(sc?'换你来，能赢我吗？':'老板在群里 @ 你了！',50,1121,51,gold,540,'left');txt(sc?'微信扫码，和我同场比一局':'微信扫码，接手这条新产线',50,1190,35,'white',547,'left');
  txt('厦门大学 MEM 学生课程作品 · 非官方测评',50,1268,24,'#e3edff',552,'left');drawQR(g,link(sc),623,1044,256);
@@ -1808,16 +2043,16 @@ async function card(sc){
  }catch(e){slot.innerHTML='<p>海报暂时没画好，你可以先复制挑战链接。</p>'+btn(sc?'copyScore':'copyInvite','复制邀请','alt')}
 }
 let locked=false;
-function start(){path='';track('start');if(challenger)track('duel');question()}
-const actions={home,rule:rules,start,review,stats,invite:()=>card(false),poster:()=>card(true),copyInvite:()=>copyText(false),copyScore:()=>copyText(true),close,
- resume:()=>{path=saved.path;meter.resume(saved);({feedback,question,result})[saved.mode]()},
- restart:()=>popup('重新开始？','<p>这会替换本机未完成的挑战，最高分保留。</p>'+btn('reset','重新开局','mainbtn')+btn('close','保留进度','alt')),
- reset:()=>{close();start()},next:()=>run(path).stop?result():question()};
+function start(useInvite=true){duel=!!(ticket&&useInvite);applyDeck(duel?ticket.deck:draw());path='';track('start');if(duel)track('duel');question()}
+const actions={home,rule:rules,start,random:()=>start(false),review,stats,invite:()=>card(false),poster:()=>card(true),copyInvite:()=>copyText(false),copyScore:()=>copyText(true),close,
+ resume:()=>{applyDeck(saved.deck);duel=!!(ticket&&saved.deck===ticket.deck&&saved.duel!==false);path=saved.path;meter.resume(saved);({feedback,question,result})[saved.mode]()},
+ restart:()=>popup('重新开始？','<p>这会替换本机未完成的挑战，最高分保留。</p>'+btn('reset',challenger?'接受同题挑战':'重新开局','mainbtn')+btn('close','保留进度','alt')),
+ reset:()=>{close();start()},next:()=>play().stop?result():question()};
 document.addEventListener('click',e=>{
  if(e.target===modal){close();return}let b=e.target.closest('[data-a]');if(!b)return;let a=b.dataset.a;
- if(locked&&/^(pick.|next|start|resume|reset)$/.test(a))return;
- if(/^(pick.|next|start|resume|reset)$/.test(a)){locked=true;setTimeout(()=>locked=false,320)}
- if(/^pick[0-3]$/.test(a)&&mode==='question'){path+=a[4];let r=run(path);if(r.stop)track(r.win?'win':'lose');feedback()}else if(actions[a])actions[a]()
+ if(locked&&/^(pick.|next|start|random|resume|reset)$/.test(a))return;
+ if(/^(pick.|next|start|random|resume|reset)$/.test(a)){locked=true;setTimeout(()=>locked=false,320)}
+ if(/^pick[0-3]$/.test(a)&&mode==='question'){path+=a[4];let r=play();if(r.stop)track(r.win?'win':'lose');feedback()}else if(actions[a])actions[a]()
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close()});
 meter.visit();if(challenger)track('vs');else if(params.get('from')==='card')track('card');
