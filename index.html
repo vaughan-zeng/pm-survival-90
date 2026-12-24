@@ -2274,7 +2274,7 @@ function renderReviewHtml(deck,runPath,opts={}){
  const keyIdx=info.keyLog?info.keyLog.i:-1;
  const banner=opts.banner?'<div class="ro-banner">'+opts.banner+'</div>':'';
  const summary=opts.includeSummary
-  ? `<div class="ro-head"><div><span class="ro-tier">${r.tier}</span><strong>${r.title}</strong><em>${r.score} 分 · ${r.win?'达标交付':r.done?'未达目标':'第'+r.day+'天出局'}</em></div><div class="ro-nums"><span>花费 ${r.v[0]}万</span><span>交付 第${r.v[1]}天</span><span>质量 ${r.v[2]}</span><span>士气 ${r.v[3]}</span></div>${opts.ts!==undefined?'<small class="ro-time">'+formatTime(opts.ts)+'</small>':''}</div><div class="effect analysis"><b>本局复盘</b>${analysisOf(r,sc,deck,runPath,{inReview:true})}</div>`
+  ? `<div class="ro-head"><div><span class="ro-tier">${r.tier}</span><strong>${r.title}</strong><em>${r.score} 分 · ${r.win?'达标交付':r.done?'未达目标':'第'+r.day+'天出局'}</em></div><div class="ro-nums"><span>花费 ${r.v[0]}万</span><span>交付 第${r.v[1]}天</span><span>质量 ${r.v[2]}</span><span>士气 ${r.v[3]}</span></div>${opts.ts!==undefined?'<small class="ro-time">'+formatTime(opts.ts)+'</small>':''}</div>${opts.allowSubmit?'<div id="lb-hist-slot"><div class="lb-bar"><input type="text" id="lb-hist-nick" maxlength="12" placeholder="填昵称把这局补交上榜" value="'+escHtml(typeof get('lb.nick')==='string'?get('lb.nick'):'')+'">'+btn('submitHistRank','补交上榜','lb-sub','star',' data-deck="'+deck+'" data-path="'+runPath+'"')+'</div></div>':''}<div class="effect analysis"><b>本局复盘</b>${analysisOf(r,sc,deck,runPath,{inReview:true})}</div>`
   : '';
  const jumpPills=r.logs.length>1
   ? '<div class="jumpbar"><span>快速直达：</span>'+r.logs.map(l=>{
@@ -2334,6 +2334,7 @@ function openHistoryDetail(idx){
   title:'历史战绩复盘（'+item.path.length+'关）',
   banner:'只读回看本机历史存档，不会覆盖当前进度或触发统计。',
   includeSummary:true,
+  allowSubmit:true,
   ts:item.ts,
   backAction:'history',
   backLabel:'返回历史列表'
@@ -2479,32 +2480,43 @@ async function openBoard(tab='all'){
   if(slot&&slot.isConnected)slot.innerHTML='<div class="warnbox">暂时连不上云端榜单（可能受当前网络影响），不影响正常挑战与复盘，请稍后再试。</div>'
  }
 }
-async function submitRank(){
- const input=document.getElementById('lb-nick');
+async function submitLeaderboardRun(deck,runPath,inputId,bEl,origLabel,onSuccess){
+ const input=document.getElementById(inputId);
  const nick=(input?input.value:'').replace(/[\u0000-\u001F\u007F<>`"'\\]/g,'').replace(/\s+/g,' ').trim().slice(0,12);
  if(!nick)return msg('请先输入一个昵称（最多12字）');
  put('lb.nick',nick);
  if(zone==='test')return msg('测试模式不提交云端榜单');
  if(location.protocol==='file:'&&lbZone==='live')return msg('单机离线版不支持提交线上榜单，请用在线网址体验');
- const r=play();if(!r.stop)return;
- const wk=beijingWeekKey(),isWk=currentDeck===weeklyDeck(wk);
+ const r=run(runPath,deck);if(!r.stop||r.i!==runPath.length)return;
+ const wk=beijingWeekKey(),isWk=deck===weeklyDeck(wk);
  const board=isWk?'weekly':'all';
- const bEl=document.querySelector('[data-a=submitRank]');
  if(bEl){bEl.disabled=true;bEl.textContent='提交中…'}
  try{
   const ac=typeof AbortController!=='undefined'?new AbortController():null;
   const tm=ac?setTimeout(()=>ac.abort(),9000):0;
-  const res=await fetch(lbApi,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({zone:lbZone,board,player:getLbPid(),nickname:nick,choice:packRun(currentDeck,path)}),signal:ac?.signal});
+  const res=await fetch(lbApi,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({zone:lbZone,board,player:getLbPid(),nickname:nick,choice:packRun(deck,runPath)}),signal:ac?.signal});
   clearTimeout(tm);
   const data=await res.json();
   if(!res.ok||!data.ok)throw Error(data.error||'fail');
-  lbSubmitted[activeRoundId()]=data;
   msg('已上榜！当前第 '+data.bestRank+' 名 / 共 '+data.total+' 人');
-  result()
+  onSuccess(data)
  }catch{
-  if(bEl){bEl.disabled=false;bEl.innerHTML=icon('star',17)+'上榜看排名'}
+  if(bEl){bEl.disabled=false;bEl.innerHTML=icon('star',17)+origLabel}
   msg('榜单提交失败，请检查网络后重试')
  }
+}
+function submitRank(){
+ submitLeaderboardRun(currentDeck,path,'lb-nick',document.querySelector('[data-a=submitRank]'),'上榜看排名',data=>{
+  lbSubmitted[activeRoundId()]=data;
+  result()
+ })
+}
+function submitHistRank(bEl){
+ const deck=bEl.dataset.deck||'',rp=bEl.dataset.path||'';
+ submitLeaderboardRun(deck,rp,'lb-hist-nick',bEl,'补交上榜',data=>{
+  const slot=document.getElementById('lb-hist-slot');
+  if(slot)slot.innerHTML=`<div class="lb-bar lb-done"><span>🏆 已上${data.syncedWeekly?'本周擂台':'全网总榜'}：第 <b>${data.bestRank}</b> 名 / 共 ${data.total} 人</span>${btn(data.syncedWeekly?'boardWeekly':'board','看榜单','jump-inline','star')}</div>`
+ })
 }
 
 function stats(){
@@ -2573,6 +2585,7 @@ document.addEventListener('click',e=>{
  else if(a==='scrollStep')scrollToStep(Number(b.dataset.step));
  else if(a==='histView')openHistoryDetail(Number(b.dataset.idx));
  else if(a==='clueView')openClueCandidate(Number(b.dataset.idx));
+ else if(a==='submitHistRank')submitHistRank(b);
  else if(actions[a])actions[a]()
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close()});
