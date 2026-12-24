@@ -33,8 +33,34 @@ html,body{min-height:100%;margin:0}body{background:radial-gradient(circle,#527de
 @media(min-width:900px){body{padding:28px}.sheet{display:grid;grid-template-columns:51% 49%;max-width:1080px;width:100%;min-height:660px;margin:12px auto}.home{grid-template-rows:auto 1fr auto;grid-template-columns:54% 46%}.home>.top{grid-column:1/-1;padding:18px 30px 0}.home footer{grid-column:1/-1;padding:19px 10px;font-size:13px}.home .hub{padding:15px 10% 0 5%}.home .art{transform:rotate(-1deg) scale(1.045);left:-2%;border-right:5px solid var(--ink)}.hero-title{font-size:clamp(58px,5.5vw,68px);margin-top:10px}.home .posterzone{align-self:center}.home .hero-call{font-size:23px;right:8%}.home .smallline{font-size:20px;margin-bottom:30px}.home .nums{margin-bottom:36px}.left{display:flex;flex-direction:column;border-bottom:0;border-right:3px solid var(--ink);padding:20px 0 30px;justify-content:space-between}.deskpic{display:block;margin:18px auto;width:100%}.left .top{padding:3px 27px 0}.left .progress{margin:12px 27px}.stat strong{font-size:30px}.left .under{font-size:14px}.stat label{font-size:15px}.body{padding:30px 28px}.menu{margin-top:24px}.option{padding:14px}.effect,.lesson{font-size:17px}.home .brand{font-size:17px}.result .body{justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 .menu{gap:clamp(8px,3.3vw,19px)}.menu .mini{flex-shrink:0;white-space:nowrap}.option{text-wrap:pretty}.vs{text-wrap:balance}.left .under{white-space:nowrap}
-@media(max-width:388px){.menu{gap:10px}.menu .mini{font-size:14px}.vs{font-size:14px}.option{font-size:16px;padding-left:9px;padding-right:9px;gap:8px}.left .under{font-size:11.5px}.body{padding-left:14px;padding-right:14px}.strip{font-size:13px}.strip button{font-size:13px}.stat strong{font-size:22px}}
-@media(max-width:345px){.menu{gap:7px}.menu .mini svg{display:none}.left .under{font-size:10px}.smallline{font-size:14px}.vs{font-size:13px}.stat label{font-size:12px}.top .brand{font-size:13px}.strip{font-size:12px}.pair .alt{font-size:14px}}
+.histbtn{width:100%;margin-top:11px;background:#fff;color:var(--ink);border:2.5px solid var(--ink);border-radius:12px;box-shadow:0 4px 0 var(--ink);font-weight:900;font-size:17px;min-height:48px;display:flex;gap:8px;justify-content:center;align-items:center;padding:8px 12px}
+.histbtn:active{box-shadow:0 1px var(--ink);transform:translateY(2px)}
+.vs-sub{margin-top:6px}.vslink{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:99px;background:#1a3d9c;border:1.5px solid #9dc3ff;color:#fff;font-size:13px;font-weight:750;min-height:30px}
+.reviewbtn{background:#fff;color:var(--ink);margin-bottom:10px;font-size:19px}
+.warnbox{background:#fff3e0;border:2px solid #c45100;color:#7a2e00;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5;margin:10px 0}
+.ro-banner{background:#eaf2ff;border:2px solid #2b62d9;color:#11337a;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.5;margin:8px 0 12px}
+.analysis{font-size:15px}.an-lead{margin:0 0 8px;font-weight:750;color:#102956}.an-chain{background:#fff6e6;border-left:3.5px solid #d97706;padding:7px 10px;border-radius:0 8px 8px 0;font-size:13.5px;margin:8px 0;color:#5c3400}.an-chain b{display:inline;color:#9a3412;font-size:13.5px}
+.an-card{background:#f5f9ff;border:1.5px solid #bdd2f2;border-radius:9px;padding:10px 11px;margin-top:8px}.an-card p{margin:6px 0;font-size:14px;line-height:1.55;border:0;padding:0}.an-card p b{display:inline;color:#103ba6;font-size:14px}
+.an-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;padding-bottom:6px;border-bottom:1px dashed #b9cce8}.an-head strong{font-size:14.5px;color:#0e338a}
+.jump-inline{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:8px;background:var(--yellow);border:2px solid var(--ink);color:var(--ink);font-size:13px;font-weight:850;min-height:30px;white-space:nowrap}
+.an-why{background:#eef5ff;padding:7px 9px;border-radius:7px;border-left:3.5px solid #1e5ed8}
+.ef-lines{display:grid;gap:5px;margin:7px 0;font-size:13.5px;line-height:1.45}.ef-line{background:#fff;border:1px solid #d4e0f3;border-radius:7px;padding:5px 8px;color:#1b3154}.ef-line span{font-weight:800;color:#14409e}
+.ef-chain{background:#fff6ec;border-color:#f0c38e;color:#6e3107}.ef-chain span{color:#b2360e}.ef-net{background:#eef4ff;border-color:#a5c0f0;font-weight:700}.ef-muted{color:#5e708a;background:#f8fafd}
+.jumpbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 12px;padding:8px 9px;background:#f2f7ff;border:1.5px solid #c5d6f2;border-radius:10px}.jumpbar span{font-size:13px;font-weight:800;color:#193e8f}
+.pill{padding:4px 9px;border-radius:99px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-size:13px;font-weight:800;min-height:30px}.keypill{background:var(--yellow)}.s7pill{border-color:#1445d1}
+.log{border-bottom:1px dashed #a5b6cc;padding:10px 0 14px;line-height:1.55;scroll-margin-top:64px}.keylog{background:#fffdf0;border:2px solid #e6b800;border-radius:11px;padding:10px 11px;margin:8px 0}
+.log.flash{animation:hi 1.2s ease-out}@keyframes hi{0%{background:#fff1a8}100%{background:transparent}}
+.keytag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;background:#1445d1;color:#fff;font-size:12px;font-weight:800;vertical-align:middle}
+.qtitle{font-weight:850;color:#0e2e78;margin:6px 0 4px}.qscene{background:#f5f8fe;border-radius:8px;padding:8px 10px;font-size:14px;color:#223859}.qscene b{color:#1240a1;font-size:14px}
+.qpick{background:#103ea9;color:#fff;border-radius:8px;padding:7px 10px;font-size:14.5px;font-weight:750;margin:8px 0 6px}
+.qres{font-size:14.5px;margin:6px 0}.qres b{color:#11398f;font-size:14.5px}.qsnap{font-size:13px;color:#415675;font-weight:700;margin:6px 0}
+.kp{font-size:13.5px;color:#183858;background:#f0f6ff;border-left:3.5px solid #2081f9;padding:7px 9px;border-radius:0 7px 7px 0;margin-top:7px}.kp strong{display:block;color:#1249b6;font-size:13.5px;margin-bottom:2px}
+.ro-head{background:#f4f8ff;border:2px solid var(--ink);border-radius:11px;padding:10px 12px;margin:8px 0 10px}.ro-head>div:first-child{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.ro-tier{display:inline-grid;place-content:center;width:34px;height:34px;border:2px solid var(--ink);background:var(--yellow);font:1000 italic 20px/1 Arial;flex-shrink:0}.ro-head em{font-style:normal;font-size:14px;color:#1445d1;font-weight:800}.ro-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px;font-size:12.5px;font-weight:800;text-align:center;background:#fff;border-radius:7px;padding:6px 4px;border:1px solid #cad8f0}.ro-time{margin:6px 0 0}
+.hist-note{font-size:13.5px;color:#445a78;margin:6px 0 10px}.hist-list{display:grid;gap:10px;margin:10px 0}.hist-item{border:2px solid var(--ink);border-radius:11px;padding:10px 11px;background:#f9fbff;box-shadow:0 2px 0 var(--ink)}.hist-top{display:flex;align-items:center;gap:9px}.hist-tier{display:inline-grid;place-content:center;width:36px;height:36px;border:2px solid var(--ink);background:var(--yellow);border-radius:8px;font:1000 italic 21px/1 Arial;flex-shrink:0}.hist-meta{flex:1;min-width:0}.hist-meta strong{display:block;font-size:15px;color:#0d2c72}.hist-meta small{margin:2px 0 0;font-size:12.5px;color:#526682}.hist-open{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border:2px solid var(--ink);border-radius:8px;background:var(--yellow);font-size:13.5px;font-weight:850;min-height:34px;flex-shrink:0}.hist-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:8px;padding-top:7px;border-top:1px dashed #c5d4eb;font-size:12.5px;font-weight:750;color:#274066;text-align:center}
+.emptybox{background:#f4f8ff;border:1.5px dashed #9cb5de;border-radius:10px;padding:14px 12px;text-align:center;color:#425b7d;font-size:14.5px;margin:10px 0}.clue-entry{margin-top:10px}
+.cc-form{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0}.cc-form label{display:flex;flex-direction:column;gap:4px;font-size:13.5px;font-weight:800;color:#17366d}.cc-form input[type=number]{width:100%;padding:8px 9px;border:2px solid #2b4570;border-radius:8px;font-size:15px;font-weight:700;color:var(--ink);background:#fff}.cc-wide{grid-column:1/-1}.cc-chk{flex-direction:row!important;align-items:center;gap:7px!important;font-weight:700!important}
+@media(max-width:388px){.menu{gap:10px}.menu .mini{font-size:14px}.vs{font-size:14px}.option{font-size:16px;padding-left:9px;padding-right:9px;gap:8px}.left .under{font-size:11.5px}.body{padding-left:14px;padding-right:14px}.strip{font-size:13px}.strip button{font-size:13px}.stat strong{font-size:22px}.hist-nums,.ro-nums{font-size:11.5px}.histbtn{font-size:16px;min-height:44px}.reviewbtn{font-size:17px}}
+@media(max-width:345px){.menu{gap:7px}.menu .mini svg{display:none}.left .under{font-size:10px}.smallline{font-size:14px}.vs{font-size:13px}.stat label{font-size:12px}.top .brand{font-size:13px}.strip{font-size:12px}.pair .alt{font-size:14px}.hist-nums,.ro-nums{grid-template-columns:repeat(2,1fr)}}
 </style></head>
 <body><main id="app" tabindex="-1"></main><div id="modal" hidden></div><div id="toast" role="status"></div>
 <noscript>请开启 JavaScript 后体验。</noscript>
@@ -1840,14 +1866,21 @@ if(typeof module!=='undefined'&&module.exports)module.exports={run,scenes,bank,l
 const app=document.getElementById('app'),modal=document.getElementById('modal');
 const glyphs={hat:'M2 17h20v3H2z M4 17v-3a8 8 0 0 1 6-8m4 0a8 8 0 0 1 6 8v3 M10 13V4h4v9',rule:'M5 4h14v17H5z M9 4V2h6v2 M9 9h6M9 13h6M9 17h4',share:'M9 8l6-6v4c5 0 7 6 7 10-2-3-4-4-7-4v4L9 10z M6 8H3v13h16v-4',chart:'M4 3v17h17M8 15v-4m5 4V6m5 9V9',msg:'M3 4h18v13H9l-5 4v-4H3z M7 9h10m-10 4h6',bolt:'M14 2L4 14h7l-1 8 10-13h-7z',flag:'M5 22V3M5 4c5-5 9 4 15 0v11c-6 4-10-5-15 0',home:'M2 11l10-9 10 9 M5 9v12h14V9 M10 21v-7h4v7',retry:'M3 3v7h7 M4 10a9 9 0 1 1 1 7',star:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'};
 function icon(key,size=18){return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="'+(key==='bolt'?'currentColor':'none')+'"><path d="'+glyphs[key]+'"/></svg>'}
-const btn=(action,txt,cl='mini',ic='')=>'<button type="button" class="'+cl+'" data-a="'+action+'">'+(ic?icon(ic,cl==='mainbtn'?24:17):'')+txt+'</button>';
+const btn=(action,txt,cl='mini',ic='',extra='')=>'<button type="button" class="'+cl+'" data-a="'+action+'"'+extra+'>'+(ic?icon(ic,cl.includes('mainbtn')?24:17):'')+txt+'</button>';
 const art='<div class="art"><img alt="饮料生产线旁，项目经理正拿着电话应对突发状况" src="hero.jpg"></div>';
-let path='',mode='home',best=null,saved=null,prevFocus,delayed,challenger=null;
+let path='',mode='home',best=null,saved=null,prevFocus,delayed,challenger=null,runId='',clueMatches=[];
 const pic=new Image();pic.src='hero.jpg';
 const params=new URLSearchParams(location.search), vs=params.get('vs');
 const ticket=unpackRun(vs);
 if(ticket)challenger=ticket.r;
+const zone=params.has('test')?'test':params.get('qa')==='1'?'qa':'live';
+const histKey=zone==='live'?'history':'history.'+zone;
+const clueKey=zone==='live'?'drawclue':'drawclue.'+zone;
 let currentDeck=classic,activeScenes=selectScenes(classic),duel=false,drawCache=null;
+function storageOk(){try{const k='pm90._probe';localStorage.setItem(k,'1');const ok=localStorage.getItem(k)==='1';localStorage.removeItem(k);return ok}catch{return false}}
+let canStore=storageOk();
+function makeId(){try{if(typeof crypto!=='undefined'&&crypto.getRandomValues)return Array.from(crypto.getRandomValues(new Uint8Array(8)),i=>i.toString(16).padStart(2,'0')).join('')}catch{}return Date.now().toString(36)+Math.random().toString(36).slice(2,10)}
+function activeRoundId(){return (typeof meter!=='undefined'&&meter.round)?meter.round:(runId||(runId=makeId()))}
 function applyDeck(d){currentDeck=d;activeScenes=selectScenes(d)}
 function play(){return run(path,currentDeck)}
 function draw(){
@@ -1868,7 +1901,7 @@ function readSession(){
  return s
 }
 function get(key){try{return JSON.parse(localStorage.getItem('pm90.'+key))}catch{return null}}
-function put(key,val){try{localStorage.setItem('pm90.'+key,JSON.stringify(val))}catch{}}
+function put(key,val){try{localStorage.setItem('pm90.'+key,JSON.stringify(val));canStore=true;return true}catch{canStore=false;return false}}
 
 // Course telemetry is intentionally independent of the player UI and local scores.
 const meter=(()=>{
@@ -1934,15 +1967,104 @@ function track(event){
 let counters=get('totals')||{};counters[event]=(+counters[event]||0)+1;put('totals',counters)}
 function msg(t){let box=document.getElementById('toast');box.textContent=t;clearTimeout(delayed);delayed=setTimeout(()=>box.textContent='',2100)}
 function show(content){app.innerHTML=content;window.scrollTo(0,0);app.focus({preventScroll:true})}
-function save(){put('session',{path,mode,deck:currentDeck,duel,r:meter.round,qa:meter.qa})}
+function save(){put('session',{path,mode,deck:currentDeck,duel,rid:runId,r:meter.round,qa:meter.qa})}
+function validHistItem(x){
+ if(!x||typeof x!=='object'||!validDeck(x.deck)||typeof x.path!=='string'||!/^[0-3]{1,8}$/.test(x.path))return false;
+ const r=run(x.path,x.deck);
+ return !!(r.stop&&r.i===x.path.length)
+}
+function readHistory(){
+ const raw=get(histKey);
+ if(!Array.isArray(raw))return [];
+ return raw.filter(validHistItem).sort((a,b)=>(+b.ts||0)-(+a.ts||0))
+}
+function recordHistory(entry){
+ if(!canStore||!entry||!validHistItem(entry))return false;
+ const rk=String(entry.round||'');
+ if(!rk)return false;
+ const list=readHistory();
+ const idx=list.findIndex(x=>String(x.round||x.id||'')===rk);
+ const item={id:rk,round:rk,ts:+entry.ts||0,deck:entry.deck,path:entry.path,source:entry.source||'play'};
+ if(idx>=0){
+  if(!list[idx].ts&&item.ts)list[idx].ts=item.ts;
+  else return false;
+ }else{
+  list.unshift(item);
+ }
+ list.sort((a,b)=>(+b.ts||0)-(+a.ts||0));
+ return put(histKey,list.slice(0,100))
+}
+function recordCurrentRun(){
+ const r=play();
+ if(!r.stop||r.i!==path.length)return;
+ recordHistory({deck:currentDeck,path,round:activeRoundId(),ts:Date.now(),source:'play'})
+}
+function migrateSessionIfDone(){
+ if(!canStore||zone==='test')return;
+ const s=readSession();
+ if(!s)return;
+ if(zone==='live'&&s.qa===true)return;
+ if(zone==='qa'&&s.qa!==true)return;
+ const r=run(s.path,s.deck);
+ if(!r.stop||r.i!==s.path.length)return;
+ const round=s.r||s.rid||('legacy:'+s.deck+'.'+s.path);
+ recordHistory({deck:s.deck,path:s.path,round,ts:0,source:'session'})
+}
+function snapshotDrawClue(){
+ if(!canStore||zone==='test'||get(clueKey))return;
+ const d=get('draw32');
+ if(!d||!validDeck(d.last)||!Array.isArray(d.queue)||!d.queue.every(validDeck))return;
+ put(clueKey,{ts:Date.now(),last:d.last,queue:d.queue.slice()})
+}
+function scanPendingQueueReadOnly(){
+ if(!canStore||zone==='test')return;
+ const slot=zone==='qa'?'sandbox.':'live.';
+ const myAnon=get(slot+'anon');
+ if(typeof myAnon!=='string'||!/^[0-9a-f]{24}$/.test(myAnon))return;
+ const prefix='pm90.'+slot+'q.';
+ const found=[];
+ try{
+  for(let i=0;i<localStorage.length;i++){
+   const k=localStorage.key(i);
+   if(!k||!k.startsWith(prefix))continue;
+   let e;try{e=JSON.parse(localStorage.getItem(k))}catch{continue}
+   if(!e||e.a!=='end'||e.p!==myAnon||typeof e.choice!=='string')continue;
+   const u=unpackRun(e.choice);
+   if(!u)continue;
+   found.push({deck:u.deck,path:u.path,round:e.r||('q:'+e.id),ts:+e.t||0,source:'queue'})
+  }
+ }catch{}
+ for(const item of found)recordHistory(item)
+}
+function bootRecover(){
+ canStore=storageOk();
+ snapshotDrawClue();
+ migrateSessionIfDone();
+ scanPendingQueueReadOnly();
+}
+function formatTime(ts){
+ if(!ts)return '升级前旧局（时间未记录）';
+ const d=new Date(ts);
+ if(isNaN(d.getTime()))return '时间未知';
+ const p=n=>String(n).padStart(2,'0');
+ return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())
+}
+function stageIntro(deck,runPath,idx){
+ const prior=i=>deck[i]==='0'?runPath[i]:'';
+ return [null,null,null,null,prior(2)==='0'?'方瓶变更还没做联动验证。':prior(2)==='3'?'新买的通用夹具也在车上。':'',prior(1)==='2'?'低价设备已到场。':'',prior(0)==='0'?'明天就是你承诺的量产日。':prior(0)==='1'?'展会样品已备好。':'',prior(6)==='2'?'客户还没拿到完整记录。':''][idx]||''
+}
 function home(){
  mode='home';saved=readSession();
- const ongoing=saved&&saved.mode!=='result';const crack='<svg class="spark XYZ" viewBox="0 0 60 75" fill="currentColor" stroke="#091a37" stroke-width="3"><path d="M4 0L50 24 27 27 58 51 8 32 24 24Z"/><path d="M0 53L38 55 8 68Z"/></svg>';
+ const ongoing=saved&&saved.mode!=='result';
+ const histCount=readHistory().length;
+ const crack='<svg class="spark XYZ" viewBox="0 0 60 75" fill="currentColor" stroke="#091a37" stroke-width="3"><path d="M4 0L50 24 27 27 58 51 8 32 24 24Z"/><path d="M0 53L38 55 8 68Z"/></svg>';
+ const vsBox=challenger?'<div class="vs"><div>好友「'+challenger.title+'」 <b>'+challenger.score+' 分</b>，同题比一局？</div><div class="vs-sub">'+btn('viewVs','查看这局复盘（含答案）','vslink','rule')+'</div></div>':'';
  show(`<section class="sheet home"><div class="top"><div class="brand">${icon('hat',25)}厦大 MEM · 职场挑战</div>${btn('rule','玩法','mini','rule')}</div>
  <div class="posterzone"><h1 class="hero-title" aria-label="项目经理生存挑战">${crack.replace('XYZ','')}${crack.replace('XYZ','r')}<span data-t="项目经理">项目经理</span><em data-t="生存挑战">生存挑战</em></h1>${art}<div class="hero-call">这个项目，你能撑到第几天？</div></div>
- <div class="hub">${challenger?'<div class="vs">好友「'+challenger.title+'」 <b>'+challenger.score+' 分</b>，同题比一局？</div>':''}<p class="smallline">接手一条饮料新产线，轮到你拍板了！</p>
+ <div class="hub">${vsBox}<p class="smallline">接手一条饮料新产线，轮到你拍板了！</p>
  <div class="nums"><div><b>1000<i>万</i></b><span>项目预算</span></div><div><b>90<i>天</i></b><span>交付期限</span></div><div><b>8<i>关</i></b><span>32题随机抽</span></div></div>
  ${btn(ongoing?'resume':'start',ongoing?'继续上次挑战':challenger?'接受同题挑战':'开始挑战','mainbtn','bolt')}
+ ${btn('history','历史战绩'+(histCount?'（'+histCount+'局）':''),'histbtn','rule')}
  <div class="menu">${ongoing?btn('restart',challenger?'接好友挑战':'重新开局','mini','retry'):saved?btn('resume','上局战报','mini','flag'):btn('invite','邀请好友','mini','share')}<span>·</span>${btn('stats','我的战况','mini','chart')}${ongoing||saved?'<span>·</span>'+btn('invite','邀请好友','mini','share'):''}</div></div>
  <footer>厦大 MEM 学生课程作品 · 虚构情境 · 非官方测评<br><span style="display:inline-block;margin-top:5px">匿名统计参与和邀请回流，详见玩法</span></footer></section>`)
 }
@@ -1955,27 +2077,110 @@ function frame(r,html,delta=false,over=false){
 function question(){
  const r=play();if(r.stop)return result();mode='question';save();
  const q=activeScenes[r.i];let order=[0,1,2,3];for(let i=3;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
- const prior=i=>currentDeck[i]==='0'?path[i]:'';
- const intro=[null,null,null,null,prior(2)==='0'?'方瓶变更还没做联动验证。':prior(2)==='3'?'新买的通用夹具也在车上。':'',prior(1)==='2'?'低价设备已到场。':'',prior(0)==='0'?'明天就是你承诺的量产日。':prior(0)==='1'?'展会样品已备好。':'',prior(6)==='2'?'客户还没拿到完整记录。':''][r.i]||'';
+ const intro=stageIntro(currentDeck,path,r.i);
  show(frame(r,`<div class="kicker"><span>第 ${r.i+1} / 8 关 · ${stages[r.i]} · ${difficulty[levels[r.i][+currentDeck[r.i]]]}</span>${btn('rule','规则','mini','rule')}</div><h2>${q[3]}</h2><div class="bubble"><div class="who">${icon('msg')}${q[2]}<span>${q[1]}</span></div>${intro}${q[4]}</div><div class="options">${order.map((i,j)=>btn('pick'+i,'<span class="letter">'+'ABCD'[j]+'</span>'+q[6][i][0],'option')).join('')}</div><div class="strip"><span>决定可能影响后续关卡</span>${r.i?btn('review','查看记录','mini','rule'):''}</div>`))
 }
 function deltaText(d){return d.map((n,j)=>n?['费用','工期','质量','士气'][j]+(n>0?'+':'')+n+units[j]:'').filter(Boolean).join(' · ')}
+function directOf(l,sc){return sc[l.i][6][l.c][2]}
+function chainSumOf(l){return l.cause.reduce((acc,[,d])=>acc.map((x,j)=>x+d[j]),[0,0,0,0])}
+function findChainOrigins(deck,runPath,targetIdx,sc){
+ const origins=[];
+ for(let prev=0;prev<targetIdx;prev++){
+  const c=+runPath[prev];
+  const lk=sc[prev][6][c][3];
+  if(lk&&lk[0]===targetIdx)origins.push(prev);
+ }
+ if(targetIdx===3&&deck[0]==='0'&&runPath[0]==='0')origins.push(0);
+ if(targetIdx===4&&deck[2]==='0'&&(runPath[2]==='0'||runPath[2]==='3'))origins.push(2);
+ if(targetIdx===5&&deck[1]==='0'&&['0','2','3'].includes(runPath[1]))origins.push(1);
+ if(targetIdx===5&&deck[4]==='0'&&runPath[4]==='1')origins.push(4);
+ if(targetIdx===6&&deck[0]==='0'&&['0','1'].includes(runPath[0]))origins.push(0);
+ if(targetIdx===6&&deck[5]==='0'&&runPath[5]==='2')origins.push(5);
+ if(targetIdx===7&&deck[6]==='0'&&['1','2'].includes(runPath[6]))origins.push(6);
+ return [...new Set(origins)]
+}
+function pickKeyStage(r,sc,deck,runPath){
+ const [c,d,q,m]=r.v,issues=[];
+ if(c>1000)issues.push('超支'+(c-1000)+'万');
+ if(d>90)issues.push('延期'+(d-90)+'天');
+ if(q<75)issues.push('质量差'+(75-q)+'分');
+ if(m<45)issues.push('士气差'+(45-m)+'分');
+ if(!r.logs.length)return {keyLog:null,chainLog:null,origins:[],issues,dim:0,win:r.win};
+ if(r.win){
+  const scoreDirect=l=>{const dd=directOf(l,sc);return dd[2]+dd[3]-Math.max(0,dd[0])*0.12-Math.max(0,dd[1])*1.8};
+  const keyLog=r.logs.reduce((a,b)=>{
+   const sa=scoreDirect(a),sb=scoreDirect(b);
+   if(sb>sa)return b;
+   if(sb===sa){const qa=directOf(a,sc)[2]+directOf(a,sc)[3],qb=directOf(b,sc)[2]+directOf(b,sc)[3];return qb>=qa?b:a}
+   return a
+  });
+  return {keyLog,chainLog:null,origins:[],issues,dim:-1,win:true}
+ }
+ const j={team:3,cost:0,quality:2}[r.stop]??(q<75?2:c>1000?0:d>90?1:3);
+ const sign=j<2?1:-1;
+ const worstDirect=r.logs.reduce((a,b)=>sign*(directOf(b,sc)[j]-directOf(a,sc)[j])>=0?b:a);
+ const worstNet=r.logs.reduce((a,b)=>sign*(b.delta[j]-a.delta[j])>=0?b:a);
+ const netChain=chainSumOf(worstNet)[j];
+ const netDirect=directOf(worstNet,sc)[j];
+ const chainDriven=worstNet.cause.length>0&&sign*netChain>Math.max(0,sign*netDirect);
+ const origins=chainDriven?findChainOrigins(deck,runPath,worstNet.i,sc):[];
+ const keyLog=chainDriven&&origins.length?r.logs[origins[0]]:(sign*directOf(worstDirect,sc)[j]>0?worstDirect:worstNet);
+ return {keyLog,chainLog:chainDriven?worstNet:null,origins,issues,dim:j,win:false}
+}
+function effectLinesHtml(l,sc){
+ const direct=directOf(l,sc);
+ const dTxt=deltaText(direct)||'四项无直接变动';
+ const nTxt=deltaText(l.delta)||'四项无净变化';
+ const chains=l.cause.length
+  ? l.cause.map(([t,cd])=>'<div class="ef-line ef-chain"><span>前关连锁后果（'+(deltaText(cd)||'无数值变动')+'）：</span>'+t+'</div>').join('')
+  : '<div class="ef-line ef-muted"><span>前关连锁后果：</span>本关未触发前面决策的连锁影响</div>';
+ return '<div class="ef-lines"><div class="ef-line"><span>选项直接影响：</span>'+dTxt+'</div>'+chains+'<div class="ef-line ef-net"><span>本关净变化：</span>'+nTxt+'</div></div>'
+}
+function analysisOf(r,sc=activeScenes,deck=currentDeck,runPath=path,opts={}){
+ const [c,d,q,m]=r.v;
+ const info=pickKeyStage(r,sc,deck,runPath);
+ const k=info.keyLog;
+ let lead='';
+ if(info.win){
+  lead='预算结余'+(1000-c)+'万，'+(d===90?'准时交付':'提前'+(90-d)+'天交付')+'，质量 '+q+' 分、士气 '+m+' 分，四项均达标。';
+ }else{
+  const stopReason={team:'团队士气跌至20分及以下被叫停',cost:'预计花费超过1050万被财务叫停',quality:'质量把握跌破40分转入专项整改'}[r.stop];
+  lead=(stopReason?'第 '+r.day+' 天项目叫停：'+stopReason+'。':'未达交付目标：'+info.issues.join('，')+'。');
+ }
+ if(!k)return '<p>'+lead+'</p>';
+ const sq=sc[k.i],opt=sq[6][k.c],intro=stageIntro(deck,runPath,k.i);
+ const dimName=['费用','工期','质量','士气'][info.dim]||'关键指标';
+ let chainNote='';
+ if(info.chainLog&&info.chainLog.i!==k.i){
+  const cl=info.chainLog;
+  chainNote='<p class="an-chain"><b>连锁归因提示：</b>第'+(cl.i+1)+'关在'+dimName+'上净变化最大（'+(deltaText(cl.delta)||'无')+'），但主要源于第'+(k.i+1)+'关埋下的连锁后果，而非第'+(cl.i+1)+'关当次选择本身。</p>';
+ }else if(k.cause.length){
+  chainNote='<p class="an-chain"><b>连锁区分提示：</b>第'+(k.i+1)+'关同时叠加了前面选择的连锁反应，下面已将本关直接影响与前关连锁后果分开列示。</p>';
+ }
+ const jumpBtn=opts.inReview
+  ? btn('scrollStep','定位到第 '+(k.i+1)+' 关','jump-inline','rule',' data-step="'+k.i+'"')
+  : btn('reviewAt','直达第 '+(k.i+1)+' 关复盘','jump-inline','rule',' data-step="'+k.i+'"');
+ return `<p class="an-lead">${lead}</p>${chainNote}
+ <div class="an-card">
+  <div class="an-head"><strong>${info.win?'关键得分关':'关键复盘关'} · 第 ${k.i+1} 关（第${sq[0]}天 · ${stages[k.i]} · ${sq[5]}）</strong>${jumpBtn}</div>
+  <p><b>原题情境：</b>「${sq[3]}」${intro}${sq[4]}</p>
+  <p><b>当时选择：</b>「${opt[0]}」</p>
+  <p><b>具体效果：</b>${opt[1]}</p>
+  ${effectLinesHtml(k,sc)}
+  <p class="an-why"><b>专业原因：</b>${sq[7]}</p>
+ </div>`
+}
 function feedback(){
  mode='feedback';save();const r=play(),l=r.logs[r.i-1],q=activeScenes[l.i],o=q[6][l.c];
+ if(r.stop)recordCurrentRun();
  show(frame(r,`<div class="kicker"><span>第 ${r.i} / 8 关 决策回执</span>${btn('review','查看记录','mini','rule')}</div><h2>${r.stop&&r.stop!=='finish'?'项目紧急叫停！':l.cause.length?'之前的决定，今天有了回响':'现场传来新消息'}</h2><div class="pick">你选了「${o[0]}」</div><div class="effect"><p>${o[1]}</p>${l.cause.map(([t,d])=>'<p><b>连锁反应 · '+deltaText(d)+'</b>'+t+'</p>').join('')}</div><div class="lesson"><strong>${q[5]}</strong>${q[7]}</div><div class="push">${btn('next',r.stop?'揭晓我的结局':'进入第 '+(r.i+1)+' 关','mainbtn',r.stop?'flag':'bolt')}</div>`,true))
 }
-function analysisOf(r){
- let [c,d,q,m]=r.v;const issues=[];
- if(c>1000)issues.push('超支'+(c-1000)+'万');if(d>90)issues.push('延期'+(d-90)+'天');if(q<75)issues.push('质量差'+(75-q)+'分');if(m<45)issues.push('士气差'+(45-m)+'分');
- if(!issues.length)return '预算结余'+(1000-c)+'万，'+(d===90?'准时交付':'提前'+(90-d)+'天交付')+'。最值得保留的选择是第'+(r.logs.reduce((a,b)=>a.delta[2]+a.delta[3]>b.delta[2]+b.delta[3]?a:b).i+1)+'关的做法。';
- const j={team:3,cost:0,quality:2}[r.stop]??(q<75?2:c>1000?0:d>90?1:3);
- const worst=r.logs.reduce((a,b)=>(a.delta[j]-b.delta[j])*(j<2?1:-1)>0?a:b);
- return issues.join('，')+'。建议先复盘第'+(worst.i+1)+'关「'+activeScenes[worst.i][5]+'」，这一关'+deltaText(worst.delta.map((n,i)=>i===j?n:0))+'。'
-}
 function result(){
- const r=play();mode='result';save();const b=+get('best')||0;best=Math.max(b,r.score);put('best',best);
+ const r=play();mode='result';save();recordCurrentRun();
+ const b=+get('best')||0;best=Math.max(b,r.score);put('best',best);
  const versus=duel&&challenger?'<div class="vs">好友 '+challenger.score+' 分 · <b>'+(r.score===challenger.score?'平分，再战一局？':r.score>challenger.score?'你领先 '+(r.score-challenger.score)+' 分':'还差 '+(challenger.score-r.score)+' 分追平')+'</b></div>':'';
- show(frame(r,`<div class="kicker"><span>${r.win?'挑战成功':r.done?'未达交付目标':'第 '+r.day+' 天出局'} · ${r.score} 分</span><span>本机最佳 ${best} 分</span></div><div class="scorehead"><div><h2>${r.title}</h2><p class="remark">${r.desc}</p></div><div class="rank">${r.tier}<small>评级</small></div></div>${versus}<div class="effect"><b>本局复盘</b>${analysisOf(r)}</div>${btn('poster','晒战绩，挑战好友','mainbtn','share')}<div class="pair">${btn('review','逐关复盘','alt','rule')}${btn('random','换题再战','alt','retry')}</div><div class="mem">如果把这条产线带进课堂，你会先改哪一步？<br><a href="https://sm.xmu.edu.cn/jxxm/MEM/xmjianjie.htm" target="_blank" rel="noopener" id="mem">了解厦门大学工程管理硕士（MEM）</a><small>学生课程作品 · 虚构情境 · 评分仅供娱乐</small></div>`,false,true));
+ const storeWarn=!canStore?'<div class="warnbox">当前浏览器未开启本地存储或处于无痕模式，本局战绩无法保存到历史记录，刷新后可能丢失。</div>':'';
+ show(frame(r,`<div class="kicker"><span>${r.win?'挑战成功':r.done?'未达交付目标':'第 '+r.day+' 天出局'} · ${r.score} 分</span><span>本机最佳 ${best} 分</span></div><div class="scorehead"><div><h2>${r.title}</h2><p class="remark">${r.desc}</p></div><div class="rank">${r.tier}<small>评级</small></div></div>${versus}${storeWarn}<div class="effect analysis"><b>本局复盘</b>${analysisOf(r,activeScenes,currentDeck,path)}</div>${btn('review','回看我的'+r.logs.length+'次决策','mainbtn reviewbtn','rule')}${btn('poster','晒战绩，挑战好友','mainbtn','share')}<div class="pair">${btn('random','换题再战','alt','retry')}${btn('history','历史战绩','alt','chart')}</div><div class="mem">如果把这条产线带进课堂，你会先改哪一步？<br><a href="https://sm.xmu.edu.cn/jxxm/MEM/xmjianjie.htm" target="_blank" rel="noopener" id="mem">了解厦门大学工程管理硕士（MEM）</a><small>学生课程作品 · 虚构情境 · 评分仅供娱乐</small></div>`,false,true));
  document.getElementById('mem').onclick=()=>track('mem')
 }
 function close(){modal.hidden=true;modal.innerHTML='';document.body.style.overflow='';app.removeAttribute('inert');if(prevFocus?.isConnected)prevFocus.focus({preventScroll:true})}
@@ -1985,10 +2190,191 @@ function popup(title,html){
 function rules(){
  popup('接手前，先看项目书',`<p>你负责一条饮料新产线。批准预算 <b>1000万</b>，合同交付期限 <b>90天</b>。目前预计花费896万、第86天交付，剩下的是余量。</p><h3>每局怎么抽题？</h3><p>立项到移交共8个阶段，每阶段4抽1。每局2道入门、4道进阶、2道高阶。普通开局每4局一轮，同轮题目不重复。续玩沿用原题，扫战绩码和好友比同一套题。</p><h3>怎样才算赢？</h3><p>做完8次决策，在预算和期限内交付，质量把握至少75分，团队士气至少45分。四项缺一不可。</p><h3>什么时候会被叫停？</h3><p>花费超过1050万、质量低于40分或士气降到20分及以下，任一触发立即出局。黄色数字提示当前未达标，仍有机会挽救。</p><h3>别只盯着这一关</h3><p>早期选择会影响后续成本和工期。费用和交付日越低越好，质量和士气越高越好。先看是否达标，再综合四项评分。</p><small>本作情境、分数及阈值均为游戏设定，非实际工程规范。进度仅保存在本机。课程汇报按浏览器随机编号统计访问、参与、结局、邀请回流和项目介绍点击。结局按选择序列核验，不记录姓名、微信号或手机号。战绩码包含本局题号和选择，供好友对比。</small>${btn('close','明白了','mainbtn')}`)
 }
-function review(){
- const r=play();popup('我的决策记录',r.logs.map(l=>{
- const q=activeScenes[l.i];return '<div class="log"><h3><span class="goldtag">第'+q[0]+'天</span>'+q[5]+' · '+difficulty[levels[l.i][+currentDeck[l.i]]]+'</h3><p>'+q[3]+'</p><b>'+q[6][l.c][0]+'</b><p>'+q[6][l.c][1]+'</p>'+l.cause.map(([t])=>'<p>连锁反应 '+t+'</p>').join('')+'<em>本关合计 '+deltaText(l.delta)+'</em><small>'+q[7]+'</small></div>'
- }).join('')+btn('close','返回','alt'))
+function scrollToStep(idx){
+ const el=modal.querySelector('#rev-step-'+idx);
+ if(!el)return;
+ el.scrollIntoView({behavior:'smooth',block:'start'});
+ el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')
+}
+function renderReviewHtml(deck,runPath,opts={}){
+ const sc=selectScenes(deck),r=run(runPath,deck);
+ const info=pickKeyStage(r,sc,deck,runPath);
+ const keyIdx=info.keyLog?info.keyLog.i:-1;
+ const banner=opts.banner?'<div class="ro-banner">'+opts.banner+'</div>':'';
+ const summary=opts.includeSummary
+  ? `<div class="ro-head"><div><span class="ro-tier">${r.tier}</span><strong>${r.title}</strong><em>${r.score} 分 · ${r.win?'达标交付':r.done?'未达目标':'第'+r.day+'天出局'}</em></div><div class="ro-nums"><span>花费 ${r.v[0]}万</span><span>交付 第${r.v[1]}天</span><span>质量 ${r.v[2]}</span><span>士气 ${r.v[3]}</span></div>${opts.ts!==undefined?'<small class="ro-time">'+formatTime(opts.ts)+'</small>':''}</div><div class="effect analysis"><b>本局复盘</b>${analysisOf(r,sc,deck,runPath,{inReview:true})}</div>`
+  : '';
+ const jumpPills=r.logs.length>1
+  ? '<div class="jumpbar"><span>快速直达：</span>'+r.logs.map(l=>{
+     const isKey=l.i===keyIdx,is7=l.i===6;
+     return '<button type="button" class="pill'+(isKey?' keypill':'')+(is7?' s7pill':'')+'" data-a="scrollStep" data-step="'+l.i+'">第'+(l.i+1)+'关'+(isKey?' ★':'')+'</button>'
+    }).join('')+'</div>'
+  : '';
+ const cards=r.logs.map(l=>{
+  const q=sc[l.i],opt=q[6][l.c],intro=stageIntro(deck,runPath,l.i),isKey=l.i===keyIdx;
+  return `<div class="log${isKey?' keylog':''}" id="rev-step-${l.i}">
+   <h3><span class="goldtag">第${l.i+1}关 · 第${q[0]}天</span>${stages[l.i]} · ${difficulty[levels[l.i][+deck[l.i]]]}${isKey?'<span class="keytag">关键关</span>':''}</h3>
+   <p class="qtitle">${q[3]}</p>
+   <p class="qscene"><b>${q[2]}（${q[1]}）：</b>${intro}${q[4]}</p>
+   <div class="qpick">当时选择：${opt[0]}</div>
+   <p class="qres"><b>直接结果：</b>${opt[1]}</p>
+   ${effectLinesHtml(l,sc)}
+   <div class="qsnap">本关后：花费 ${l.after[0]}万 · 交付第 ${l.after[1]}天 · 质量 ${l.after[2]} · 士气 ${l.after[3]}</div>
+   <div class="kp"><strong>知识点 · ${q[5]}</strong>${q[7]}</div>
+  </div>`
+ }).join('');
+ const footerBtns=opts.backAction
+  ? '<div class="pair">'+btn(opts.backAction,opts.backLabel||'返回列表','alt')+btn('close','关闭','alt')+'</div>'
+  : btn('close','返回','alt');
+ return banner+summary+jumpPills+cards+footerBtns
+}
+function openReviewModal(deck,runPath,opts={}){
+ const r=run(runPath,deck);
+ const title=opts.title||(r.stop?'回看我的'+r.logs.length+'次决策':'我的决策记录');
+ popup(title,renderReviewHtml(deck,runPath,opts));
+ if(typeof opts.focus==='number'&&opts.focus>=0)setTimeout(()=>scrollToStep(opts.focus),40)
+}
+function review(focusIdx){
+ openReviewModal(currentDeck,path,{focus:typeof focusIdx==='number'?focusIdx:-1})
+}
+function openHistory(){
+ const list=readHistory();
+ const notice=!canStore
+  ? '<div class="warnbox">当前浏览器未开启本地存储或处于无痕模式，历史战绩无法保存，刷新后记录会丢失。</div>'
+  : '<p class="hist-note">战绩仅保存在当前微信或浏览器本机，清除缓存或更换设备可能丢失。查看历史不会影响正在进行的挑战，也不会重复统计。</p>';
+ const body=list.length
+  ? '<div class="hist-list">'+list.map((item,idx)=>{
+     const r=run(item.path,item.deck);
+     const status=r.win?'达标交付':r.done?'未达目标':'第'+r.day+'天出局';
+     return `<div class="hist-item">
+      <div class="hist-top"><span class="hist-tier">${r.tier}</span><div class="hist-meta"><strong>${r.title} · ${r.score} 分</strong><small>${status} · ${formatTime(item.ts)}</small></div>${btn('histView','复盘','hist-open','rule',' data-idx="'+idx+'"')}</div>
+      <div class="hist-nums"><span>花费 ${r.v[0]}万</span><span>第${r.v[1]}天</span><span>质量 ${r.v[2]}</span><span>士气 ${r.v[3]}</span></div>
+     </div>`
+    }).join('')+'</div>'
+  : '<div class="emptybox">当前浏览器还没有保存过完赛记录。完成任意一局（含提前出局）后会自动保存在这里。</div>';
+ const clueRow='<div class="clue-entry">'+btn('clueCheck','凭截图核对本机旧题组','alt','rule')+'</div>';
+ popup('历史战绩'+(list.length?'（'+list.length+'局）':''),notice+body+clueRow+btn('close','返回','alt'))
+}
+function openHistoryDetail(idx){
+ const list=readHistory(),item=list[idx];
+ if(!item)return msg('未找到该条记录');
+ openReviewModal(item.deck,item.path,{
+  title:'历史战绩复盘（'+item.path.length+'关）',
+  banner:'只读回看本机历史存档，不会覆盖当前进度或触发统计。',
+  includeSummary:true,
+  ts:item.ts,
+  backAction:'history',
+  backLabel:'返回历史列表'
+ })
+}
+function openVsReview(){
+ if(!ticket)return;
+ openReviewModal(ticket.deck,ticket.path,{
+  title:'好友战绩复盘（含答案）',
+  banner:'只读查看好友分享链接中的答题记录（含本题组选项与结果），不会写入你的历史战绩，也不会计为开局。',
+  includeSummary:true
+ })
+}
+function getLocalClueDecks(){
+ const snaps=[];
+ const savedClue=get(clueKey),curDraw=get('draw32');
+ if(savedClue)snaps.push({d:savedClue,tag:'升级前保留线索'});
+ if(curDraw)snaps.push({d:curDraw,tag:'当前抽题队列'});
+ const out=[],seen=new Set();
+ const add=(deck,label)=>{if(validDeck(deck)&&!seen.has(deck)){seen.add(deck);out.push({deck,label})}};
+ for(const {d,tag} of snaps){
+  if(validDeck(d.last)&&Array.isArray(d.queue)&&d.queue.length===2&&d.queue.every(validDeck)){
+   let inferred='',ok=true;
+   for(let i=0;i<8;i++){
+    const a=+d.last[i],b=+d.queue[0][i],c=+d.queue[1][i];
+    if(new Set([a,b,c]).size!==3){ok=false;break}
+    inferred+=String(6-a-b-c)
+   }
+   if(ok&&validDeck(inferred))add(inferred,tag+'反推同轮第1套（仅未跨轮且非好友局时成立）')
+  }
+  if(validDeck(d.last))add(d.last,tag+'中的最近一套')
+ }
+ return out
+}
+function openClueCheck(){
+ clueMatches=[];
+ const clues=getLocalClueDecks();
+ const clueInfo=clues.length
+  ? '<div class="ro-banner">已检测到本机 '+clues.length+' 组抽题线索（仅用于本地只读核对，不会修改存档或上报）。</div>'
+  : '<div class="warnbox">当前浏览器未检测到32题抽题队列线索（可能尚未开过新版普通局或已清过缓存）。可勾选下方“同时核对旧版经典8题”尝试核对。</div>';
+ popup('凭截图核对本机旧题组',`${clueInfo}
+ <p class="hist-note">输入你结局截图上的四项结果与旧点评提到的关卡（可选），程序仅在本机用保留的题组线索逐一匹配。匹配结果仅为推算候选，待本人核对，不能冒充真实存档。</p>
+ <div class="cc-form">
+  <label>总花费（万）<input type="number" id="cc-cost" inputmode="numeric" placeholder="如 991"></label>
+  <label>结项日（天）<input type="number" id="cc-due" inputmode="numeric" placeholder="如 90"></label>
+  <label>质量把握（分）<input type="number" id="cc-qual" inputmode="numeric" placeholder="如 86"></label>
+  <label>团队士气（分）<input type="number" id="cc-mood" inputmode="numeric" placeholder="如 88"></label>
+  <label class="cc-wide">旧点评提到的关卡（选填，1-8）<input type="number" id="cc-stage" min="1" max="8" inputmode="numeric" placeholder="留空表示不限"></label>
+  <label class="cc-chk cc-wide"><input type="checkbox" id="cc-classic"${clues.length?'':' checked'}> 同时核对旧版经典8题（classic）</label>
+ </div>
+ ${btn('runClue','开始本机核对','mainbtn','rule')}
+ <div id="cc-out"></div>
+ <div class="pair">${btn('history','返回历史战绩','alt')}${btn('close','关闭','alt')}</div>`)
+}
+function runClueCheck(){
+ const out=document.getElementById('cc-out');
+ if(!out)return;
+ const c=Number.parseInt(document.getElementById('cc-cost').value,10);
+ const d=Number.parseInt(document.getElementById('cc-due').value,10);
+ const q=Number.parseInt(document.getElementById('cc-qual').value,10);
+ const m=Number.parseInt(document.getElementById('cc-mood').value,10);
+ const stRaw=document.getElementById('cc-stage').value.trim();
+ const st=stRaw?Number.parseInt(stRaw,10):0;
+ const includeClassic=!!document.getElementById('cc-classic').checked;
+ if([c,d,q,m].some(Number.isNaN))return out.innerHTML='<div class="warnbox">请先完整填写四项数字终值。</div>';
+ if(stRaw&&(Number.isNaN(st)||st<1||st>8))return out.innerHTML='<div class="warnbox">关卡请填写 1 到 8 之间的整数，或留空。</div>';
+ const pools=getLocalClueDecks();
+ if(includeClassic&&!pools.some(x=>x.deck===classic))pools.push({deck:classic,label:'旧版经典8题（classic）'});
+ if(!pools.length)return out.innerHTML='<div class="warnbox">本机没有可用的题组线索，请勾选“旧版经典8题”或先确认是否在原微信浏览器打开。</div>';
+ const matches=[],seen=new Set();
+ for(const pool of pools){
+  for(let n=0;n<65536;n++){
+   const p=n.toString(4).padStart(8,'0');
+   const r=run(p,pool.deck);
+   if(!r.stop)continue;
+   const rp=p.slice(0,r.i);
+   const sig=pool.deck+'.'+rp;
+   if(seen.has(sig))continue;
+   if(r.v[0]!==c||r.v[1]!==d||r.v[2]!==q||r.v[3]!==m)continue;
+   if(st){
+    let oldStage=0;
+    if(r.win){
+     oldStage=r.logs.reduce((a,b)=>a.delta[2]+a.delta[3]>b.delta[2]+b.delta[3]?a:b).i+1
+    }else{
+     const j={team:3,cost:0,quality:2}[r.stop]??(r.v[2]<75?2:r.v[0]>1000?0:r.v[1]>90?1:3);
+     oldStage=r.logs.reduce((a,b)=>(a.delta[j]-b.delta[j])*(j<2?1:-1)>0?a:b).i+1
+    }
+    if(oldStage!==st)continue;
+   }
+   seen.add(sig);
+   matches.push({deck:pool.deck,path:rp,label:pool.label,r})
+  }
+ }
+ clueMatches=matches;
+ if(!matches.length){
+  out.innerHTML='<div class="emptybox">在本机保留的 '+pools.length+' 组题组线索中未找到匹配结果（可能已跨轮、清过缓存，或该局来自好友战绩码）。</div>';
+  return
+ }
+ const head=matches.length===1
+  ? '<div class="ro-banner"><b>推算候选，待本人核对：</b>在当前线索中找到 1 组匹配。此结果仅为推算候选，并非确认的真实存档，也不会写入历史或统计，请点开核对原题是否与你记忆一致。</div>'
+  : '<div class="warnbox"><b>找到 '+matches.length+' 组可能匹配（多解）：</b>仅凭终值无法唯一认定真实记录，以下均为推算候选，待本人核对（最多展示前 10 组，不会写入历史或统计）。</div>';
+ out.innerHTML=head+'<div class="hist-list">'+matches.slice(0,10).map((item,idx)=>`<div class="hist-item"><div class="hist-top"><span class="hist-tier">${item.r.tier}</span><div class="hist-meta"><strong>推算候选 #${idx+1} · ${item.r.title} ${item.r.score}分</strong><small>${item.label}</small></div>${btn('clueView','核对原题','hist-open','rule',' data-idx="'+idx+'"')}</div></div>`).join('')+'</div>'
+}
+function openClueCandidate(idx){
+ const item=clueMatches[idx];
+ if(!item)return;
+ openReviewModal(item.deck,item.path,{
+  title:'推算候选复盘（待本人核对）',
+  banner:'推算候选，待本人核对：由本机题组线索与输入终值反推得到，并非真实存档，不会写入历史或统计。来源：'+item.label,
+  includeSummary:true,
+  backAction:'clueCheck',
+  backLabel:'返回核对页'
+ })
 }
 
 function stats(){
@@ -2043,18 +2429,23 @@ async function card(sc){
  }catch(e){slot.innerHTML='<p>海报暂时没画好，你可以先复制挑战链接。</p>'+btn(sc?'copyScore':'copyInvite','复制邀请','alt')}
 }
 let locked=false;
-function start(useInvite=true){duel=!!(ticket&&useInvite);applyDeck(duel?ticket.deck:draw());path='';track('start');if(duel)track('duel');question()}
-const actions={home,rule:rules,start,random:()=>start(false),review,stats,invite:()=>card(false),poster:()=>card(true),copyInvite:()=>copyText(false),copyScore:()=>copyText(true),close,
- resume:()=>{applyDeck(saved.deck);duel=!!(ticket&&saved.deck===ticket.deck&&saved.duel!==false);path=saved.path;meter.resume(saved);({feedback,question,result})[saved.mode]()},
- restart:()=>popup('重新开始？','<p>这会替换本机未完成的挑战，最高分保留。</p>'+btn('reset',challenger?'接受同题挑战':'重新开局','mainbtn')+btn('close','保留进度','alt')),
+function start(useInvite=true){migrateSessionIfDone();runId=makeId();duel=!!(ticket&&useInvite);applyDeck(duel?ticket.deck:draw());path='';track('start');if(duel)track('duel');question()}
+const actions={home,rule:rules,start,random:()=>start(false),review:()=>review(),stats,history:openHistory,viewVs:openVsReview,clueCheck:openClueCheck,runClue:runClueCheck,invite:()=>card(false),poster:()=>card(true),copyInvite:()=>copyText(false),copyScore:()=>copyText(true),close,
+ resume:()=>{applyDeck(saved.deck);duel=!!(ticket&&saved.deck===ticket.deck&&saved.duel!==false);runId=saved.rid||saved.r||makeId();path=saved.path;meter.resume(saved);({feedback,question,result})[saved.mode]()},
+ restart:()=>popup('重新开始？','<p>这会替换本机未完成的挑战，最高分和历史战绩保留。</p>'+btn('reset',challenger?'接受同题挑战':'重新开局','mainbtn')+btn('close','保留进度','alt')),
  reset:()=>{close();start()},next:()=>play().stop?result():question()};
 document.addEventListener('click',e=>{
  if(e.target===modal){close();return}let b=e.target.closest('[data-a]');if(!b)return;let a=b.dataset.a;
  if(locked&&/^(pick.|next|start|random|resume|reset)$/.test(a))return;
  if(/^(pick.|next|start|random|resume|reset)$/.test(a)){locked=true;setTimeout(()=>locked=false,320)}
- if(/^pick[0-3]$/.test(a)&&mode==='question'){path+=a[4];let r=play();if(r.stop)track(r.win?'win':'lose');feedback()}else if(actions[a])actions[a]()
+ if(/^pick[0-3]$/.test(a)&&mode==='question'){path+=a[4];let r=play();if(r.stop){track(r.win?'win':'lose');recordCurrentRun()}feedback()}
+ else if(a==='reviewAt')review(Number(b.dataset.step));
+ else if(a==='scrollStep')scrollToStep(Number(b.dataset.step));
+ else if(a==='histView')openHistoryDetail(Number(b.dataset.idx));
+ else if(a==='clueView')openClueCandidate(Number(b.dataset.idx));
+ else if(actions[a])actions[a]()
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close()});
+bootRecover();
 meter.visit();if(challenger)track('vs');else if(params.get('from')==='card')track('card');
-home();
-</script></body></html>
+home();</script></body></html>
