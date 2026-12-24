@@ -1636,10 +1636,71 @@ if(vs&&/^[0-3]{5,8}$/.test(vs)){const r=run(vs);if(r.stop&&r.i===vs.length)chall
 function get(key){try{return JSON.parse(localStorage.getItem('pm90.'+key))}catch{return null}}
 function put(key,val){try{localStorage.setItem('pm90.'+key,JSON.stringify(val))}catch{}}
 
-function track(event){if(params.has('test'))return;let counters=get('totals')||{};counters[event]=(+counters[event]||0)+1;put('totals',counters)}
+// Course telemetry is intentionally independent of the player UI and local scores.
+const meter=(()=>{
+ const service='https://pm90-metrics.nativemusic129.chatgpt.site/collect';
+ const active=location.origin==='https://vaughan-zeng.github.io'&&!params.has('test');
+ const qa=params.get('qa')==='1';
+ const slot=qa?'sandbox.':'live.';
+ const id=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),i=>i.toString(16).padStart(2,'0')).join('');
+ const good=t=>typeof t==='string'&&/^[0-9a-f]{24}$/.test(t);
+ function persistent(name){let v=get(slot+name);if(!good(v)){v=id();put(slot+name,v)}return v}
+ const p=persistent('anon'),code=persistent('invite');
+ const ref=good(params.get('r'))&&params.get('r')!==code?params.get('r'):'';
+ const tag=params.get('from');
+ const via=challenger?'vs':['card','link','group','moments','class','video'].includes(tag)?tag:tag?'other':'base';
+ let r='',lock=false,retry=0,timer,ram=[],viewed=false;
+ const storageKey='pm90.'+slot+'q.';
+ function pending(){
+  let events=ram.slice();
+  try{for(let i=0;i<localStorage.length;i++){
+   let k=localStorage.key(i);
+   if(k&&k.startsWith(storageKey)){
+    let e;try{e=JSON.parse(localStorage.getItem(k))}catch{}
+    if(!e||!good(e.id)||!good(e.p)||!e.t||Date.now()-e.t>7*86400000){localStorage.removeItem(k);i--;continue}
+    events.push(e)
+   }
+  }}catch{}
+  return events.sort((x,y)=>x.t-y.t).slice(0,12)
+ }
+ function remove(batch){for(const e of batch){try{localStorage.removeItem(storageKey+e.id)}catch{}ram=ram.filter(x=>x.id!==e.id)}}
+ async function flush(force=false){
+  if(!active||!force&&lock)return;
+  const items=pending();if(!items.length)return;
+  const body=JSON.stringify({items,qa});
+  if(force&&navigator.sendBeacon){try{if(navigator.sendBeacon(service,body))return}catch{}}
+  if(lock)return;
+  lock=true;let success=false,ac;
+  try{
+   if(typeof AbortController!=='undefined'){ac=new AbortController();setTimeout(()=>ac.abort(),12000)}
+   const res=await fetch(service,{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,headers:{'Content-Type':'text/plain;charset=UTF-8'},body,signal:ac?.signal});
+   if(res.ok&&(await res.json()).ok){remove(items);success=true}
+  }catch{}finally{
+   lock=false;clearTimeout(timer);retry=success?0:Math.min(6,retry+1);
+   if(pending().length)timer=setTimeout(()=>flush(),success?150:Math.min(120000,2000*2**retry))
+  }
+ }
+ function emit(a,choice=''){
+  if(!active)return;
+  try{const e={id:id(),t:Date.now(),p,r,a,via,code,ref,choice};
+  try{localStorage.setItem(storageKey+e.id,JSON.stringify(e))}catch{ram.push(e)}
+  flush()}catch{}
+ }
+ function visit(){if(!active||viewed||document.hidden)return;viewed=true;emit('view')}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)flush(true);else{visit();flush()}});
+ window.addEventListener('pagehide',()=>flush(true));window.addEventListener('online',()=>flush());
+ return {code,qa,visit,begin(){r=id();emit('start')},resume(s){r=good(s.r)&&s.qa===qa?s.r:'';if(!r&&s.mode!=='result'&&!run(s.path).stop){r=id();emit('start')}},emit,get round(){return r}}
+})();
+
+function track(event){
+ if(params.has('test'))return;
+ if(event==='start')meter.begin();
+ if(event==='win'||event==='lose')meter.emit('end',path);
+ if(['mem','poster','copy','invite','download'].includes(event))meter.emit(event);
+let counters=get('totals')||{};counters[event]=(+counters[event]||0)+1;put('totals',counters)}
 function msg(t){let box=document.getElementById('toast');box.textContent=t;clearTimeout(delayed);delayed=setTimeout(()=>box.textContent='',2100)}
 function show(content){app.innerHTML=content;window.scrollTo(0,0);app.focus({preventScroll:true})}
-function save(){put('session',{path,mode})}
+function save(){put('session',{path,mode,r:meter.round,qa:meter.qa})}
 function home(){
  mode='home';saved=get('session');if(!saved||!/^[0-3]{0,8}$/.test(saved.path)||!['question','feedback','result'].includes(saved.mode)||saved.mode==='feedback'&&!saved.path||saved.mode==='question'&&run(saved.path).stop||saved.mode==='result'&&!run(saved.path).stop)saved=null;
  const ongoing=saved&&saved.mode!=='result';const crack='<svg class="spark XYZ" viewBox="0 0 60 75" fill="currentColor" stroke="#091a37" stroke-width="3"><path d="M4 0L50 24 27 27 58 51 8 32 24 24Z"/><path d="M0 53L38 55 8 68Z"/></svg>';
@@ -1649,7 +1710,7 @@ function home(){
  <div class="nums"><div><b>1000<i>万</i></b><span>项目预算</span></div><div><b>90<i>天</i></b><span>交付期限</span></div><div><b>8<i>关</i></b><span>现场决策</span></div></div>
  ${btn(ongoing?'resume':'start',ongoing?'继续上次挑战':challenger?'接受挑战':'开始挑战','mainbtn','bolt')}
  <div class="menu">${ongoing?btn('restart','重新开局','mini','retry'):saved?btn('resume','上局战报','mini','flag'):btn('invite','邀请好友','mini','share')}<span>·</span>${btn('stats','我的战况','mini','chart')}${ongoing||saved?'<span>·</span>'+btn('invite','邀请好友','mini','share'):''}</div></div>
- <footer>厦门大学 MEM 学生课程作品 · 情境虚构 · 非官方测评</footer></section>`)
+ <footer>厦大 MEM 学生课程作品 · 虚构情境 · 非官方测评<br><span style="display:inline-block;margin-top:5px">匿名统计参与和邀请回流，详见玩法</span></footer></section>`)
 }
 function frame(r,html,delta=false,over=false){
  const red=[r.v[0]>1000,r.v[1]>90,r.v[2]<75,r.v[3]<45];
@@ -1687,7 +1748,7 @@ function popup(title,html){
  if(modal.hidden)prevFocus=document.activeElement;modal.innerHTML='<section class="dialog" role="dialog" aria-modal="true" aria-label="'+title+'"><div class="dlgtitle"><h2>'+title+'</h2><button type="button" class="close" data-a="close" aria-label="关闭">×</button></div>'+html+'</section>';modal.hidden=false;document.body.style.overflow='hidden';app.setAttribute('inert','');modal.querySelector('.close').focus({preventScroll:true});
 }
 function rules(){
- popup('接手前，先看项目书',`<p>你负责一条饮料新产线。批准预算 <b>1000万</b>，合同交付期限 <b>90天</b>。目前预计花费896万、第86天交付，剩下的是余量。</p><h3>怎样才算赢？</h3><p>做完8次决策，在预算和期限内交付，质量把握至少75分，团队士气至少45分。四项缺一不可。</p><h3>什么时候会被叫停？</h3><p>花费超过1050万、质量低于40分或士气降到20分及以下，任一触发立即出局。黄色数字提示当前未达标，仍有机会挽救。</p><h3>别只盯着这一关</h3><p>早期选择会影响后续成本和工期。费用和交付日越低越好，质量和士气越高越好。先看是否达标，再综合四项评分。</p><small>本作情境、分数及阈值均为游戏设定，非实际工程规范。进度仅保存在本机。个人战绩仅保存在当前浏览器，不读取微信信息。战绩码包含本局选择，供好友对比。</small>${btn('close','明白了','mainbtn')}`)
+ popup('接手前，先看项目书',`<p>你负责一条饮料新产线。批准预算 <b>1000万</b>，合同交付期限 <b>90天</b>。目前预计花费896万、第86天交付，剩下的是余量。</p><h3>怎样才算赢？</h3><p>做完8次决策，在预算和期限内交付，质量把握至少75分，团队士气至少45分。四项缺一不可。</p><h3>什么时候会被叫停？</h3><p>花费超过1050万、质量低于40分或士气降到20分及以下，任一触发立即出局。黄色数字提示当前未达标，仍有机会挽救。</p><h3>别只盯着这一关</h3><p>早期选择会影响后续成本和工期。费用和交付日越低越好，质量和士气越高越好。先看是否达标，再综合四项评分。</p><small>本作情境、分数及阈值均为游戏设定，非实际工程规范。进度仅保存在本机。课程汇报按浏览器随机编号统计访问、参与、结局、邀请回流和项目介绍点击。结局按选择序列核验，不记录姓名、微信号或手机号。战绩码包含本局选择，供好友对比。</small>${btn('close','明白了','mainbtn')}`)
 }
 function review(){
  const r=run(path);popup('我的决策记录',r.logs.map(l=>{
@@ -1699,12 +1760,12 @@ function stats(){
  let d=get('totals')||{};d.end=(+d.win||0)+(+d.lose||0);
  popup('我的战况','<h3>本机累计 · 个人战绩</h3>'+[['开局',d.start],['打出结局',d.end],['达标交付',d.win],['通关率',d.end?(100*(+d.win||0)/d.end).toFixed(1)+'%':'暂无'],['战绩海报生成',d.poster],['接受好友挑战',d.duel],['最高分',get('best')]].map(a=>'<p style="display:flex;justify-content:space-between">'+a[0]+'<b>'+(Number.parseFloat(a[1])>=0||a[1]==='暂无'?String(a[1]).replace(/[^0-9.%暂无]/g,''):'0')+'</b></p>').join('')+'<small>按本机当前浏览器保存的记录统计，含重玩。通关率按已打出结局的局数计算，清除网页数据会重置记录。</small>'+btn('close','知道了','alt'))
 }
-function link(withScore){
- const url=new URL(location.protocol==='file:'?'https://vaughan-zeng.github.io/pm-survival-90/':location.href);url.search=withScore?'?vs='+path:'?from=card';url.hash='';return url.href
+function link(withScore,copy=false){
+ const url=new URL(location.protocol==='file:'?'https://vaughan-zeng.github.io/pm-survival-90/':location.href);url.search=withScore?'?vs='+path:'?from=card';if(copy&&!withScore)url.searchParams.set('from','link');url.searchParams.set('r',meter.code);if(meter.qa)url.searchParams.set('qa','1');url.hash='';return url.href
 }
 function words(score){
  const r=run(path);
- return (score?'我在《项目经理生存挑战》'+(r.win?'第'+r.day+'天交付':r.done?'没能达标':'撑到了第'+r.day+'天')+'，拿到「'+r.title+'」'+r.score+'分。换你来，能赢我吗？':'1000万，90天，8次拍板。这个项目交给你，能撑到第几天？')+'\n'+link(score)
+ return (score?'我在《项目经理生存挑战》'+(r.win?'第'+r.day+'天交付':r.done?'没能达标':'撑到了第'+r.day+'天')+'，拿到「'+r.title+'」'+r.score+'分。换你来，能赢我吗？':'1000万，90天，8次拍板。这个项目交给你，能撑到第几天？')+'\n'+link(score,true)
 }
 async function copyText(sc){
  let t=words(sc),ok=false;
@@ -1743,13 +1804,13 @@ async function card(sc){
  txt('厦门大学 MEM 学生课程作品 · 非官方测评',50,1268,24,'#e3edff',552,'left');drawQR(g,link(sc),623,1044,256);
  let im=new Image();im.alt='挑战海报，长按保存';im.src=c.toDataURL('image/png');
  if(!slot.isConnected)return;slot.innerHTML='';slot.append(im);slot.insertAdjacentHTML('beforeend','<p class="caption">微信里长按海报保存或转发</p><div class="pair">'+btn(sc?'copyScore':'copyInvite','复制邀请','alt','share')+'<a class="alt" style="text-decoration:none" download="项目经理生存挑战.png">下载海报</a></div>');slot.querySelector('a').href=im.src;
- if(sc)track('poster')
+ track(sc?'poster':'invite');slot.querySelector('a').addEventListener('click',()=>track('download'))
  }catch(e){slot.innerHTML='<p>海报暂时没画好，你可以先复制挑战链接。</p>'+btn(sc?'copyScore':'copyInvite','复制邀请','alt')}
 }
 let locked=false;
 function start(){path='';track('start');if(challenger)track('duel');question()}
 const actions={home,rule:rules,start,review,stats,invite:()=>card(false),poster:()=>card(true),copyInvite:()=>copyText(false),copyScore:()=>copyText(true),close,
- resume:()=>{path=saved.path;({feedback,question,result})[saved.mode]()},
+ resume:()=>{path=saved.path;meter.resume(saved);({feedback,question,result})[saved.mode]()},
  restart:()=>popup('重新开始？','<p>这会替换本机未完成的挑战，最高分保留。</p>'+btn('reset','重新开局','mainbtn')+btn('close','保留进度','alt')),
  reset:()=>{close();start()},next:()=>run(path).stop?result():question()};
 document.addEventListener('click',e=>{
@@ -1759,6 +1820,6 @@ document.addEventListener('click',e=>{
  if(/^pick[0-3]$/.test(a)&&mode==='question'){path+=a[4];let r=run(path);if(r.stop)track(r.win?'win':'lose');feedback()}else if(actions[a])actions[a]()
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!modal.hidden)close()});
-if(challenger)track('vs');else if(params.get('from')==='card')track('card');
+meter.visit();if(challenger)track('vs');else if(params.get('from')==='card')track('card');
 home();
 </script></body></html>
