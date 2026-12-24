@@ -32,6 +32,9 @@ html,body{min-height:100%;margin:0}body{background:radial-gradient(circle,#527de
 @media(min-width:540px){.sheet{min-height:min(800px,94vh);border:4px solid var(--ink);box-shadow:8px 9px 0 #06143c;border-radius:21px;margin:20px auto}}
 @media(min-width:900px){body{padding:28px}.sheet{display:grid;grid-template-columns:51% 49%;max-width:1080px;width:100%;min-height:660px;margin:12px auto}.home{grid-template-rows:auto 1fr auto;grid-template-columns:54% 46%}.home>.top{grid-column:1/-1;padding:18px 30px 0}.home footer{grid-column:1/-1;padding:19px 10px;font-size:13px}.home .hub{padding:15px 10% 0 5%}.home .art{transform:rotate(-1deg) scale(1.045);left:-2%;border-right:5px solid var(--ink)}.hero-title{font-size:clamp(58px,5.5vw,68px);margin-top:10px}.home .posterzone{align-self:center}.home .hero-call{font-size:23px;right:8%}.home .smallline{font-size:20px;margin-bottom:30px}.home .nums{margin-bottom:36px}.left{display:flex;flex-direction:column;border-bottom:0;border-right:3px solid var(--ink);padding:20px 0 30px;justify-content:space-between}.deskpic{display:block;margin:18px auto;width:100%}.left .top{padding:3px 27px 0}.left .progress{margin:12px 27px}.stat strong{font-size:30px}.left .under{font-size:14px}.stat label{font-size:15px}.body{padding:30px 28px}.menu{margin-top:24px}.option{padding:14px}.effect,.lesson{font-size:17px}.home .brand{font-size:17px}.result .body{justify-content:center}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.menu{gap:clamp(8px,3.3vw,19px)}.menu .mini{flex-shrink:0;white-space:nowrap}.option{text-wrap:pretty}.vs{text-wrap:balance}.left .under{white-space:nowrap}
+@media(max-width:388px){.menu{gap:10px}.menu .mini{font-size:14px}.vs{font-size:14px}.option{font-size:16px;padding-left:9px;padding-right:9px;gap:8px}.left .under{font-size:11.5px}.body{padding-left:14px;padding-right:14px}.strip{font-size:13px}.strip button{font-size:13px}.stat strong{font-size:22px}}
+@media(max-width:345px){.menu{gap:7px}.menu .mini svg{display:none}.left .under{font-size:10px}.smallline{font-size:14px}.vs{font-size:13px}.stat label{font-size:12px}.top .brand{font-size:13px}.strip{font-size:12px}.pair .alt{font-size:14px}}
 </style></head>
 <body><main id="app" tabindex="-1"></main><div id="modal" hidden></div><div id="toast" role="status"></div>
 <noscript>请开启 JavaScript 后体验。</noscript>
@@ -1521,11 +1524,11 @@ module.exports = QRCode;
 // 数组依次为预计总投入、预计交付日、质量把握、团队士气。每轮在作出决定后结算联动。
 const initial=[896,86,68,78];
 const scenes=[
-[1,'周五 17:59','老板','刚准备打卡，老板发来语音','客户想提前20天看到新线出货，钱一分不加。今晚得回他，咱能接吗？','交付边界',[
+[1,'周五 17:59','老板','刚准备打卡，老板发来语音','客户想提前20天拿到货，钱一分不加。今晚得回他，咱能接吗？','交付边界',[
 ['答应70天交货，连夜排抢工计划','客户已经把第70天写进会议纪要。两班倒，先挤出6天。',[24,-6,-4,-12]],
-['问清用途，谈70天交样、90天量产','客户只缺展会样品。你约定单独试制，量产节点不动。',[18,0,1,4]],
-['坚持原合同，拿关键路径和客户逐项核对','量产仍按90天走。客户接受，但要求你每周当面汇报。',[0,1,2,-3]],
-['先花钱锁定加急产能，再谈交期','供应商肯插单。客户却回了一句，“其实我就问问。”',[36,-5,0,0]]
+['谈分批交付，70天交样、90天量产','问清了，客户只缺展会样品。你约定单独试制，量产节点不动。',[18,0,1,4]],
+['守住合同工期，和客户核对关键路径','量产仍按90天走。客户接受，但要求你每周当面汇报。',[0,1,2,-3]],
+['花钱锁定加急产能，再谈交期','供应商肯插单。客户却回了一句，“其实我就问问。”',[36,-5,0,0]]
 ],'先问客户提前交付要解决什么，再确定范围、成本和承诺。'],
 [9,'方案评审','采购经理','两份报价，差了36万','新供应商便宜36万，交期也短，但还没接过咱们这套控制系统。今天定谁？','全寿命成本',[
 ['让新供应商做接口验证，通过再下单','验证发现一处通信不兼容。签约前就谈妥了整改责任。',[-16,2,7,0]],
@@ -1642,7 +1645,7 @@ function home(){
  const ongoing=saved&&saved.mode!=='result';const crack='<svg class="spark XYZ" viewBox="0 0 60 75" fill="currentColor" stroke="#091a37" stroke-width="3"><path d="M4 0L50 24 27 27 58 51 8 32 24 24Z"/><path d="M0 53L38 55 8 68Z"/></svg>';
  show(`<section class="sheet home"><div class="top"><div class="brand">${icon('hat',25)}厦大 MEM · 职场挑战</div>${btn('rule','玩法','mini','rule')}</div>
  <div class="posterzone"><h1 class="hero-title" aria-label="项目经理生存挑战">${crack.replace('XYZ','')}${crack.replace('XYZ','r')}<span data-t="项目经理">项目经理</span><em data-t="生存挑战">生存挑战</em></h1>${art}<div class="hero-call">这个项目，你能撑到第几天？</div></div>
- <div class="hub">${challenger?'<div class="vs">好友「'+challenger.title+'」拿了 <b>'+challenger.score+' 分</b>，等你来战！</div>':''}<p class="smallline">接手一条饮料新产线，轮到你拍板了！</p>
+ <div class="hub">${challenger?'<div class="vs">好友「'+challenger.title+'」 <b>'+challenger.score+' 分</b>，敢接吗？</div>':''}<p class="smallline">接手一条饮料新产线，轮到你拍板了！</p>
  <div class="nums"><div><b>1000<i>万</i></b><span>项目预算</span></div><div><b>90<i>天</i></b><span>交付期限</span></div><div><b>8<i>关</i></b><span>现场决策</span></div></div>
  ${btn(ongoing?'resume':'start',ongoing?'继续上次挑战':challenger?'接受挑战':'开始挑战','mainbtn','bolt')}
  <div class="menu">${ongoing?btn('restart','重新开局','mini','retry'):saved?btn('resume','上局战报','mini','flag'):btn('invite','邀请好友','mini','share')}<span>·</span>${btn('stats','我的战况','mini','chart')}${ongoing||saved?'<span>·</span>'+btn('invite','邀请好友','mini','share'):''}</div></div>
@@ -1658,7 +1661,7 @@ function question(){
  const r=run(path);if(r.stop)return result();mode='question';save();
  const q=scenes[r.i];let order=[0,1,2,3];for(let i=3;i>0;i--){let j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
  const intro=[null,null,null,null,path[2]==='0'?'方瓶变更还没做联动验证。':path[2]==='3'?'新买的通用夹具也在车上。':'',path[1]==='2'?'低价设备已到场。':'',path[0]==='0'?'明天就是你承诺的量产日。':path[0]==='1'?'展会样品已备好。':'',path[6]==='2'?'客户还没拿到完整记录。':''][r.i]||'';
- show(frame(r,`<div class="kicker"><span>第 ${r.i+1} / 8 关　${q[1]}</span>${btn('rule','规则','mini','rule')}</div><h2>${q[3]}</h2><div class="bubble"><div class="who">${icon('msg')}${q[2]}<span>新线项目群</span></div>${intro}${q[4]}</div><div class="options">${order.map((i,j)=>btn('pick'+i,'<span class="letter">'+'ABCD'[j]+'</span>'+q[6][i][0],'option')).join('')}</div><div class="strip"><span>选择立即生效，后果可能延迟出现</span>${r.i?btn('review','查看记录','mini','rule'):''}</div>`))
+ show(frame(r,`<div class="kicker"><span>第 ${r.i+1} / 8 关　${q[1]}</span>${btn('rule','规则','mini','rule')}</div><h2>${q[3]}</h2><div class="bubble"><div class="who">${icon('msg')}${q[2]}<span>新线项目群</span></div>${intro}${q[4]}</div><div class="options">${order.map((i,j)=>btn('pick'+i,'<span class="letter">'+'ABCD'[j]+'</span>'+q[6][i][0],'option')).join('')}</div><div class="strip"><span>决定可能影响后续关卡</span>${r.i?btn('review','查看记录','mini','rule'):''}</div>`))
 }
 function deltaText(d){return d.map((n,j)=>n?['费用','工期','质量','士气'][j]+(n>0?'+':'')+n+units[j]:'').filter(Boolean).join(' · ')}
 function feedback(){
