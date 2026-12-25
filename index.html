@@ -1956,7 +1956,7 @@ function put(key,val){try{localStorage.setItem('pm90.'+key,JSON.stringify(val));
 
 // Course telemetry is intentionally independent of the player UI and local scores.
 const meter=(()=>{
- const service='https://pm90-metrics.nativemusic129.chatgpt.site/collect';
+ const service='https://tgsjevtmwlfulrwhesdu.supabase.co/functions/v1/telemetry/collect';
  const active=location.origin==='https://vaughan-zeng.github.io'&&!params.has('test');
  const qa=params.get('qa')==='1';
  const slot=qa?'sandbox.':'live.';
