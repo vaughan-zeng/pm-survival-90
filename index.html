@@ -68,6 +68,10 @@ html,body{min-height:100%;margin:0}body{background:radial-gradient(circle,#527de
 .lb-list{display:grid;gap:7px;margin:8px 0 12px}.lb-row{display:flex;align-items:center;gap:9px;border:1.5px solid #c3d4ee;border-radius:10px;padding:8px 9px;background:#fff}.lb-row.lb-mine{background:#fffbe6;border:2px solid var(--ink)}.lb-rk{display:inline-grid;place-content:center;width:28px;height:28px;border-radius:8px;background:#e8f0fe;color:#123c9c;font:900 14px/1 Arial;flex-shrink:0;border:1.5px solid #b8cceb}.lb-rk.rk1{background:#ffd700;color:var(--ink);border-color:var(--ink)}.lb-rk.rk2{background:#e2e8f0;color:var(--ink);border-color:var(--ink)}.lb-rk.rk3{background:#f6b26b;color:var(--ink);border-color:var(--ink)}
 .lb-mid{flex:1;min-width:0}.lb-mid strong{display:block;font-size:14.5px;color:#0d2c72;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lb-mid em{font-style:normal;margin-left:5px;padding:1px 5px;border-radius:6px;background:#1445d1;color:#fff;font-size:11px;font-weight:800}.lb-mid small{margin:2px 0 0;font-size:11.5px;color:#526682;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .lb-sc{text-align:right;flex-shrink:0;display:flex;align-items:center;gap:5px}.lb-tier{display:inline-grid;place-content:center;width:24px;height:24px;border:1.5px solid var(--ink);background:var(--yellow);border-radius:6px;font:900 italic 13px/1 Arial}.lb-sc b{font-size:15px;color:#0e338a}
+.fb-entry{margin-top:8px;text-align:center}.fb-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:7px 10px;border-radius:9px;border:1.5px dashed #7f9fd4;background:#f4f8ff;color:#1743a8;font-size:13.5px;font-weight:800;min-height:36px}
+.fb-ctx{background:#eef5ff;border:1.5px solid #b5cef2;border-radius:8px;padding:6px 9px;font-size:13px;color:#163d91;margin:0 0 8px}
+.fb-area{width:100%;padding:9px 10px;border:2px solid #2b4570;border-radius:10px;font:inherit;font-size:15px;line-height:1.5;color:var(--ink);resize:vertical;min-height:104px}
+.fb-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 4px}.fb-nick{flex:1;min-width:0;padding:7px 9px;border:1.5px solid #86a7de;border-radius:8px;font-size:14px;font-weight:700;color:var(--ink);background:#fff}.fb-count{font-size:12.5px;color:#526682;font-weight:700;white-space:nowrap}
 .result .body{padding-bottom:10px}.result .scorehead{margin:4px 0 8px}.result .effect.analysis{padding:11px 12px;margin:8px 0 11px}.result .an-lead{margin:0 0 6px;font-size:14.5px}.result .an-card{padding:8px 10px;margin-top:6px}.result .an-card p{margin:4px 0;font-size:13.5px;line-height:1.48}.result .an-why{padding:6px 8px}.result .mainbtn{min-height:50px;font-size:18px;padding:8px 10px}.result .reviewbtn{margin-bottom:8px;font-size:17.5px}.result .pair{margin:9px 0 4px}
 .mem-slot{padding:2px 17px calc(16px + env(safe-area-inset-bottom,0px));background:radial-gradient(#cfdef2 1px,transparent 1px) 0 0/9px 9px,var(--ice)}
 .mem-card{border:2.5px solid var(--ink);border-radius:12px;background:#fff;box-shadow:0 3px 0 var(--ink);padding:0;margin:0;overflow:hidden;color:var(--ink)}
@@ -1897,6 +1901,7 @@ const zone=params.has('test')?'test':params.get('qa')==='1'?'qa':'live';
 const histKey=zone==='live'?'history':'history.'+zone;
 const clueKey=zone==='live'?'drawclue':'drawclue.'+zone;
 const lbApi='https://tgsjevtmwlfulrwhesdu.supabase.co/functions/v1/leaderboard';
+const fbApi='https://tgsjevtmwlfulrwhesdu.supabase.co/functions/v1/feedback';
 const lbZone=zone==='qa'?'qa':'live';
 const lbSubmitted={};
 let currentDeck=classic,activeScenes=selectScenes(classic),duel=false,drawCache=null;
@@ -2118,7 +2123,7 @@ function home(){
  <div class="nums"><div><b>1000<i>万</i></b><span>项目预算</span></div><div><b>90<i>天</i></b><span>交付期限</span></div><div><b>8<i>关</i></b><span>32题随机抽</span></div></div>
  ${btn(ongoing?'resume':'start',ongoing?'继续上次挑战':challenger?'接受同题挑战':'开始挑战','mainbtn','bolt')}
  ${subRow}
- <div class="menu">${ongoing?btn('restart',challenger?'接好友挑战':'重新开局','mini','retry'):saved?btn('resume','上局战报','mini','flag'):btn('invite','邀请好友','mini','share')}<span>·</span>${showMenuBoard?btn('board','排行榜','mini','star')+'<span>·</span>':''}${btn('stats','我的战况','mini','chart')}${ongoing||saved?'<span>·</span>'+btn('invite','邀请好友','mini','share'):''}</div></div>
+ <div class="menu">${ongoing?btn('restart',challenger?'接好友挑战':'重新开局','mini','retry'):saved?btn('resume','上局战报','mini','flag'):btn('invite','邀请好友','mini','share')}<span>·</span>${showMenuBoard?btn('board','排行榜','mini','star')+'<span>·</span>':''}${btn('stats','我的战况','mini','chart')}${ongoing||saved?'<span>·</span>'+btn('invite','邀请好友','mini','share'):''}<span>·</span>${btn('feedbackBox','提建议','mini','msg')}</div></div>
  <footer>厦大 MEM 学生课程作品 · 虚构情境 · 非官方测评<br><span style="display:inline-block;margin-top:5px">匿名统计参与和邀请回流，详见玩法</span></footer></section>`)
 }
 function frame(r,html,delta=false,over=false,extra=''){
@@ -2250,7 +2255,7 @@ function result(){
   ? `<div class="lb-bar lb-done"><span>🏆 ${sub.syncedWeekly?'本周擂台':'全网总榜'}第 <b>${sub.bestRank}</b> 名 / 共 ${sub.total} 人${!sub.improved&&sub.thisRank!==sub.bestRank?'（本局等效第'+sub.thisRank+'名）':''}</span>${btn(sub.syncedWeekly?'boardWeekly':'board','看榜单','jump-inline','star')}</div>`
   : `<div class="lb-bar"><input type="text" id="lb-nick" maxlength="12" placeholder="填昵称上${isWk?'本周擂台':''}榜看第几名" value="${escHtml(savedNick)}">${btn('submitRank','上榜看排名','lb-sub','star')}</div>`;
  const memSlot=`<div class="mem-slot"><div class="mem mem-card"><div class="mem-banner">你想做得更好吗？你想有更高的提升吗？你想掌握更深刻的项目管理知识吗？<strong>那就来读吧！</strong></div><div class="mem-body"><div class="mem-grid"><div class="mem-info"><span class="mem-school">厦门大学管理学院</span><strong>工程管理硕士（MEM）</strong><span class="mem-code">非全日制 · 专业代码 125601</span><a class="mem-btn" href="${memUrl}" target="_blank" rel="noopener" id="mem">点击查看项目介绍</a></div>${qr?'<div class="mem-qrwrap"><img class="mem-qr" alt="扫码查看厦门大学MEM项目介绍" src="'+qr+'"><span>扫码看专业介绍</span></div>':''}</div><small>招生信息以厦门大学当年招生简章为准 · 《互联网与新媒体营销》第4组课程作品 · 虚构情境 · 评分仅供娱乐 · © 每个孩子都是奇迹</small></div></div></div>`;
- show(frame(r,`<div class="kicker"><span>${r.win?'挑战成功':r.done?'未达交付目标':'第 '+r.day+' 天出局'} · ${r.score} 分${isWk?' · 本周擂台':''}</span><span>本机最佳 ${best} 分</span></div><div class="scorehead"><div><h2>${r.title}</h2><p class="remark">${r.desc}</p></div><div class="rank">${r.tier}<small>评级</small></div></div>${versus}${storeWarn}<div class="effect analysis"><b>本局复盘</b>${analysisOf(r,activeScenes,currentDeck,path)}</div>${lbBar}${btn('review','回看我的'+r.logs.length+'次决策','mainbtn reviewbtn','rule')}${btn('poster','晒战绩，挑战好友','mainbtn','share')}<div class="pair">${btn('random','换题再战','alt','retry')}${btn('history','历史战绩','alt','chart')}</div>`,false,true,memSlot));
+ show(frame(r,`<div class="kicker"><span>${r.win?'挑战成功':r.done?'未达交付目标':'第 '+r.day+' 天出局'} · ${r.score} 分${isWk?' · 本周擂台':''}</span><span>本机最佳 ${best} 分</span></div><div class="scorehead"><div><h2>${r.title}</h2><p class="remark">${r.desc}</p></div><div class="rank">${r.tier}<small>评级</small></div></div>${versus}${storeWarn}<div class="effect analysis"><b>本局复盘</b>${analysisOf(r,activeScenes,currentDeck,path)}</div>${lbBar}${btn('review','回看我的'+r.logs.length+'次决策','mainbtn reviewbtn','rule')}${btn('poster','晒战绩，挑战好友','mainbtn','share')}<div class="pair">${btn('random','换题再战','alt','retry')}${btn('history','历史战绩','alt','chart')}</div><div class="fb-entry">${btn('feedbackBox','对题目有想法？给作者留句话','fb-link','msg')}</div>`,false,true,memSlot));
  const nickEl=document.getElementById('lb-nick');
  if(nickEl)nickEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitRank()}});
  document.getElementById('mem').onclick=()=>track('mem')
@@ -2518,6 +2523,49 @@ function submitHistRank(bEl){
   if(slot)slot.innerHTML=`<div class="lb-bar lb-done"><span>🏆 已上${data.syncedWeekly?'本周擂台':'全网总榜'}：第 <b>${data.bestRank}</b> 名 / 共 ${data.total} 人</span>${btn(data.syncedWeekly?'boardWeekly':'board','看榜单','jump-inline','star')}</div>`
  })
 }
+function openFeedbackBox(){
+ const cur=mode==='result'?play():null;
+ const hasRun=!!(cur&&cur.stop&&cur.i===path.length);
+ const savedNick=typeof get('lb.nick')==='string'?get('lb.nick'):'';
+ const runTag=hasRun?`<div class="fb-ctx">将自动附带本局成绩：<b>${cur.title} · ${cur.score} 分</b></div>`:'';
+ popup('给作者留句话',`<div id="fb-body">
+  <p class="hist-note">对题目、难度或玩法有任何建议和吐槽，欢迎直接写给我（仅作者后台可见，不公开展示）。</p>
+  ${runTag}
+  <textarea id="fb-text" class="fb-area" maxlength="200" rows="4" placeholder="比如：哪一关最像你们公司？有没有想补充的真实项目坑？"></textarea>
+  <div class="fb-meta"><input type="text" id="fb-nick" class="fb-nick" maxlength="12" placeholder="昵称（选填，留空则匿名）" value="${escHtml(savedNick)}"><span id="fb-count" class="fb-count">0 / 200</span></div>
+  ${btn('sendFeedback','发送给作者','mainbtn','msg')}
+  ${btn('close','关闭','alt')}
+ </div>`);
+ const ta=document.getElementById('fb-text'),cnt=document.getElementById('fb-count');
+ if(ta&&cnt)ta.addEventListener('input',()=>{cnt.textContent=ta.value.length+' / 200'})
+}
+async function sendFeedback(){
+ const ta=document.getElementById('fb-text'),ni=document.getElementById('fb-nick');
+ const content=(ta?ta.value:'').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g,'').trim().slice(0,200);
+ if(content.length<2)return msg('请至少写 2 个字再发送');
+ const nick=(ni?ni.value:'').replace(/[\u0000-\u001F\u007F<>`"'\\]/g,'').replace(/\s+/g,' ').trim().slice(0,12);
+ if(nick)put('lb.nick',nick);
+ if(zone==='test')return msg('测试模式不发送云端留言');
+ if(location.protocol==='file:'&&lbZone==='live')return msg('单机离线版不支持发送线上留言，请用在线网址提交');
+ const cur=mode==='result'?play():null;
+ const choice=cur&&cur.stop&&cur.i===path.length?packRun(currentDeck,path):'';
+ const bEl=document.querySelector('[data-a=sendFeedback]');
+ if(bEl){bEl.disabled=true;bEl.textContent='发送中…'}
+ try{
+  const ac=typeof AbortController!=='undefined'?new AbortController():null;
+  const tm=ac?setTimeout(()=>ac.abort(),9000):0;
+  const res=await fetch(fbApi,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({zone:lbZone,player:getLbPid(),nickname:nick,content,choice}),signal:ac?.signal});
+  clearTimeout(tm);
+  if(res.status===429){if(bEl){bEl.disabled=false;bEl.innerHTML=icon('msg',24)+'发送给作者'}return msg('留言太频繁啦，稍后再写吧')}
+  const data=await res.json();
+  if(!res.ok||!data.ok)throw Error();
+  const body=document.getElementById('fb-body');
+  if(body)body.innerHTML='<div class="ro-banner"><b>收到你的留言啦，非常感谢反馈！</b><br>每一条建议作者都会认真看，继续优化后面的版本。</div>'+btn('close','返回','mainbtn')
+ }catch{
+  if(bEl){bEl.disabled=false;bEl.innerHTML=icon('msg',24)+'发送给作者'}
+  msg('发送失败，请检查网络后重试')
+ }
+}
 
 function stats(){
  let d=get('totals')||{};d.end=(+d.win||0)+(+d.lose||0);
@@ -2572,7 +2620,7 @@ async function card(sc){
 }
 let locked=false;
 function start(useInvite=true,forcedDeck=''){migrateSessionIfDone();runId=makeId();duel=!!(!forcedDeck&&ticket&&useInvite);applyDeck(forcedDeck||(duel?ticket.deck:draw()));path='';track('start');if(duel)track('duel');question()}
-const actions={home,rule:rules,start,random:()=>start(false),startWeekly:()=>{close();start(false,weeklyDeck(beijingWeekKey()))},board:()=>openBoard('all'),boardAll:()=>openBoard('all'),boardWeekly:()=>openBoard('weekly'),submitRank,review:()=>review(),stats,history:openHistory,viewVs:openVsReview,clueCheck:openClueCheck,runClue:runClueCheck,invite:()=>card(false),poster:()=>card(true),copyInvite:()=>copyText(false),copyScore:()=>copyText(true),close,
+const actions={home,rule:rules,start,random:()=>start(false),startWeekly:()=>{close();start(false,weeklyDeck(beijingWeekKey()))},board:()=>openBoard('all'),boardAll:()=>openBoard('all'),boardWeekly:()=>openBoard('weekly'),submitRank,feedbackBox:openFeedbackBox,sendFeedback,review:()=>review(),stats,history:openHistory,viewVs:openVsReview,clueCheck:openClueCheck,runClue:runClueCheck,invite:()=>card(false),poster:()=>card(true),copyInvite:()=>copyText(false),copyScore:()=>copyText(true),close,
  resume:()=>{applyDeck(saved.deck);duel=!!(ticket&&saved.deck===ticket.deck&&saved.duel!==false);runId=saved.rid||saved.r||makeId();path=saved.path;meter.resume(saved);({feedback,question,result})[saved.mode]()},
  restart:()=>popup('重新开始？','<p>这会替换本机未完成的挑战，最高分和历史战绩保留。</p>'+btn('reset',challenger?'接受同题挑战':'重新开局','mainbtn')+(challenger?btn('resetRandom','随机新开一局','alt','retry'):'')+btn('close','保留进度','alt')),
  reset:()=>{close();start()},resetRandom:()=>{close();start(false)},next:()=>play().stop?result():question()};
