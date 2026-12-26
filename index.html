@@ -85,6 +85,77 @@ html,body{min-height:100%;margin:0}body{background:radial-gradient(circle,#527de
 @media(min-width:900px){.sheet.result{grid-template-columns:50% 50%;grid-template-rows:auto 1fr;min-height:0}.result .left{grid-column:1;grid-row:1;justify-content:flex-start;gap:10px;padding:16px 0 12px}.result .left .progress{margin:6px 27px 4px}.result .deskpic{margin:4px auto}.result .deskpic .art{aspect-ratio:1.95}.result .deskpic .art img{object-position:50% 24%}.result .mem-slot{grid-column:1;grid-row:2;background:radial-gradient(circle,#719dff55 1px,transparent 1.3px) 0 0/6px 6px,#174ace;border-right:3px solid var(--ink);padding:8px 22px 20px;display:flex;flex-direction:column;justify-content:flex-end}.result .body{grid-column:2;grid-row:1/-1;justify-content:flex-start;padding:20px 24px 18px}.result .effect.analysis{font-size:14.5px}.result .pair{margin-top:10px;margin-bottom:0}}
 @media(max-width:388px){.menu{gap:10px}.menu .mini{font-size:14px}.vs{font-size:14px}.option{font-size:16px;padding-left:9px;padding-right:9px;gap:8px}.left .under{font-size:11.5px}.body{padding-left:14px;padding-right:14px}.mem-slot{padding-left:14px;padding-right:14px}.strip{font-size:13px}.strip button{font-size:13px}.stat strong{font-size:22px}.hist-nums,.ro-nums{font-size:11.5px}.histbtn{font-size:16px;min-height:44px}.reviewbtn{font-size:17px}.mem-qr{width:84px;height:84px}.mem-info strong{font-size:15px}}
 @media(max-width:345px){.menu{gap:7px}.menu .mini svg{display:none}.left .under{font-size:10px}.smallline{font-size:14px}.vs{font-size:13px}.stat label{font-size:12px}.top .brand{font-size:13px}.strip{font-size:12px}.pair .alt{font-size:14px}.hist-nums,.ro-nums{grid-template-columns:repeat(2,1fr)}.mem-qr{width:76px;height:76px}.mem-grid{gap:8px}.home-pair{gap:7px}.home-pair .histbtn{font-size:13.5px;padding:7px 4px}}
+
+/* Optional post-game decision lab */
+.mem-banner strong{display:block;font-size:17px;margin-bottom:6px}
+.mem-jump{color:#ffeb82;text-decoration:underline;text-underline-offset:4px;text-align:left;min-height:44px;font-size:14px}
+.mem-lesson,.bc-rules{font-size:14px;line-height:1.55;color:#13376f;margin:9px 0 4px}
+.mem-lesson{background:#fff9da;border:1.5px solid #e4c349;border-radius:9px}
+.mem-lesson summary,.bc-rules summary{font-weight:850;cursor:pointer;padding:11px 9px;min-height:44px;outline-offset:1px}
+.mem-lesson>div{padding:0 10px 8px;color:var(--ink)}
+.mem-lesson p,.bc-rules p{font-size:14px;margin:6px 0}
+.mem-fact{font-weight:750;color:#a1330e;margin-top:6px}
+.result .result-share{margin:0 0 10px}
+.result .result-share .mainbtn{box-shadow:0 4px 0 var(--ink),inset 0 -4px #ffc324}
+.result .lb-sub{min-height:42px}
+.result .mem-btn{min-height:44px}
+.mem-lesson strong{display:block;font-size:16px;line-height:1.5}
+.mem-lesson p{margin:6px 0;font-size:15px}
+.mem-lesson summary{scroll-margin-top:78px}
+.bc-door{display:flex;align-items:center;gap:8px;background:#eaf2ff;color:#143e9e;border:1px solid #a1bdec;border-radius:10px;width:100%;padding:6px 11px;min-height:44px;margin:4px 0 8px}
+.bc-door:after{content:'›';font:900 22px Arial}
+.bc-door span{font-size:15px;font-weight:850}
+.bc-door em{margin-left:auto;font:650 12px/1.4 system-ui,sans-serif;color:#355689}
+.bc-intro{background:var(--ink);color:white;padding:10px 12px;border-radius:10px;margin-top:7px;font-size:13px;line-height:1.5}
+.bc-intro strong{display:block;margin-top:2px;color:var(--yellow);font-size:18px}
+.bc-facts,.bc-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:9px;text-align:center}
+.bc-facts>div,.bc-tabs button{background:#eaf3ff;color:#214384;font-size:13px;border-radius:9px;padding:7px 0;font-weight:700}
+.bc-tabs button{border:2px solid #c0d6f2;min-height:54px}
+.bc-tabs button[aria-pressed=true]{background:var(--yellow);color:var(--ink);border-color:var(--ink);box-shadow:0 2px var(--ink)}
+.bc-facts b,.bc-tabs b{display:block;font-size:17px;line-height:1.4}
+.bc-label{font-size:15px;font-weight:850;margin:10px 0 7px}
+.bc-label span,.bc-row b{float:right;font-variant-numeric:tabular-nums}
+.bc-label span{font-size:13px;color:#506584;font-weight:600}
+.bc-option{width:100%;display:flex;align-items:center;text-align:left;gap:8px;padding:7px 8px;margin:8px 0;border:2px solid var(--ink);box-shadow:0 2px var(--ink);border-radius:10px;background:white;font-size:13px;line-height:1.4;color:#384d6e;font-weight:550;min-height:46px}
+.bc-option b{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:7px;background:#e7f1ff;font:900 17px Arial;color:#103ca5}
+.bc-option strong{display:inline-block;font-size:16px;color:var(--ink);margin-right:10px}
+.bc-option span{display:flex;align-items:center;flex:1}
+.bc-option strong{flex-shrink:0}
+@media(hover:hover){.bc-option:hover{background:#fff9d3}.bc-option:hover b{background:var(--yellow)}}
+.bc-rules{border-block:1px solid #d3deee}
+.bc-rules summary{padding-left:0;color:#1643b6}
+.bc-rules table{width:100%;border-collapse:collapse;margin-bottom:8px;font-size:13px;font-variant-numeric:tabular-nums}
+.bc-rules td,.bc-rules th{text-align:right;padding:5px 2px;border-top:1px solid #d3deee}
+.bc-rules tr>:first-child{text-align:left}
+.bc-row{font-size:14px;font-weight:700;margin:8px 0}
+.bc-row em{font-size:12px;font-style:normal;background:var(--yellow);color:var(--ink);padding:1px 5px;border-radius:4px;margin-left:7px}
+.bc-track{height:8px;background:#ecf1fa;border-radius:4px;overflow:hidden;margin-top:4px}
+.bc-track i{display:block;background:#93b6e7;height:100%;border-radius:4px}
+.bc-you .bc-track i{background:#1445d1}
+.bc-min .bc-track i{background:#087152}
+.bc-row .bc-best{background:#d5f4e9;color:#04533b}
+.bc-min b{color:#046244}
+.bc-track i{transition:width .2s ease-out}
+@media(prefers-reduced-motion:reduce){.bc-track i{transition:none}}
+.bc-take{font-size:14px;line-height:1.5;margin-top:12px}
+.bc-take{border-left:4px solid #1445d1;padding:8px 10px;background:#ecf4ff}
+.bc-take strong{display:block;font-size:16px;margin-bottom:3px}
+
+.bc-actions{display:flex;gap:10px;margin-top:10px}
+.bc-actions button,.bc-return{flex:1;min-height:44px;border:2px solid var(--ink);border-radius:9px;background:var(--yellow);font-size:15px}
+.bc-actions button,.bc-return{background:#fff}.bc-actions button+button{background:var(--yellow)}
+.bc-return{width:100%}
+@media(max-width:365px){.bc-tabs button,.bc-facts>div,.bc-rules table{font-size:12px}.bc-intro strong{font-size:17px}.bc-option{gap:6px;font-size:12px}.bc-option strong{font-size:15px;margin-right:6px}.bc-facts b,.bc-tabs b{font-size:16px}}
+
+.bc-insight{margin-top:6px;color:#13376f}.bc-stage summary,.mem-lesson summary{touch-action:manipulation}
+.bc-more{min-height:44px;font-size:15px;color:var(--blue);text-decoration:underline;text-underline-offset:4px;text-align:left}.mem-lesson>summary:focus-visible,.bc-rules>summary:focus-visible{outline:2px solid var(--blue)}
+@media(max-height:660px){
+ .bc-intro{padding-block:7px}.bc-option{margin:6px 0;min-height:44px;padding-block:6px}
+ .bc-take{padding:6px 8px;margin-top:8px}.bc-row{margin-block:6px}
+ .bc-tabs button,.bc-facts>div{padding-block:4px}
+}
+@media(max-width:340px){.bc-intro strong{font-size:16px}.bc-row em{margin-left:4px;padding-inline:3px}.bc-door{padding-inline:8px}}
+.learn-demo{margin:6px 0}.learn-demo div{display:flex;gap:10px;justify-content:space-between;align-items:center;border-bottom:1px solid #dbe3ef;padding:6px 0;font-size:14px}.learn-demo dd{margin:0;color:#1046bb;font-weight:850;font-variant-numeric:tabular-nums}
 </style></head>
 <body><main id="app" tabindex="-1"></main><div id="modal" hidden></div><div id="toast" role="status"></div>
 <noscript>请开启 JavaScript 后体验。</noscript>
@@ -1887,6 +1958,285 @@ function run(path='',deck=classic){
 if(typeof module!=='undefined'&&module.exports)module.exports={run,scenes,bank,levels,block,packRun,unpackRun,selectScenes};
 
 ;
+// One prompt, one observation and one action per question. Never use shuffled button position.
+const memLearning=(()=>{
+ const E='工程经济学与投资控制',T='技术战略管理',O='组织和人力资源管理',P='采购和合同管理',
+ R='工程质量和风险管理',D='项目计划与进度控制',M='管理信息系统',W='工程项目运作管理',F='成本与财务管理',G='工程管理学';
+ const lessons=[
+  [
+   [T,'客户要赶展会，整条线都得提前20天吗？','样品能按时上展台，客户就可能接受分批交付。','把交样日和量产日分开写，请客户逐项确认。'],
+   [O,'群里12个“收到”，能换来一张验收单吗？','生产催着开机，品保却可能拒签。','开工前写清谁能签字、意见冲突时谁拍板。'],
+   [R,'账面还差104万才超预算，真能拿60万修走廊吗？','走廊一批，留给返工和赶工的就只剩44万。','拿风险清单逐项算一遍，再把可动用的金额报给老板。'],
+   [W,'每小时1万瓶，8小时就能交8万瓶吗？','换型占去一小时，按98%良率只剩68600瓶合格品。','把换型时间和合格品数量一起写进验收单。']
+  ],[
+   [E,'两家报价差36万元，便宜的就一定省钱吗？','接口没试过，联调的工时和差旅很容易漏算。','下单前用本厂控制器试接，把整改费用写进合同。'],
+   [P,'同样写着“包安装”，便宜的12万从哪儿来？','一份报价送到厂门口，另一份包到开机。','把卸货、就位和调试三项补齐，再让两家报总价。'],
+   [F,'为省10万元，货没到就付九成，划算吗？','钱先付出去，整改时手里的尾款就少了。','让厂家给出预付款保函，再把下一笔款绑到试机记录上。'],
+   [E,'买设备省了19万，四年后还省吗？','甲每年多花7万电费和维护费，四年反而贵9万。','拿工厂实际开机时数重算一遍，再签采购单。']
+  ],[
+   [W,'瓶子换了形状，调一副夹具就够吗？','灌装机能夹住方瓶，贴标机也可能卡瓶。','拿一批方瓶跑完整条线，沿途记下改动点和责任人。'],
+   [M,'仓库收一箱，系统到底该记几瓶？','一换包装规格，写死的换算数就会把库存算错。','拿新旧两种箱规各扫一箱，核对实物和出入库记录。'],
+   [R,'图纸上能进的机器，到了门口就能进吗？','设备高3.05米，实测门洞只有2.95米，净差10厘米。','出厂前沿进场路线复尺，把转弯和吊装空间一起核掉。'],
+   [E,'报价差6万，算完驻场费还差多少？','扣掉一天缓冲，甲共20万、晚3天，乙共22万、晚2天。','把多花的2万和晚交一天的订单损失摆在一起比。']
+  ],[
+   [D,'大修本来就停两天，改造还要再停两天吗？','支架预装、线缆预制都可以提前做。','把必须停机的接线和调试排进大修表，给验收和回退留时间。'],
+   [D,'两张进度表都排周一，安装队能分身吗？','两项作业各自都排得下，放到同一张表上就抢人。','把班组名字写进计划，先挪还有时间余量的那项。'],
+   [P,'设备早到五天，工期就能早五天吗？','地坪还在养护，货到得早可能多搬一次。','发车前让现场确认卸货点，并写清暂存和二次搬运谁付钱。'],
+   [D,'甲赶了两天，为什么项目只早一天？','甲从12天压到10天，乙还要11天。','把两条路径都排到10天，甲压两天、乙压一天共花11万。']
+  ],[
+   [R,'今晚省下压车费，到了厂里谁等配件？','空转顺畅，看不出带料时会不会卡瓶。','装车前带料试一轮，逐项记清哪些问题必须在厂家解决。'],
+   [R,'视频里跑得这么顺，真是你订的那台吗？','同型号也可能少一套选配件。','让厂家从铭牌连续拍到试机过程，再对照合同核配置。'],
+   [R,'厚瓶跑两小时，能替轻量瓶过验收吗？','同样的导向间隙，薄壁瓶受挤时更容易变形。','拿量产瓶跑过转弯和积放段，记下倒瓶的位置和速度。'],
+   [R,'平均合格率99%，高速档就能签吗？','高速档1000瓶只过了977瓶，离约定的980瓶还差3瓶。','逐档列出合格数和门槛，让厂家整改后按约定重测。']
+  ],[
+   [O,'调试负责人明早休息，谁能把线开起来？','连续两个周末加班，关键参数可能还只记在一个人脑子里。','让接班人照记录独立跑一次，缺哪一步就补哪一步。'],
+   [M,'纸箱只有一只，系统怎么入了两次库？','网络重发会重复报到，简单按秒过滤又可能漏掉下一箱。','拿同一箱重扫，再连续扫两只不同的箱子，核对业务编号和库存。'],
+   [M,'两份日志差了7分钟，凭什么认定谁先停机？','两台设备的时钟不同，报警顺序就可能颠倒。','先校时，再按同一个箱码回查两边的事件记录。'],
+   [W,'首段提到每分钟240瓶，整线就能交175瓶吗？','第二段还卡在160瓶，前面越快，积瓶越多。','先把第二段提到178瓶，再盯住末段的180瓶上限。']
+  ],[
+   [R,'最好的一小时，能代表夜班也跑得稳吗？','刚一换班就卡了三次瓶，拿峰值交差很容易漏掉这个问题。','把卡瓶前后的参数和交接记录对齐，换班后连续复测。'],
+   [W,'日报少了47分钟，真都花在换班上吗？','每次只停几秒，累计起来也会吃掉一大段产能。','对照设备日志把小停机按原因加总，再跟整班时间核对。'],
+   [R,'白班师傅代着跑，夜班就算会了吗？','代班能交出一组好数据，却看不出夜班能否独立换型。','让夜班自己换一次规格，记下首件合格前用了多久。'],
+   [W,'全天合格率98.4%，夜班就不用追了吗？','白班做9000瓶，夜班只做1000瓶，夜班93%的良率被摊薄了。','对外交付按总产量加权，车间改善单独追那70瓶夜班次品。']
+  ],[
+   [P,'钥匙交了，备件没齐，谁来追到最后？','培训、手册和备件各缺一点，签完字最容易没人跟。','把必须交齐的项目单列，其余逐项写明负责人、期限和验收证据。'],
+   [G,'老李一调走，三版图纸里谁认得准最后一版？','维修班拿错图，找一个端子就得从头查线。','让没参与改造的同事拿竣工图找一次端子，再把核准的版本归档。'],
+   [P,'合同写保修12个月，开机后真有一年吗？','从发货到装好用了两个月，按发货起算只剩10个月。','在合同上标出起保日和最迟起算日，写清延期由谁承担。'],
+   [F,'还差40万元没付，验收完就该全付吗？','200万元合同累计付到95%是190万，扣掉已付160万，本次付30万。','把剩下10万登记为质保金，在台账里标好释放条件。']
+  ]
+ ];
+ function lookup(deck,i){return lessons[i][Number(deck[i])]}
+ // Classic choices have engine-side effects. Extended cards carry their own
+ // target and message. Always verify the actual log before describing a consequence.
+ const classicLinks={
+  '00':[[3,'第1天答应了70天','赶工补贴'],[6,'承诺的提前量产','客户索赔']],
+  '01':[[6,'展会样品','展会样品按时送到']],
+  '10':[[5,'第9天留的','靠前期验证记录缩短排查时间']],
+  '12':[[5,'低价设备的接口','接口整改']],
+  '13':[[5,'分包边界','分包协调']],
+  '20':[[4,'第18天漏改','补改贴标机']],
+  '23':[[4,'通用夹具','通用夹具']],
+  '41':[[5,'厂里没测出','现场等配件']],
+  '52':[[6,'连续抢工','补录调机参数']],
+  '61':[[7,'上次只是演示','补做连续测试']],
+  '62':[[7,'客户对照','客户要求重测']]
+ };
+ function effect(deck,r,l){
+  const option=selectScenes(deck)[l.i][6][l.c],direct=option[2][0],link=option[3];
+  const refs=link?[[link[0],link[1],'']]:deck[l.i]==='0'?classicLinks[''+l.i+l.c]||[]:[];
+  const impacts=[];
+  for(const [j,prefix,label] of refs){
+   const item=r.logs[j]?.cause.find(([t])=>t.startsWith(prefix));
+   if(!item)continue;
+   const [msg,[fee,days,quality,mood]]=item;
+   const reason=label||msg.replace(/[。！]$/,'').replace('第1天定好的授权表','开工时签的授权表');
+   if(l.i===1&&l.c===2&&deck[1]==='0')
+    return '第2关省了'+(-direct)+'万元，第6关接口整改又花了'+fee+'万元，两笔合计净增'+(fee+direct)+'万元。';
+   if(l.i===1&&l.c===0&&deck[1]==='1')
+    return '第2关报价省了'+(-direct)+'万元，第6关补付三项服务费'+fee+'万元，两笔合计净增'+(fee+direct)+'万元。';
+   const change=fee?'多花'+fee+'万元':days?(days<0?'工期缩短':'工期增加')+Math.abs(days)+'天':mood?'士气提升'+mood+'分':'质量把握提升'+quality+'分';
+   impacts.push('第'+(j+1)+'关 · '+reason+'（'+change+'）');
+  }
+  return impacts.length?impacts.join('，')+'。':''
+ }
+ function lesson(deck,r,l){
+  const [course,question,note,action]=lookup(deck,l.i),fact=effect(deck,r,l);
+  return `<details class="mem-lesson" data-step="${l.i}"><summary>MEM 微课堂 · ${course}</summary><div><strong>${question}</strong><p class="${fact?'mem-fact':'mem-observe'}">${fact||note}</p><p>${action}</p></div></details>`
+ }
+ function banner(deck,runPath,r,sc){
+  const k=pickKeyStage(r,sc,deck,runPath).keyLog;
+  const [course,question]=lookup(deck,k.i);
+  const intro={
+   '天选项目总监':'这条线交得漂亮。换你审批，还会建吗？',
+   '团队定海神针':'下个项目换一支队伍，哪些做法还能沿用？',
+   '关键路径高手':'提前交付的每一天，能为工厂创造多少价值？',
+   '稳稳交付官':'四项目标都达标了，投资收益靠什么保证？',
+   '光杆项目经理':'人手吃紧时，谁能接下关键岗位？',
+   '预算爆破手':'钱花到哪一步，项目还有调整的余地？',
+   '返工收藏家':'把验收往前移，能少付多少返工费？',
+   '验收门口常客':'签字之前，客户还需要哪些质量证据？',
+   '超预算救火队长':'哪些费用在签合同时就能看出来？',
+   '工期魔术师':'多投入一笔钱，能让整条线早交几天？',
+   '孤独的冲线者':'项目交了，下一条线还剩多少人愿意跟你干？'
+  }[r.title]||'回到立项那天，你会怎么决定？';
+  return `<div class="mem-banner"><strong>${intro}</strong><div>第${k.i+1}关 · ${question}</div><button type="button" class="mem-jump" data-a="openLesson" data-step="${k.i}">打开第${k.i+1}关微课堂 · ${course} ›</button></div>`
+ }
+ return {lesson,banner,lookup}
+})();
+
+;
+// Independent post-game counts. No game/leaderboard identifiers, scores or choices.
+const learningMetrics=(()=>{
+ const endpoint='https://tgsjevtmwlfulrwhesdu.supabase.co/functions/v1/learning';
+ const counts=Object.create(null);
+ const names={report:'查看战报',poster:'生成战绩海报',board:'打开董事会',plan:'查看投资测算',swap:'切换销量',fast:'首次切换在30秒内',lesson:'展开微课堂',site:'点击官网',direct:'未打开学习模块就点击',via_board:'看过董事会后点击',via_lesson:'看过微课堂后点击',via_both:'两项都看过后点击'};
+ let lastRound=null,board=false,lesson=false,started=null,visitor='';
+ const uuid=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),v=>v.toString(16).padStart(2,'0')).join('');
+ function send(action,source,fast){
+  if(!endpoint||location.origin!=='https://vaughan-zeng.github.io'||zone==='test')return;
+  try{
+   const key='pm90.learning.v2.'+zone;
+   if(!visitor){
+    try{visitor=localStorage.getItem(key)||''}catch{}
+    if(!/^[a-f0-9]{24}$/.test(visitor)){
+     visitor=uuid();try{localStorage.setItem(key,visitor)}catch{}
+    }
+   }
+   const body=JSON.stringify({visitor,id:uuid(),qa:zone==='qa',action,source,fast});
+   fetch(endpoint+'/collect',{method:'POST',body,headers:{'Content-Type':'text/plain;charset=UTF-8'},referrerPolicy:'no-referrer',credentials:'omit',keepalive:true}).catch(()=>{})
+  }catch{} // Dropped events must never delay gameplay or pollute the main queue.
+ }
+ function bump(key){counts[key]=(counts[key]||0)+1}
+ function note(action){
+  let source='',fast=false;
+  if(action==='board'){board=true;started=Date.now()}
+  if(action==='swap'&&started!==null){
+   const elapsed=Date.now()-started;started=null;
+   if(elapsed>=0&&elapsed<=30000){fast=true;bump('fast')}
+  }
+  if(action==='lesson')lesson=true;
+  if(action==='site'){
+   source=board?(lesson?'via_both':'via_board'):(lesson?'via_lesson':'direct');
+   bump(source)
+  }
+  bump(action);send(action,source,fast)
+ }
+ function report(rid){
+  if(lastRound===rid)return;
+  lastRound=rid;board=false;lesson=false;started=null;note('report')
+ }
+ function preview(){
+  return '<p>本次预览的实际操作次数。刷新即清空，不计入线上营销数据。</p><dl class="learn-demo">'+Object.entries(names).map(([k,v])=>'<div><dt>'+v+'</dt><dd>'+(counts[k]||0)+'</dd></div>').join('')+'</dl><small>官网点击按本次战报内已打开的模块分组。只记录先后顺序，不能据此推断点击原因。</small>'
+ }
+ return {report,note,preview,counts:()=>({...counts})}
+})();
+
+;
+// Independent, deterministic teaching case. No session, RNG or game-engine calls. Only the live result view emits isolated interaction counts.
+const boardCase=(()=>{
+ const volumes=[60,120,180];
+ const plans=[
+  ['立即新建','一次建足整条线','产能利用率越低，分摊到每箱的固定费用越高。'],
+  ['集团调产','先用兄弟厂空闲产能','先核实旺季闲置产能是否还在，再决定要不要签长期调产协议。'],
+  ['先找代工','试销后再决定建线','用首年的代工溢价换取观察需求的时间。等一年再投，能减少多少误判风险？'],
+  ['分期建设','先建一期，卖得好再扩','先留出扩建接口。分两期少占用前期资金，但也可能多付一次施工费。']
+ ];
+ const letters='ABCD';
+ // Units: 万箱 × 元/箱 = 万元. Assets start service at year boundaries.
+ function model(v){
+  const outsourced=v*5.4,full=v*2.5,local=Math.min(80,v),phase=Math.min(120,v);
+  const waitBuild=v>=120,expand=v>120;
+  const row=(capital,fixed,made,external,detail)=>{
+   const parts=[capital,fixed,made,external].map(x=>Math.round(x*100)/100);
+   return {parts,total:parts.reduce((a,b)=>a+b,0),detail}
+  };
+  return [
+   row(1000,5*40,5*full,0,'新线利用率'+v/2+'%，每年有'+(200-v)+'万箱产能未用。'),
+   row(80,0,local*3.5*5,(v-local)*5.4*5,'每年调产'+local+'万箱，'+(v>80?'另有'+(v-local)+'万箱需要代工。':'现有产能足够。')),
+   waitBuild?row(800,4*40,4*full,outsourced,'首年代工，第2年投产。新线在五年内使用4年。'):row(0,0,0,5*outsourced,'首年销量未达建线门槛，五年都由代工厂供货。'),
+   row(650+(expand?450*4/5:0),5*30+(expand?4*15:0),(phase+4*v)*2.9,(v-phase)*5.4,expand?'首年外包'+(v-phase)+'万箱，第2年扩至200万箱。':'一期够用，二期投资可以暂缓。')
+  ]
+ }
+ function assumptions(){
+  return `<details class="bc-rules"><summary>查看参数与口径</summary>
+  <p>假设五年内每年销量相同，各方案都能按时供货，售价和质量一致。只比较有差异的成本，未计税、折现与资金占用。金额用万元，产销量用万箱，单价含物流。</p>
+  <p>新建设备按5年均摊，期末未用年限按账面余值扣除。第2年新增的设备只计4年成本。模拟按年初投产，不考虑爬坡期。</p>
+  <p><b>A</b>　建线1000万，年产200万箱，每年固定费40万。每箱生产2元、物流0.5元。</p>
+  <p><b>B</b>　一次改造费80万，利用现有设备，每年最多80万箱，每箱生产2.3元、物流1.2元。超量代工。</p>
+  <p><b>C</b>　代工不限量，每箱含运费5.4元。首年销量达到120万箱，第2年起按A方案自产，否则继续代工。</p>
+  <p><b>D</b>　一期650万，年产120万箱，年固定费30万。首年超量部分代工，第2年再投450万扩至200万箱，年固定费增至45万。两期每箱生产2.4元、物流0.5元。</p></details>`
+ }
+ function entry(r){
+  const status=r.win?'交付达标':r.done?'未达目标':'项目叫停';
+  return `<button type="button" class="bc-door" data-bc="open" data-status="${status}"><span>董事会的最后一问</span><em>不计分</em></button>`
+ }
+ function brief(status){
+  const lead=status==='交付达标'?'产线交付了':status==='未达目标'?'交付没达标':'项目叫停了';
+  return `<div class="bc-intro"><div>${lead}，现在回到立项会</div><strong>这条饮料线，换你会怎么投？</strong></div>
+  <div class="bc-facts"><div>已签年订单<b>60万箱</b></div><div>预测年销量<b>120万箱</b></div><div>集团闲置产能<b>80万箱</b></div></div>
+  <div class="bc-label">选个方案，看五年总成本</div>
+  ${plans.map(([name,note],i)=>`<button type="button" class="bc-option" data-bc="plan" data-n="${i}"><b>${letters[i]}</b><span><strong>${name}</strong>${note}</span></button>`).join('')}
+  ${assumptions()}<small>教学模拟 · 不计分，不影响战绩</small>`
+ }
+ // Same zero baseline and scale at every sales volume.
+ const axisMax=Math.max(...volumes.flatMap(v=>model(v).map(row=>row.total)));
+ function cheapestAt(v){
+  const costs=model(v).map(row=>row.total);
+  return costs.indexOf(Math.min(...costs))
+ }
+ function report(chosen,v){
+  const rows=model(v),selected=rows[chosen],costs=rows.map(r=>r.total);
+  const cheapest=cheapestAt(v),diff=selected.total-costs[cheapest];
+  return `<div class="bc-label">五年总成本 <span>万元 · 越短越省</span></div>
+  ${rows.map((r,i)=>`<div class="bc-row ${chosen===i?'bc-you':''} ${cheapest===i?'bc-min':''}"><div>${letters[i]} ${plans[i][0]}${chosen===i?'<em>你选的</em>':''}${cheapest===i?'<em class="bc-best">最低</em>':''}<b>${r.total}</b></div><div class="bc-track"><i style="width:${100*r.total/axisMax}%"></i></div></div>`).join('')}
+  <div class="bc-take"><strong>${diff?'你的方案比'+plans[cheapest][0]+'多花'+diff+'万元。':'你选的'+plans[chosen][0]+'成本最低。'}</strong><div class="bc-insight">${v===120?'分期建设只比调产省20万元。一期投资多出20万元，这点优势就没了。':v===60?'兄弟厂的闲置产能足够接单，新建整线却只能用到30%。':'新线能用到90%的产能，调产还得每年代工100万箱。'}</div></div>
+  <details class="bc-rules"><summary>查看各方案费用明细</summary><p>你选了${plans[chosen][0]}。${selected.detail}</p>
+  <table><thead><tr><th>万元</th>${Array.from(letters,c=>'<th>'+c+'</th>').join('')}</tr></thead><tbody>
+  ${['设备及改造','固定费','自产含运费','外包含运费'].map((name,j)=>'<tr><td>'+name+'</td>'+rows.map(r=>'<td>'+r.parts[j]+'</td>').join('')+'</tr>').join('')}
+  </tbody></table></details>`
+ }
+ function results(chosen,v,history){
+  return `<div class="bc-label">点选年销量，看哪种方案最省</div><div class="bc-tabs" role="group" aria-label="年销量">
+  ${volumes.map((n,i)=>`<button type="button" data-bc="volume" data-n="${n}" aria-pressed="${v===n}"><b>${n}万箱</b><span>${plans[cheapestAt(n)][0]}</span></button>`).join('')}</div>
+  <div class="bc-report" aria-live="polite">${report(chosen,v)}</div>
+  <div class="bc-actions"><button type="button" data-bc="again">重选方案</button><button type="button" data-bc="back">${history?'返回复盘':'返回战报'}</button></div>
+  <details class="bc-rules"><summary>董事长追问 · 你还会选${letters[chosen]}吗？</summary><p>${plans[chosen][2]}</p><p>厦大 MEM 课程延伸<br>《工程经济学与投资控制》《技术战略管理》</p></details>
+  ${history?'':'<button type="button" class="bc-more" data-bc="courses">看看厦大 MEM 还学什么 ›</button>'}
+  ${assumptions()}`
+ }
+ // Preserve the original review DOM (including nickname input, scroll and disclosures).
+ function open(button){
+  const previous=modal.hidden?null:modal.querySelector('.dialog');
+  const y=previous?.scrollTop||0;
+  if(previous)previous.remove();
+  popup('董事会的最后一问','<div class="bc-stage"></div>');
+  const stage=modal.querySelector('.bc-stage'),dialog=stage.closest('.dialog');
+  let choice=-1,volume=120;
+  function showPanel(html){
+   stage.innerHTML=html; dialog.scrollTop=0;
+   dialog.querySelector('.close').focus({preventScroll:true})
+  }
+  function back(){
+   if(previous){
+    dialog.replaceWith(previous);previous.scrollTop=y;button.focus({preventScroll:true})
+   }else close()
+  }
+  const reset=()=>showPanel(brief(button.dataset.status)+(previous?'<button type="button" class="bc-return" data-bc="back">返回历史复盘</button>':''));
+  reset();
+  if(!previous)learningMetrics.note('board');
+  stage.addEventListener('click',e=>{
+   const b=e.target.closest('[data-bc]');if(!b)return;
+   const n=Number(b.dataset.n);
+   switch(b.dataset.bc){
+    case 'plan':choice=n;showPanel(results(choice,volume,previous));if(!previous)learningMetrics.note('plan');break;
+    case 'volume':{
+     if(n===volume)return;
+     volume=n;
+     if(!previous)learningMetrics.note('swap');
+     stage.querySelectorAll('.bc-tabs button').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));
+     const area=stage.querySelector('.bc-report'),expanded=area.querySelector('details').open;
+     area.innerHTML=report(choice,volume);area.querySelector('details').open=expanded;
+     break
+    }
+    case 'courses':{
+     back();
+     const link=app.querySelector('#mem');
+     if(link){link.focus({preventScroll:true});link.scrollIntoView({block:'center'})}
+     break
+    }
+    case 'back':back();break;
+    case 'again':reset();break
+   }
+  });
+  if(previous){
+   dialog.querySelector('.close').addEventListener('click',e=>{e.stopPropagation();back()});
+   dialog.querySelector('.close').setAttribute('aria-label','返回历史复盘')
+  }
+ }
+ return {entry,open,model}
+})();
+
+;
 const app=document.getElementById('app'),modal=document.getElementById('modal');
 const glyphs={hat:'M2 17h20v3H2z M4 17v-3a8 8 0 0 1 6-8m4 0a8 8 0 0 1 6 8v3 M10 13V4h4v9',rule:'M5 4h14v17H5z M9 4V2h6v2 M9 9h6M9 13h6M9 17h4',share:'M9 8l6-6v4c5 0 7 6 7 10-2-3-4-4-7-4v4L9 10z M6 8H3v13h16v-4',chart:'M4 3v17h17M8 15v-4m5 4V6m5 9V9',msg:'M3 4h18v13H9l-5 4v-4H3z M7 9h10m-10 4h6',bolt:'M14 2L4 14h7l-1 8 10-13h-7z',flag:'M5 22V3M5 4c5-5 9 4 15 0v11c-6 4-10-5-15 0',home:'M2 11l10-9 10 9 M5 9v12h14V9 M10 21v-7h4v7',retry:'M3 3v7h7 M4 10a9 9 0 1 1 1 7',star:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z'};
 function icon(key,size=18){return '<svg aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" fill="'+(key==='bolt'?'currentColor':'none')+'"><path d="'+glyphs[key]+'"/></svg>'}
@@ -2124,7 +2474,7 @@ function home(){
  ${btn(ongoing?'resume':'start',ongoing?'继续上次挑战':challenger?'接受同题挑战':'开始挑战','mainbtn','bolt')}
  ${subRow}
  <div class="menu">${ongoing?btn('restart',challenger?'接好友挑战':'重新开局','mini','retry'):saved?btn('resume','上局战报','mini','flag'):btn('invite','邀请好友','mini','share')}<span>·</span>${showMenuBoard?btn('board','排行榜','mini','star')+'<span>·</span>':''}${btn('stats','我的战况','mini','chart')}${ongoing||saved?'<span>·</span>'+btn('invite','邀请好友','mini','share'):''}<span>·</span>${btn('feedbackBox','提建议','mini','msg')}</div></div>
- <footer>厦大 MEM 学生课程作品 · 虚构情境 · 非官方测评<br><span style="display:inline-block;margin-top:5px">匿名统计参与和邀请回流，详见玩法</span></footer></section>`)
+ <footer>厦大 MEM 学生课程作品 · 虚构情境 · 非官方测评<br><span style="display:inline-block;margin-top:5px">匿名统计参与、分享与学习互动，详见玩法</span></footer></section>`)
 }
 function frame(r,html,delta=false,over=false,extra=''){
  const red=[r.v[0]>1000,r.v[1]>90,r.v[2]<75,r.v[3]<45];
@@ -2254,18 +2604,23 @@ function result(){
  const lbBar=sub
   ? `<div class="lb-bar lb-done"><span>🏆 ${sub.syncedWeekly?'本周擂台':'全网总榜'}第 <b>${sub.bestRank}</b> 名 / 共 ${sub.total} 人${!sub.improved&&sub.thisRank!==sub.bestRank?'（本局等效第'+sub.thisRank+'名）':''}</span>${btn(sub.syncedWeekly?'boardWeekly':'board','看榜单','jump-inline','star')}</div>`
   : `<div class="lb-bar"><input type="text" id="lb-nick" maxlength="12" placeholder="填昵称上${isWk?'本周擂台':''}榜看第几名" value="${escHtml(savedNick)}">${btn('submitRank','上榜看排名','lb-sub','star')}</div>`;
- const memSlot=`<div class="mem-slot"><div class="mem mem-card"><div class="mem-banner">你想做得更好吗？你想有更高的提升吗？你想掌握更深刻的项目管理知识吗？<strong>那就来读吧！</strong></div><div class="mem-body"><div class="mem-grid"><div class="mem-info"><span class="mem-school">厦门大学管理学院</span><strong>工程管理硕士（MEM）</strong><span class="mem-code">非全日制 · 专业代码 125601</span><a class="mem-btn" href="${memUrl}" target="_blank" rel="noopener" id="mem">点击查看项目介绍</a></div>${qr?'<div class="mem-qrwrap"><img class="mem-qr" alt="扫码查看厦门大学MEM项目介绍" src="'+qr+'"><span>扫码看专业介绍</span></div>':''}</div><small>招生信息以厦门大学当年招生简章为准 · 《互联网与新媒体营销》第4组课程作品 · 虚构情境 · 评分仅供娱乐 · © 每个孩子都是奇迹</small></div></div></div>`;
- show(frame(r,`<div class="kicker"><span>${r.win?'挑战成功':r.done?'未达交付目标':'第 '+r.day+' 天出局'} · ${r.score} 分${isWk?' · 本周擂台':''}</span><span>本机最佳 ${best} 分</span></div><div class="scorehead"><div><h2>${r.title}</h2><p class="remark">${r.desc}</p></div><div class="rank">${r.tier}<small>评级</small></div></div>${versus}${storeWarn}<div class="effect analysis"><b>本局复盘</b>${analysisOf(r,activeScenes,currentDeck,path)}</div>${lbBar}${btn('review','回看我的'+r.logs.length+'次决策','mainbtn reviewbtn','rule')}${btn('poster','晒战绩，挑战好友','mainbtn','share')}<div class="pair">${btn('random','换题再战','alt','retry')}${btn('history','历史战绩','alt','chart')}</div><div class="fb-entry">${btn('feedbackBox','对题目有想法？给作者留句话','fb-link','msg')}</div>`,false,true,memSlot));
+ const memSlot=`<div class="mem-slot"><div class="mem mem-card">${memLearning.banner(currentDeck,path,r,activeScenes)}<div class="mem-body"><div class="mem-grid"><div class="mem-info"><span class="mem-school">厦门大学管理学院</span><strong>工程管理硕士（MEM）</strong><span class="mem-code">非全日制 · 专业代码 125601</span><a class="mem-btn" href="${memUrl}" target="_blank" rel="noopener" id="mem">了解厦大 MEM</a></div>${qr?'<div class="mem-qrwrap"><img class="mem-qr" alt="扫码查看厦门大学MEM项目介绍" src="'+qr+'"><span>扫码看专业介绍</span></div>':''}</div><small>招生信息以厦门大学当年招生简章为准 · 《互联网与新媒体营销》第4组课程作品 · 虚构情境 · 评分仅供娱乐 · © 每个孩子都是奇迹</small></div></div></div>`;
+ show(frame(r,`<div class="kicker"><span>${r.win?'挑战成功':r.done?'未达交付目标':'第 '+r.day+' 天出局'} · ${r.score} 分${isWk?' · 本周擂台':''}</span><span>本机最佳 ${best} 分</span></div><div class="scorehead"><div><h2>${r.title}</h2><p class="remark">${r.desc}</p></div><div class="rank">${r.tier}<small>评级</small></div></div>${versus}${storeWarn}${lbBar}
+ <div class="result-share">${btn('poster','晒战绩，挑战好友','mainbtn','share')}</div>
+ ${boardCase.entry(r)}
+ <div class="effect analysis"><b>本局复盘</b>${analysisOf(r,activeScenes,currentDeck,path)}</div>
+ ${btn('review','回看我的'+r.logs.length+'次决策','mainbtn reviewbtn','rule')}<div class="pair">${btn('random','换题再战','alt','retry')}${btn('history','历史战绩','alt','chart')}</div><div class="fb-entry">${btn('feedbackBox','对题目有想法？给作者留句话','fb-link','msg')}</div>`,false,true,memSlot));
  const nickEl=document.getElementById('lb-nick');
  if(nickEl)nickEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submitRank()}});
- document.getElementById('mem').onclick=()=>track('mem')
+ learningMetrics.report(rid);
+ document.getElementById('mem').onclick=()=>{track('mem');learningMetrics.note('site')}
 }
 function close(){modal.hidden=true;modal.innerHTML='';document.body.style.overflow='';app.removeAttribute('inert');if(prevFocus?.isConnected)prevFocus.focus({preventScroll:true})}
 function popup(title,html){
  if(modal.hidden)prevFocus=document.activeElement;modal.innerHTML='<section class="dialog" role="dialog" aria-modal="true" aria-label="'+title+'"><div class="dlgtitle"><h2>'+title+'</h2><button type="button" class="close" data-a="close" aria-label="关闭">×</button></div>'+html+'</section>';modal.hidden=false;document.body.style.overflow='hidden';app.setAttribute('inert','');modal.querySelector('.close').focus({preventScroll:true});
 }
 function rules(){
- popup('接手前，先看项目书',`<p>你负责一条饮料新产线。批准预算 <b>1000万</b>，合同交付期限 <b>90天</b>。目前预计花费896万、第86天交付，剩下的是余量。</p><h3>每局怎么抽题？</h3><p>立项到移交共8个阶段，每阶段4抽1。每局2道入门、4道进阶、2道高阶。普通开局每4局一轮，同轮题目不重复。续玩沿用原题，扫战绩码和好友比同一套题。</p><h3>怎样才算赢？</h3><p>做完8次决策，在预算和期限内交付，质量把握至少75分，团队士气至少45分。四项缺一不可。</p><h3>什么时候会被叫停？</h3><p>花费超过1050万、质量低于40分或士气降到20分及以下，任一触发立即出局。黄色数字提示当前未达标，仍有机会挽救。</p><h3>别只盯着这一关</h3><p>早期选择会影响后续成本和工期。费用和交付日越低越好，质量和士气越高越好。先看是否达标，再综合四项评分。</p><small>本作情境、分数及阈值均为游戏设定，非实际工程规范。进度仅保存在本机。课程汇报按浏览器随机编号统计访问、参与、结局、邀请回流和项目介绍点击。结局按选择序列核验，不记录姓名、微信号或手机号。战绩码包含本局题号和选择，供好友对比。</small>${btn('close','明白了','mainbtn')}`)
+ popup('接手前，先看项目书',`<p>你负责一条饮料新产线。批准预算 <b>1000万</b>，合同交付期限 <b>90天</b>。目前预计花费896万、第86天交付，剩下的是余量。</p><h3>每局怎么抽题？</h3><p>立项到移交共8个阶段，每阶段4抽1。每局2道入门、4道进阶、2道高阶。普通开局每4局一轮，同轮题目不重复。续玩沿用原题，扫战绩码和好友比同一套题。</p><h3>怎样才算赢？</h3><p>做完8次决策，在预算和期限内交付，质量把握至少75分，团队士气至少45分。四项缺一不可。</p><h3>什么时候会被叫停？</h3><p>花费超过1050万、质量低于40分或士气降到20分及以下，任一触发立即出局。黄色数字提示当前未达标，仍有机会挽救。</p><h3>别只盯着这一关</h3><p>早期选择会影响后续成本和工期。费用和交付日越低越好，质量和士气越高越好。先看是否达标，再综合四项评分。</p><small>本作情境、分数及阈值均为游戏设定，非实际工程规范。进度仅保存在本机。课程汇报按浏览器随机编号统计访问、参与、结局、邀请回流和项目介绍点击。另以独立随机编号统计战报浏览、海报生成、董事会操作、首次换量是否在30秒内、微课堂展开与官网点击路径。结局按选择序列核验，不记录姓名、微信号或手机号。战绩码包含本局题号和选择，供好友对比。</small>${btn('close','明白了','mainbtn')}`)
 }
 function scrollToStep(idx){
  const el=modal.querySelector('#rev-step-'+idx);
@@ -2287,6 +2642,8 @@ function renderReviewHtml(deck,runPath,opts={}){
      return '<button type="button" class="pill'+(isKey?' keypill':'')+(is7?' s7pill':'')+'" data-a="scrollStep" data-step="'+l.i+'">第'+(l.i+1)+'关'+(isKey?' ★':'')+'</button>'
     }).join('')+'</div>'
   : '';
+ // No extra hints during a run, on a friend's link or on inferred records.
+ const learned=!!r.stop && (opts.ownResult || opts.allowSubmit);
  const cards=r.logs.map(l=>{
   const q=sc[l.i],opt=q[6][l.c],intro=stageIntro(deck,runPath,l.i),isKey=l.i===keyIdx;
   return `<div class="log${isKey?' keylog':''}" id="rev-step-${l.i}">
@@ -2298,21 +2655,29 @@ function renderReviewHtml(deck,runPath,opts={}){
    ${effectLinesHtml(l,sc)}
    <div class="qsnap">本关后：花费 ${l.after[0]}万 · 交付第 ${l.after[1]}天 · 质量 ${l.after[2]} · 士气 ${l.after[3]}</div>
    <div class="kp"><strong>知识点 · ${q[5]}</strong>${q[7]}</div>
+   ${learned?memLearning.lesson(deck,r,l):""}
   </div>`
  }).join('');
  const footerBtns=opts.backAction
   ? '<div class="pair">'+btn(opts.backAction,opts.backLabel||'返回列表','alt')+btn('close','关闭','alt')+'</div>'
   : btn('close','返回','alt');
- return banner+summary+jumpPills+cards+footerBtns
+ return banner+summary+(learned&&opts.allowSubmit?boardCase.entry(r):'')+jumpPills+cards+footerBtns
 }
 function openReviewModal(deck,runPath,opts={}){
  const r=run(runPath,deck);
  const title=opts.title||(r.stop?'回看我的'+r.logs.length+'次决策':'我的决策记录');
  popup(title,renderReviewHtml(deck,runPath,opts));
+ if(opts.ownResult){
+  modal.querySelectorAll('.mem-lesson').forEach(item=>item.addEventListener('toggle',()=>{
+   if(!item.isConnected)return;
+   if(item.open&&!item.dataset.autoOpen)learningMetrics.note('lesson');
+   delete item.dataset.autoOpen
+  }))
+ }
  if(typeof opts.focus==='number'&&opts.focus>=0)setTimeout(()=>scrollToStep(opts.focus),40)
 }
 function review(focusIdx){
- openReviewModal(currentDeck,path,{focus:typeof focusIdx==='number'?focusIdx:-1})
+ openReviewModal(currentDeck,path,{ownResult:mode==='result',focus:typeof focusIdx==='number'?focusIdx:-1})
 }
 function openHistory(){
  const list=readHistory();
@@ -2616,19 +2981,35 @@ async function card(sc){
  let im=new Image();im.alt='挑战海报，长按保存';im.src=c.toDataURL('image/png');
  if(!slot.isConnected)return;slot.innerHTML='';slot.append(im);slot.insertAdjacentHTML('beforeend','<p class="caption">微信里长按海报保存或转发</p><div class="pair">'+btn(sc?'copyScore':'copyInvite','复制邀请','alt','share')+'<a class="alt" style="text-decoration:none" download="项目经理生存挑战.png">下载海报</a></div>');slot.querySelector('a').href=im.src;
  track(sc?'poster':'invite');slot.querySelector('a').addEventListener('click',()=>track('download'))
+ if(sc)learningMetrics.note('poster')
  }catch(e){slot.innerHTML='<p>海报暂时没画好，你可以先复制挑战链接。</p>'+btn(sc?'copyScore':'copyInvite','复制邀请','alt')}
 }
 let locked=false;
 function start(useInvite=true,forcedDeck=''){migrateSessionIfDone();runId=makeId();duel=!!(!forcedDeck&&ticket&&useInvite);applyDeck(forcedDeck||(duel?ticket.deck:draw()));path='';track('start');if(duel)track('duel');question()}
+function openMemLesson(i){
+ if(mode!=='result'||!play().stop)return;
+ review();
+ const item=modal.querySelector('#rev-step-'+i+' .mem-lesson');
+ if(item){
+  item.dataset.autoOpen='1';item.open=true;
+  learningMetrics.note('lesson');
+  item.querySelector('summary').focus({preventScroll:true});
+  item.scrollIntoView({block:'center'})
+ }
+}
 const actions={home,rule:rules,start,random:()=>start(false),startWeekly:()=>{close();start(false,weeklyDeck(beijingWeekKey()))},board:()=>openBoard('all'),boardAll:()=>openBoard('all'),boardWeekly:()=>openBoard('weekly'),submitRank,feedbackBox:openFeedbackBox,sendFeedback,review:()=>review(),stats,history:openHistory,viewVs:openVsReview,clueCheck:openClueCheck,runClue:runClueCheck,invite:()=>card(false),poster:()=>card(true),copyInvite:()=>copyText(false),copyScore:()=>copyText(true),close,
  resume:()=>{applyDeck(saved.deck);duel=!!(ticket&&saved.deck===ticket.deck&&saved.duel!==false);runId=saved.rid||saved.r||makeId();path=saved.path;meter.resume(saved);({feedback,question,result})[saved.mode]()},
  restart:()=>popup('重新开始？','<p>这会替换本机未完成的挑战，最高分和历史战绩保留。</p>'+btn('reset',challenger?'接受同题挑战':'重新开局','mainbtn')+(challenger?btn('resetRandom','随机新开一局','alt','retry'):'')+btn('close','保留进度','alt')),
  reset:()=>{close();start()},resetRandom:()=>{close();start(false)},next:()=>play().stop?result():question()};
 document.addEventListener('click',e=>{
- if(e.target===modal){close();return}let b=e.target.closest('[data-a]');if(!b)return;let a=b.dataset.a;
+ if(e.target===modal){close();return}
+ const door=e.target.closest('[data-bc="open"]');
+ if(door){boardCase.open(door);return}
+ let b=e.target.closest('[data-a]');if(!b)return;let a=b.dataset.a;
  if(locked&&/^(pick.|next|start|random|startWeekly|resume|reset|resetRandom)$/.test(a))return;
  if(/^(pick.|next|start|random|startWeekly|resume|reset|resetRandom)$/.test(a)){locked=true;setTimeout(()=>locked=false,320)}
  if(/^pick[0-3]$/.test(a)&&mode==='question'){path+=a[4];let r=play();if(r.stop){track(r.win?'win':'lose');recordCurrentRun()}feedback()}
+ else if(a==='openLesson')openMemLesson(Number(b.dataset.step));
  else if(a==='reviewAt')review(Number(b.dataset.step));
  else if(a==='scrollStep')scrollToStep(Number(b.dataset.step));
  else if(a==='histView')openHistoryDetail(Number(b.dataset.idx));
